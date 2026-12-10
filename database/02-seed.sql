@@ -1,0 +1,74 @@
+-- Plutomis Community: starting data (the public news and RSS feed list used by Trends).
+/*M!999999\- enable the sandbox mode */ 
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+LOCK TABLES `system_feed_sources` WRITE;
+/*!40000 ALTER TABLE `system_feed_sources` DISABLE KEYS */;
+INSERT INTO `system_feed_sources` VALUES ('dea728a4-f459-11f1-9902-92401022b865','freightwaves','https://www.freightwaves.com/news/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea729ec-f459-11f1-9902-92401022b865','supplychaindive','https://www.supplychaindive.com/feeds/news/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72b15-f459-11f1-9902-92401022b865','transport_topics','https://www.ttnews.com/rss.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72b57-f459-11f1-9902-92401022b865','dc_velocity','https://www.dcvelocity.com/feeds/feed.rss','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72b8c-f459-11f1-9902-92401022b865','joc','https://www.joc.com/rssfeed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72bc2-f459-11f1-9902-92401022b865','ccj','https://www.ccjdigital.com/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72be9-f459-11f1-9902-92401022b865','hubspot_sales','https://blog.hubspot.com/sales/rss.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72c0e-f459-11f1-9902-92401022b865','hubspot_marketing','https://blog.hubspot.com/marketing/rss.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72c3d-f459-11f1-9902-92401022b865','close_blog','https://close.com/blog/rss.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72c63-f459-11f1-9902-92401022b865','marketing_dive','https://www.marketingdive.com/feeds/news/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72c88-f459-11f1-9902-92401022b865','instore_mag','https://instoremag.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72cae-f459-11f1-9902-92401022b865','supply_chain_brain','https://www.supplychainbrain.com/rss','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72cd6-f459-11f1-9902-92401022b865','sc247','https://www.supplychain247.com/rss/all/feeds','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72cfc-f459-11f1-9902-92401022b865','logistics_viewpoints','https://logisticsviewpoints.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72e00-f459-11f1-9902-92401022b865','trucking_info','https://www.truckinginfo.com/rss','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72e3a-f459-11f1-9902-92401022b865','overdrive','https://www.overdriveonline.com/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72e6a-f459-11f1-9902-92401022b865','landline','https://landline.media/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72e94-f459-11f1-9902-92401022b865','dat_blog','https://www.dat.com/blog/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72eba-f459-11f1-9902-92401022b865','truckstop_blog','https://truckstop.com/blog/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72ee7-f459-11f1-9902-92401022b865','freightcaviar','https://www.freightcaviar.com/rss','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72f0e-f459-11f1-9902-92401022b865','the_loadstar','https://theloadstar.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72f32-f459-11f1-9902-92401022b865','logistics_manager_uk','https://www.logisticsmanager.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72f59-f459-11f1-9902-92401022b865','logistics_business','https://logisticsbusiness.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72f7d-f459-11f1-9902-92401022b865','inside_logistics','https://www.insidelogistics.ca/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72fa1-f459-11f1-9902-92401022b865','gcaptain','https://gcaptain.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72fc6-f459-11f1-9902-92401022b865','salesforce_blog','https://www.salesforce.com/blog/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea72fe8-f459-11f1-9902-92401022b865','instantly_blog','https://instantly.ai/blog/rss/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7300a-f459-11f1-9902-92401022b865','saleshandy_blog','https://www.saleshandy.com/blog/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7302e-f459-11f1-9902-92401022b865','reply_blog','https://reply.io/blog/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea73052-f459-11f1-9902-92401022b865','spam_resource','https://www.spamresource.com/feeds/posts/default','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea73074-f459-11f1-9902-92401022b865','word_to_the_wise','https://www.wordtothewise.com/index.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7309f-f459-11f1-9902-92401022b865','social_media_today','https://www.socialmediatoday.com/feeds/news/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea730ca-f459-11f1-9902-92401022b865','digiday','https://digiday.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea730f5-f459-11f1-9902-92401022b865','search_engine_journal','https://www.searchenginejournal.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7311d-f459-11f1-9902-92401022b865','entrepreneur','https://www.entrepreneur.com/rss-feed/latest','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea73142-f459-11f1-9902-92401022b865','inc','https://www.inc.com/rss/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea73176-f459-11f1-9902-92401022b865','fast_company','https://www.fastcompany.com/latest/rss','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7319b-f459-11f1-9902-92401022b865','openai_news','https://openai.com/news/rss.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea731bf-f459-11f1-9902-92401022b865','google_ai','https://blog.google/innovation-and-ai/technology/ai/rss/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea731e4-f459-11f1-9902-92401022b865','verge_ai','https://www.theverge.com/rss/ai-artificial-intelligence/index.xml','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7320b-f459-11f1-9902-92401022b865','techcrunch_ai','https://techcrunch.com/category/artificial-intelligence/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7322e-f459-11f1-9902-92401022b865','the_decoder','https://the-decoder.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea73256-f459-11f1-9902-92401022b865','simon_willison','https://simonwillison.net/atom/everything/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7327b-f459-11f1-9902-92401022b865','latent_space','https://latent.space/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea732a0-f459-11f1-9902-92401022b865','bens_bites','https://www.bensbites.com/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea732c2-f459-11f1-9902-92401022b865','jck','https://www.jckonline.com/editorial-article/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea732e8-f459-11f1-9902-92401022b865','jewellery_focus','https://www.jewelleryfocus.co.uk/feed','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+INSERT INTO `system_feed_sources` VALUES ('dea7330e-f459-11f1-9902-92401022b865','solitaire','https://www.solitairemagazine.com/feed/','rss',1,NULL,0,NULL,0,'2026-12-10 05:23:44.995','2026-12-10 05:23:44.995');
+/*!40000 ALTER TABLE `system_feed_sources` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+

@@ -1,0 +1,81 @@
+/* Typography for the doc editor. Tokens only (see src/index.css): no new colours, fonts or radii. */
+
+.doc-editor .ProseMirror {
+  @apply min-h-[320px] text-[15px] leading-7 text-foreground outline-none;
+}
+.doc-editor .ProseMirror > * + * { @apply mt-3; }
+.doc-editor .ProseMirror h1 { @apply mt-8 text-3xl font-semibold tracking-tight; }
+.doc-editor .ProseMirror h2 { @apply mt-6 text-2xl font-semibold tracking-tight; }
+.doc-editor .ProseMirror h3 { @apply mt-5 text-lg font-semibold tracking-tight; }
+.doc-editor .ProseMirror ul:not([data-type="taskList"]) { @apply list-disc pl-6; }
+.doc-editor .ProseMirror ol { @apply list-decimal pl-6; }
+.doc-editor .ProseMirror li > * + * { @apply mt-1.5; }
+.doc-editor .ProseMirror ul[data-type="taskList"] { @apply list-none pl-0; }
+.doc-editor .ProseMirror ul[data-type="taskList"] li { @apply flex items-start gap-2; }
+.doc-editor .ProseMirror ul[data-type="taskList"] li > label { @apply mt-1.5 select-none; }
+.doc-editor .ProseMirror ul[data-type="taskList"] li > div { @apply min-w-0 flex-1; }
+.doc-editor .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div { @apply text-muted-foreground line-through; }
+.doc-editor .ProseMirror blockquote { @apply border-l-2 border-border pl-4 text-muted-foreground; }
+.doc-editor .ProseMirror hr { @apply my-6 border-border; }
+.doc-editor .ProseMirror code { @apply rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]; }
+.doc-editor .ProseMirror pre { @apply overflow-x-auto rounded-md border bg-muted p-3 font-mono text-sm; }
+.doc-editor .ProseMirror pre code { @apply bg-transparent p-0; }
+.doc-editor .ProseMirror a { @apply text-primary underline underline-offset-2; }
+.doc-editor .ProseMirror mark { @apply rounded bg-amber-200/60 px-0.5 dark:bg-amber-400/30; }
+.doc-editor .ProseMirror p.is-editor-empty:first-child::before,
+.doc-editor .ProseMirror p.is-empty::before {
+  @apply pointer-events-none float-left h-0 text-muted-foreground/70;
+  content: attr(data-placeholder);
+}
+
+.doc-editor .ProseMirror table { @apply w-full table-fixed border-collapse overflow-hidden rounded-md border text-sm; }
+.doc-editor .ProseMirror th,
+.doc-editor .ProseMirror td { @apply relative border px-3 py-1.5 align-top; }
+.doc-editor .ProseMirror th { @apply bg-muted/60 text-left font-medium; }
+.doc-editor .ProseMirror td > p, .doc-editor .ProseMirror th > p { @apply m-0; }
+.doc-editor .ProseMirror .selectedCell::after { @apply pointer-events-none absolute inset-0 bg-primary/10; content: ""; }
+
+.doc-editor .doc-callout { @apply rounded-md border border-l-4 border-l-primary bg-muted/50 px-4 py-3; }
+.doc-editor .doc-callout[data-kind="warning"] { @apply border-l-amber-500 bg-amber-500/10; }
+
+.doc-editor .doc-mention {
+  @apply cursor-pointer rounded bg-primary/10 px-1 py-0.5 font-medium text-primary;
+}
+.doc-editor .doc-mention:hover { @apply bg-primary/15; }
+.doc-editor .doc-mention[data-unavailable="true"] { @apply cursor-default bg-muted text-muted-foreground; }
+.doc-editor .ProseMirror-selectednode.doc-mention { @apply ring-2 ring-ring; }
+
+.doc-editor[data-readonly="true"] .ProseMirror { @apply cursor-default; }
+
+/* ---- Live editing: presence colours (tokens only) and remote carets --------------------------------------------------------
+   Six slots, each an existing token, so they follow light and dark themes. The server hands every person a slot. */
+:root {
+  --presence-0: var(--primary);
+  --presence-1: var(--status-green);
+  --presence-2: var(--status-amber);
+  --presence-3: var(--status-red);
+  --presence-4: var(--chart-6);
+  --presence-5: var(--status-slate);
+}
+[data-presence="0"] { --presence: var(--presence-0); }
+[data-presence="1"] { --presence: var(--presence-1); }
+[data-presence="2"] { --presence: var(--presence-2); }
+[data-presence="3"] { --presence: var(--presence-3); }
+[data-presence="4"] { --presence: var(--presence-4); }
+[data-presence="5"] { --presence: var(--presence-5); }
+
+.doc-editor .doc-caret {
+  @apply pointer-events-none relative -mx-px break-normal border-l-2;
+  border-color: hsl(var(--presence));
+  word-break: normal;
+}
+.doc-editor .doc-caret-label {
+  @apply absolute -top-[1.35rem] left-[-2px] z-10 select-none whitespace-nowrap rounded-md rounded-bl-none px-1.5 py-0.5 text-[11px] font-medium leading-4 text-white shadow-sm;
+  background: hsl(var(--presence));
+}
+.doc-editor .doc-selection { background: hsl(var(--presence) / 0.18); }
+
+.presence-dot { background: hsl(var(--presence)); }
+/* light fills (amber, slate) need dark label text to stay readable */
+.doc-editor [data-presence="2"] > .doc-caret-label,
+.doc-editor [data-presence="5"] > .doc-caret-label { @apply text-slate-950; }

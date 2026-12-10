@@ -1,0 +1,23 @@
+{
+  "name": "@plutomis/db",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "db:migrate": "node dist/migrate.js"
+  },
+  "dependencies": {
+    "@plutomis/shared-constants": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.22.4",
+    "typescript": "^5.5.0",
+    "ws": "^8.21.0"
+  }
+}

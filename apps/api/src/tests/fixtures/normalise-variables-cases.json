@@ -1,0 +1,392 @@
+[
+ {
+  "label": "canonical stays",
+  "input": "Hi {{first_name}}, how is {{company}}?",
+  "expected": "Hi {{first_name}}, how is {{company}}?"
+ },
+ {
+  "label": "spaces inside",
+  "input": "Hi {{ first_name }}!",
+  "expected": "Hi {{first_name}}!"
+ },
+ {
+  "label": "many spaces and tabs",
+  "input": "Hi {{   first_name\t}}!",
+  "expected": "Hi {{first_name}}!"
+ },
+ {
+  "label": "upper case",
+  "input": "Hi {{FIRST_NAME}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "title case underscore",
+  "input": "Hi {{First_Name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "camel case",
+  "input": "Hi {{firstName}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "pascal case",
+  "input": "Hi {{FirstName}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "words with space",
+  "input": "Hi {{first name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "words with space and caps",
+  "input": "Hi {{First Name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "hyphen",
+  "input": "Hi {{first-name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "dot",
+  "input": "Hi {{first.name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "single brace",
+  "input": "Hi {first_name}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "single brace camel",
+  "input": "Hi {firstName}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "single brace with spaces",
+  "input": "Hi { first_name }",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "triple braces",
+  "input": "Hi {{{first_name}}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "four braces",
+  "input": "Hi {{{{first_name}}}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "unbalanced open",
+  "input": "Hi {{first_name}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "unbalanced close",
+  "input": "Hi {first_name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "nested with spaces",
+  "input": "Hi {{ {{first_name}} }}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "alias first",
+  "input": "Hi {{first}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "alias fname",
+  "input": "Hi {{fname}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "alias given name",
+  "input": "Hi {{given_name}}",
+  "expected": "Hi {{first_name}}"
+ },
+ {
+  "label": "alias lead_first_name",
+  "input": "Hi {{lead_first_name}}",
+  "expected": "Hi {{Lead First Name}}"
+ },
+ {
+  "label": "lead first name lower",
+  "input": "Hi {{lead first name}}",
+  "expected": "Hi {{Lead First Name}}"
+ },
+ {
+  "label": "legacy lead first name kept",
+  "input": "Hi {{Lead First Name}}",
+  "expected": "Hi {{Lead First Name}}"
+ },
+ {
+  "label": "legacy odd case repaired",
+  "input": "Hi {{Lead First name}}",
+  "expected": "Hi {{Lead First Name}}"
+ },
+ {
+  "label": "recipient and prospect names are not guessed at (the Message Library refuses them)",
+  "input": "Hi {{recipient_name}} {{prospect_name}}",
+  "expected": "Hi {{recipient_name}} {{prospect_name}}"
+ },
+ {
+  "label": "last name camel",
+  "input": "{{lastName}}",
+  "expected": "{{last_name}}"
+ },
+ {
+  "label": "surname",
+  "input": "Mr {{surname}}",
+  "expected": "Mr {{last_name}}"
+ },
+ {
+  "label": "full name camel",
+  "input": "{{fullName}}",
+  "expected": "{{full_name}}"
+ },
+ {
+  "label": "name stays",
+  "input": "{{name}}",
+  "expected": "{{name}}"
+ },
+ {
+  "label": "company name",
+  "input": "at {{company_name}}",
+  "expected": "at {{company}}"
+ },
+ {
+  "label": "current company",
+  "input": "at {{currentCompany}}",
+  "expected": "at {{company}}"
+ },
+ {
+  "label": "organization",
+  "input": "at {{organization}}",
+  "expected": "at {{company}}"
+ },
+ {
+  "label": "lead company name legacy",
+  "input": "at {{Lead Company Name}}",
+  "expected": "at {{Lead Company Name}}"
+ },
+ {
+  "label": "job title",
+  "input": "as {{job_title}}",
+  "expected": "as {{Lead Job Title}}"
+ },
+ {
+  "label": "job title camel",
+  "input": "as {{jobTitle}}",
+  "expected": "as {{Lead Job Title}}"
+ },
+ {
+  "label": "title",
+  "input": "as {{title}}",
+  "expected": "as {{Lead Job Title}}"
+ },
+ {
+  "label": "occupation",
+  "input": "as {{Occupation}}",
+  "expected": "as {{occupation}}"
+ },
+ {
+  "label": "headline",
+  "input": "{{Headline}}",
+  "expected": "{{headline}}"
+ },
+ {
+  "label": "location",
+  "input": "in {{Location}}",
+  "expected": "in {{location}}"
+ },
+ {
+  "label": "lead location is never replaced at send",
+  "input": "in {{Lead Location}}",
+  "expected": "in {{location}}"
+ },
+ {
+  "label": "sender first name",
+  "input": "{{sender_first_name}}",
+  "expected": "{{Sender First Name}}"
+ },
+ {
+  "label": "sender name caps",
+  "input": "{{SENDER NAME}}",
+  "expected": "{{Sender Full Name}}"
+ },
+ {
+  "label": "your name",
+  "input": "{{your_name}}",
+  "expected": "{{Sender Full Name}}"
+ },
+ {
+  "label": "your company",
+  "input": "{{your_company}}",
+  "expected": "{{Sender Current Company}}"
+ },
+ {
+  "label": "sender title",
+  "input": "{{sender_title}}",
+  "expected": "{{Sender Occupation}}"
+ },
+ {
+  "label": "sender legacy kept",
+  "input": "{{Sender First Name}}",
+  "expected": "{{Sender First Name}}"
+ },
+ {
+  "label": "sender time at company",
+  "input": "{{sender time at company}}",
+  "expected": "{{Sender Time at Company}}"
+ },
+ {
+  "label": "several in one text",
+  "input": "Hi { firstName } at {{ Company }}, from {{your_name}}",
+  "expected": "Hi {{first_name}} at {{company}}, from {{Sender Full Name}}"
+ },
+ {
+  "label": "same variable twice",
+  "input": "{{ first_name }} {firstName}",
+  "expected": "{{first_name}} {{first_name}}"
+ },
+ {
+  "label": "multi line",
+  "input": "Hi {{ first_name }},\n\nQuick note about {company}.\n",
+  "expected": "Hi {{first_name}},\n\nQuick note about {{company}}.\n"
+ },
+ {
+  "label": "adjacent punctuation",
+  "input": "({{ first_name }}), {company}.",
+  "expected": "({{first_name}}), {{company}}."
+ },
+ {
+  "label": "unknown double stays",
+  "input": "Hi {{nickname}}",
+  "expected": "Hi {{nickname}}"
+ },
+ {
+  "label": "unknown with spaces untouched",
+  "input": "Hi {{ nickname }}",
+  "expected": "Hi {{ nickname }}"
+ },
+ {
+  "label": "unknown single stays",
+  "input": "Hi {nickname}",
+  "expected": "Hi {nickname}"
+ },
+ {
+  "label": "unknown mixed with known",
+  "input": "{{ foo_bar }} and {{ first_name }}",
+  "expected": "{{ foo_bar }} and {{first_name}}"
+ },
+ {
+  "label": "json-like braces untouched",
+  "input": "Use {\"a\": 1} please",
+  "expected": "Use {\"a\": 1} please"
+ },
+ {
+  "label": "code-like braces untouched",
+  "input": "if (x) { return 1; }",
+  "expected": "if (x) { return 1; }"
+ },
+ {
+  "label": "AI tag untouched",
+  "input": "Hi {{AI:opener:One line about {{ first_name }}'s post}}",
+  "expected": "Hi {{AI:opener:One line about {{ first_name }}'s post}}"
+ },
+ {
+  "label": "AI tag with spaces untouched",
+  "input": "{{ AI : x : a }} {{ first_name }}",
+  "expected": "{{ AI : x : a }} {{first_name}}"
+ },
+ {
+  "label": "AI tag lowercase untouched",
+  "input": "{{ai:x:say hi}} {firstName}",
+  "expected": "{{ai:x:say hi}} {{first_name}}"
+ },
+ {
+  "label": "AI tag between variables",
+  "input": "{{ first_name }} {{AI:a:b}} {{ company }}",
+  "expected": "{{first_name}} {{AI:a:b}} {{company}}"
+ },
+ {
+  "label": "no braces",
+  "input": "Hello there",
+  "expected": "Hello there"
+ },
+ {
+  "label": "empty",
+  "input": "",
+  "expected": ""
+ },
+ {
+  "label": "only braces",
+  "input": "{}",
+  "expected": "{}"
+ },
+ {
+  "label": "empty double braces",
+  "input": "{{}}",
+  "expected": "{{}}"
+ },
+ {
+  "label": "spaces only braces",
+  "input": "{{  }}",
+  "expected": "{{  }}"
+ },
+ {
+  "label": "bracket placeholder untouched",
+  "input": "Hi [first_name]",
+  "expected": "Hi [first_name]"
+ },
+ {
+  "label": "very long unknown untouched",
+  "input": "{{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}",
+  "expected": "{{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}}"
+ },
+ {
+  "label": "emoji around",
+  "input": "👋 {{ firstName }}! 🎉",
+  "expected": "👋 {{first_name}}! 🎉"
+ },
+ {
+  "label": "non ascii name untouched",
+  "input": "{{prénom}}",
+  "expected": "{{prénom}}"
+ },
+ {
+  "label": "idempotent legacy",
+  "input": "{{lead company}}",
+  "expected": "{{Lead Company}}"
+ },
+ {
+  "label": "deck link single brace",
+  "input": "Deck: {deck_link}",
+  "expected": "Deck: {{deck_link}}"
+ },
+ {
+  "label": "deck link spaced and cased",
+  "input": "Deck: {{ Deck Link }}",
+  "expected": "Deck: {{deck_link}}"
+ },
+ {
+  "label": "deck link upper snake",
+  "input": "Deck: {{DECK_LINK}}",
+  "expected": "Deck: {{deck_link}}"
+ },
+ {
+  "label": "deck link pitch deck words",
+  "input": "Deck: {{pitch deck link}} or {pitchDeck}",
+  "expected": "Deck: {{deck_link}} or {{deck_link}}"
+ },
+ {
+  "label": "deck link idempotent",
+  "input": "{{deck_link}}",
+  "expected": "{{deck_link}}"
+ }
+]

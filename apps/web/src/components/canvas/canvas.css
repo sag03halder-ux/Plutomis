@@ -1,0 +1,164 @@
+/*
+ * React Flow, dressed in Plutomis's own tokens (src/index.css). Only React Flow's unstyled base sheet is loaded
+ * (layout and pointer rules); everything visible below is ours and follows light and dark through the CSS variables.
+ */
+
+.gp-canvas.react-flow {
+  background: hsl(var(--background));
+  --xy-background-color: hsl(var(--background));
+}
+
+.gp-canvas .react-flow__background pattern circle,
+.gp-canvas .react-flow__background pattern path {
+  fill: hsl(var(--foreground) / 0.16);
+  stroke: none;
+}
+
+/* connectors */
+.gp-canvas .react-flow__edge-path {
+  color: hsl(var(--foreground) / 0.42);
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: color 120ms ease;
+}
+.gp-canvas .react-flow__edge:hover .react-flow__edge-path {
+  color: hsl(var(--foreground) / 0.7);
+}
+.gp-canvas .react-flow__edge.selected .react-flow__edge-path {
+  color: hsl(var(--primary));
+  stroke-width: 2.5;
+}
+.gp-canvas .react-flow__edge-interaction {
+  stroke-width: 24;
+}
+.gp-canvas .react-flow__arrowhead polyline,
+.gp-canvas .react-flow__arrowhead path {
+  stroke: hsl(var(--foreground) / 0.42) !important;
+  fill: hsl(var(--foreground) / 0.42) !important;
+}
+.gp-canvas .react-flow__edge.selected .react-flow__arrowhead polyline,
+.gp-canvas .react-flow__edge.selected .react-flow__arrowhead path {
+  stroke: hsl(var(--primary)) !important;
+  fill: hsl(var(--primary)) !important;
+}
+.gp-canvas .react-flow__connection-path {
+  stroke: hsl(var(--primary));
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* connection handles: small brand dots, hidden until the node is hovered, selected, or a connector is being drawn.
+   The dot is 10px but the hit area is bigger (the transparent border), so a finger or a shaky mouse still lands on it. */
+.gp-canvas .react-flow__handle {
+  width: 10px;
+  height: 10px;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 9999px;
+  border: 0;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 1px 4px hsl(0 0% 0% / 0.3);
+  opacity: 0;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.gp-canvas .react-flow__handle::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+}
+.gp-canvas .react-flow__node:hover .react-flow__handle,
+.gp-canvas .react-flow__node.selected .react-flow__handle,
+.gp-canvas.connecting .react-flow__handle {
+  opacity: 1;
+}
+.gp-canvas .react-flow__handle.connectingto,
+.gp-canvas .react-flow__handle:hover {
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(1.35);
+}
+.gp-canvas .react-flow__handle-top { --tx: -50%; --ty: -50%; }
+.gp-canvas .react-flow__handle-bottom { --tx: -50%; --ty: 50%; }
+.gp-canvas .react-flow__handle-left { --tx: -50%; --ty: -50%; }
+.gp-canvas .react-flow__handle-right { --tx: 50%; --ty: -50%; }
+
+/* selection box and group box */
+.gp-canvas .react-flow__selection {
+  background: hsl(var(--primary) / 0.07);
+  border: 1px solid hsl(var(--primary) / 0.55);
+  border-radius: 10px;
+}
+.gp-canvas .react-flow__nodesselection-rect {
+  background: transparent;
+  border: 1px dashed hsl(var(--primary) / 0.55);
+  border-radius: 10px;
+}
+
+/* resize: the node's own ring is the outline, so the edge lines are invisible (still draggable) and the corners are small white squares */
+.gp-canvas .react-flow__resize-control.handle {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1.5px solid hsl(var(--primary));
+  background: #fff;
+  box-shadow: 0 1px 3px hsl(0 0% 0% / 0.25);
+}
+.gp-canvas .react-flow__resize-control.line {
+  border-color: transparent;
+}
+
+/* minimap */
+.gp-canvas .react-flow__minimap {
+  overflow: hidden;
+  margin: 0 16px 16px 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  background: hsl(var(--card) / 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 24px -14px hsl(0 0% 0% / 0.4);
+}
+.gp-canvas .react-flow__minimap-mask {
+  fill: hsl(var(--background) / 0.6);
+  stroke: hsl(var(--primary) / 0.7);
+  stroke-width: 1.5;
+}
+.gp-canvas .gp-minimap-node {
+  fill: hsl(var(--muted-foreground) / 0.5);
+  stroke: none;
+  rx: 3;
+}
+.gp-canvas .gp-minimap-node.gp-minimap-frame {
+  fill: hsl(var(--muted-foreground) / 0.14);
+}
+.gp-canvas .gp-minimap-node.gp-minimap-record {
+  fill: hsl(var(--primary) / 0.6);
+}
+.gp-canvas .gp-minimap-node.gp-minimap-note {
+  fill: hsl(var(--warning) / 0.65);
+}
+.gp-canvas .gp-minimap-node.gp-minimap-shape {
+  fill: hsl(var(--info) / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-canvas .react-flow__handle,
+  .gp-canvas .react-flow__edge-path {
+    transition: none;
+  }
+}
+
+/* cursors per tool */
+.gp-canvas.gp-tool-place .react-flow__pane {
+  cursor: crosshair;
+}
+.gp-canvas.gp-tool-hand .react-flow__pane {
+  cursor: grab;
+}
+.gp-canvas.gp-tool-hand .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+.gp-canvas .react-flow__node {
+  /* the nodes draw their own selection ring */
+  outline: none;
+}

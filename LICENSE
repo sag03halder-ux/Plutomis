@@ -1,0 +1,92 @@
+Plutomis Community License 1.0
+
+Copyright (c) 2026 Chimera Venture Private Limited. All rights not expressly granted in these terms are reserved.
+
+1. Acceptance
+
+By downloading, installing, running, copying or modifying the Software, You agree to these terms. If You do not agree, You may not use the Software.
+
+2. What You may do
+
+Subject to Section 3, the Licensor grants You a worldwide, non-exclusive, royalty-free, non-transferable and non-sublicensable licence to:
+
+  1. install and run the Software on infrastructure You control;
+  2. copy and modify the Software and make derivative works of it; and
+  3. share unmodified or modified copies of the Software with others free of charge, for non-commercial purposes, together with these terms.
+
+3. Permitted purposes and limits
+
+You may use the Software only for:
+
+  1. Internal Business Use: running Your Organization's own client acquisition, sales, marketing and customer work, for leads and customers that are Your Organization's own; or
+  2. personal or non-commercial use, including study, evaluation, teaching and research.
+
+You may not:
+
+  1. sell, rent, lease, license or otherwise charge anyone for the Software or for access to it;
+  2. offer the Software, or a substantial part of its features, to anyone outside Your Organization as a hosted, managed or embedded service, including as part of another product;
+  3. give anyone outside Your Organization, including an agency's clients, their own account, workspace or sub-account in the Software (agency and white-label use is offered only on an Agency Dedicated Server under a Commercial Licence);
+  4. run more than one workspace in a single installation of the Software;
+  5. rebrand, white-label or present the Software as Your own product;
+  6. use the Software to build or train a product that competes with Plutomis;
+  7. remove, change or hide any licensing, copyright or trademark notice, or the "Powered by Plutomis" attribution shown in the Software's user interface;
+  8. disable, bypass or work around any licence-key check, or unlock Commercial Components without a valid Commercial Licence; or
+  9. use the Software in any way not expressly allowed here.
+
+4. Services around the Software
+
+You may charge for Your own services around the Software, such as consulting, installation, setup or workflow design, for a customer that runs the Software for its own Internal Business Use under its own acceptance of these terms. You may not charge for the Software itself, host it for that customer, or give that customer's clients access to it.
+
+5. Commercial Components
+
+Any file or folder whose path contains /ee/ or .ee., and the separate plutomis-enterprise repository, is a Commercial Component. Commercial Components are not licensed under these terms. You may read, copy and modify them for development and testing only. Using them in production requires a valid Plutomis Commercial Licence.
+
+6. AI features
+
+AI features in the Software, including the Inbox's AI reply drafts, call an AI model provider using an API key that You supply. You are responsible for Your agreement with that provider, its fees, and the data You send to it. These terms give You no access to any AI model through the Licensor.
+
+7. Usage data
+
+By default the Software sends the Licensor anonymous usage counts, such as the version in use and the number of contacts and users. It never sends Your contacts, messages or other content. You may switch this off in the Software's settings.
+
+8. Contributions
+
+The Licensor accepts contributions only from people who have signed the Plutomis Contributor License Agreement. Under that agreement, contributors keep the copyright in their contributions and grant the Licensor a perpetual, worldwide, royalty-free licence to use, modify, relicense and distribute them. Contributions are then licensed to everyone under these terms.
+
+9. Patents
+
+The Licensor grants You a licence under any patent claims it can license that the Software, as provided by the Licensor, would infringe. This does not cover infringement caused by Your own changes. If You or Your Organization claim, in court or in writing, that the Software infringes a patent, this patent licence ends immediately.
+
+10. Notices
+
+Anyone who receives the Software or any part of it from You must also receive these terms. If You modify the Software, You must add a clear notice saying that You changed it.
+
+11. Trademarks
+
+These terms give You no right to use the Plutomis name, logo or other trademarks, except to truthfully say where the Software came from and to keep the "Powered by Plutomis" attribution required by Section 3.
+
+12. Termination
+
+Any use outside these terms is unlicensed, and Your licence ends automatically. If the Licensor tells You in writing about a breach and You fully stop it within 30 days, Your licence is restored as if it had never ended. A second breach after that ends Your licence for good.
+
+13. No warranty and no liability
+
+The Software is provided "as is", without any warranty, express or implied, including fitness for a purpose. To the fullest extent the law allows, the Licensor is not liable for any damages arising from these terms or from use of the Software.
+
+14. Governing law and disputes
+
+These terms are governed by the laws of India. The courts at Kolkata have exclusive jurisdiction. If You are located outside India, any dispute will instead be settled by arbitration under the Arbitration and Conciliation Act 1996, seated at Kolkata, in English, before a sole arbitrator.
+
+15. Definitions
+
+  - Licensor: Chimera Venture Private Limited, having its registered office at Kolkata, West Bengal 700084, India, which owns and develops Plutomis.
+  - Software: the Plutomis source code and builds the Licensor makes available under these terms, excluding Commercial Components and third-party components, which keep their own licences.
+  - You: the individual or entity that accepts these terms.
+  - Your Organization: any company, firm, sole proprietorship or other organization You work for or act on behalf of, plus anything that controls it, is controlled by it, or is under common control with it.
+  - Internal Business Use: use by Your Organization and its employees and individual contractors, for Your Organization's own operations, and not for the benefit of any third party's operations.
+  - Commercial Licence: a separate written agreement with the Licensor, the Plutomis Commercial Licence.
+  - Agency Dedicated Server: a Plutomis installation that the Licensor hosts for one customer under a Commercial Licence and that may serve that customer's clients.
+
+16. General
+
+If any part of these terms is found unenforceable, it is limited to the minimum extent needed and the rest stays in force. The Licensor may publish new versions of these terms; each version applies to the releases of the Software that carry it, and You may keep using a release under the version it came with. The Licensor's failure to enforce any part of these terms is not a waiver. These terms are the whole agreement between You and the Licensor about the Software, unless You also sign a Commercial Licence.

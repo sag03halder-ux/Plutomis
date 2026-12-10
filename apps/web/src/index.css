@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 223 100% 99%;
+        --foreground: 223 47% 6%;
+        --card: 223 100% 99%;
+        --card-foreground: 223 47% 6%;
+        --popover: 223 100% 99%;
+        --popover-foreground: 223 47% 6%;
+        --primary: 212 100% 41%;
+        --primary-foreground: 223 100% 99%;
+        --secondary: 222 30% 96%;
+        --secondary-foreground: 223 40% 9%;
+        --muted: 222 30% 96%;
+        --muted-foreground: 222 13% 45%;
+        --accent: 222 30% 96%;
+        --accent-foreground: 223 40% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 223 100% 99%;
+        --border: 222 30% 90%;
+        --input: 222 30% 90%;
+        --ring: 212 100% 41%;
+        --radius: 0.5rem;
+        --sidebar-background: 222 40% 97%;
+        --sidebar-foreground: 223 47% 6%;
+        --sidebar-primary: 212 100% 41%;
+        --sidebar-primary-foreground: 223 100% 99%;
+        --sidebar-accent: 222 30% 96%;
+        --sidebar-accent-foreground: 223 40% 9%;
+        --sidebar-border: 222 30% 90%;
+        --sidebar-ring: 212 100% 41%;
+        --chart-1: 207 100% 50%;
+        --chart-2: 215 90% 50%;
+        --chart-3: 220 85% 48%;
+        --chart-4: 205 85% 52%;
+        --chart-5: 195 80% 45%;
+        --chart-6: 185 75% 42%;
+        --status-green: 142 71% 45%;
+        --status-amber: 38 92% 50%;
+        --status-red: 0 72% 50%;
+        --status-blue: 207 100% 50%;
+        --status-slate: 215 20% 65%;
+        --surface-raised: 223 47% 6%;
+        /* Semantic status colours (redesign R0). One meaning per colour: success = working or good, info = waiting or
+           informational, warning = needs a person, danger = broken or negative, neutral = inactive or not started.
+           solid = dots, bars, icons. bg = tint behind text. fg = text on the tint or on the page (about 5:1 or better). */
+        --success: 142 72% 33%;
+        --success-bg: 142 72% 33% / 0.1;
+        --success-fg: 142 72% 24%;
+        --warning: 32 95% 44%;
+        --warning-bg: 32 95% 44% / 0.14;
+        --warning-fg: 26 90% 30%;
+        --danger: 0 72% 51%;
+        --danger-bg: 0 72% 51% / 0.1;
+        --danger-fg: 0 74% 38%;
+        --info: 221 83% 53%;
+        --info-bg: 221 83% 53% / 0.1;
+        --info-fg: 224 76% 40%;
+        --neutral: 215 16% 52%;
+        --neutral-bg: 215 16% 52% / 0.12;
+        --neutral-fg: 215 19% 30%;
+        /* Density: set by data-density on <html>. Components read these instead of hard coding heights. */
+        --control-h: 2.25rem;
+        --row-h: 3rem;
+        --cell-py: 0.75rem;
+    }
+
+    .dark {
+        --background: 223 47% 6%;
+        --foreground: 223 100% 99%;
+        --card: 223 47% 6%;
+        --card-foreground: 223 100% 99%;
+        --popover: 223 47% 6%;
+        --popover-foreground: 223 100% 99%;
+        --primary: 207 100% 50%;
+        --primary-foreground: 223 47% 6%;
+        --secondary: 222 33% 15%;
+        --secondary-foreground: 223 100% 99%;
+        --muted: 222 33% 15%;
+        --muted-foreground: 222 17% 64%;
+        --accent: 222 33% 15%;
+        --accent-foreground: 223 100% 99%;
+        --destructive: 0 62.8% 50.6%;
+        --destructive-foreground: 223 100% 99%;
+        --border: 222 33% 15%;
+        --input: 222 33% 15%;
+        --ring: 207 100% 50%;
+        --sidebar-background: 223 40% 9%;
+        --sidebar-foreground: 223 100% 99%;
+        --sidebar-primary: 207 100% 50%;
+        --sidebar-primary-foreground: 223 47% 6%;
+        --sidebar-accent: 222 33% 15%;
+        --sidebar-accent-foreground: 223 100% 99%;
+        --sidebar-border: 222 33% 15%;
+        --sidebar-ring: 207 100% 50%;
+        --chart-1: 207 100% 50%;
+        --chart-2: 142 71% 45%;
+        --chart-3: 38 92% 50%;
+        --chart-4: 0 72% 50%;
+        --chart-5: 215 20% 65%;
+        --chart-6: 185 75% 47%;
+        --status-green: 142 71% 55%;
+        --status-amber: 38 92% 56%;
+        --status-red: 0 72% 58%;
+        --status-blue: 217 91% 65%;
+        --status-slate: 215 16% 65%;
+        --surface-raised: 223 40% 9%;
+        --success: 142 69% 58%;
+        --success-bg: 142 69% 58% / 0.15;
+        --success-fg: 142 77% 73%;
+        --warning: 43 96% 56%;
+        --warning-bg: 43 96% 56% / 0.15;
+        --warning-fg: 46 97% 65%;
+        --danger: 0 91% 71%;
+        --danger-bg: 0 91% 71% / 0.15;
+        --danger-fg: 0 94% 82%;
+        --info: 213 94% 68%;
+        --info-bg: 213 94% 68% / 0.15;
+        --info-fg: 212 96% 78%;
+        --neutral: 215 20% 65%;
+        --neutral-bg: 215 20% 65% / 0.15;
+        --neutral-fg: 213 27% 84%;
+    }
+}
+
+/* Compact density: data-density="compact" on <html> (set by the density switch) or on one component. Touch devices keep the comfortable sizes. */
+@media (hover: hover) and (pointer: fine) {
+    [data-density="compact"] {
+        --control-h: 2rem;
+        --row-h: 2.25rem;
+        --cell-py: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
+    /* Keyboard focus is always visible (WCAG 2.4.7). Components that draw their own ring (focus-visible:ring-2
+       with focus-visible:outline-none) keep theirs, because their class is more specific than this rule. */
+    *:focus-visible {
+        outline: 2px solid hsl(var(--ring));
+        outline-offset: 2px;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+      background: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* Smooth scrolling, only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Text floor: nothing under 12px. Pages stop using these sizes as they are migrated; until then this keeps the
+   legacy ones readable without touching every file. New code uses text-xs (12px) or larger. */
+.text-\[8px\],
+.text-\[9px\],
+.text-\[10px\],
+.text-\[11px\] {
+    font-size: 0.75rem;
+}
+
+/* Skip link: first focusable element of the app shell, visible only while it has focus. */
+.skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: calc(var(--radius) - 2px);
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 0 0 1px hsl(var(--border)), 0 4px 12px -2px rgb(0 0 0 / 0.15);
+}
+.skip-link:focus {
+    transform: none;
+}
+
+/* Subtle card glow on primary accent */
+.card-glow {
+    box-shadow: 0 0 0 1px hsl(var(--border)), 0 2px 8px -2px hsl(var(--primary) / 0.08);
+}
+
+/* Status dot pulse */
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+.pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .pulse-dot,
+    .animate-pulse {
+        animation: none;
+    }
+}
+
+/* The Copilot avatar (blobatar) stops its idle animation while the tab is hidden */
+[data-copilot-blobatar][data-paused="true"] * {
+    animation-play-state: paused !important;
+}
+
+/* Variable chips inside the message editor (components/campaigns/LexicalMessageEditor). Token colours, so they read in
+   both themes; the AI chip is told apart by its dashed border and its sparkle, not by colour alone. */
+.lexical-smart-tag,
+.lexical-ai-tag {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
+    user-select: none;
+}
+.lexical-smart-tag {
+    background: hsl(var(--info-bg));
+    color: hsl(var(--info-fg));
+    border: 1px solid hsl(var(--info) / 0.35);
+}
+/* A variable the sender does not fill in (it would be sent as written): a danger tint and a dashed border, so it is not told apart by colour alone. */
+.lexical-smart-tag--invalid {
+    background: hsl(var(--danger-bg));
+    color: hsl(var(--danger-fg));
+    border: 1px dashed hsl(var(--danger) / 0.6);
+}
+.lexical-ai-tag {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border: 1px dashed hsl(var(--primary) / 0.5);
+}

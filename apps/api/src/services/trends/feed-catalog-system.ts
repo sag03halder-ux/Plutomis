@@ -1,0 +1,861 @@
+/**
+ * Phase 9.6 — System-level feed catalog.
+ * Only feeds verified to return valid XML from cloud containers.
+ * Scraped ONCE system-wide, shared across all user monitors.
+ *
+ * Key: stable feed ID (used as source_type in system_articles).
+ * URL: verified working RSS/Atom feed URL.
+ * category: for organization in the UI.
+ */
+export const FEED_CATALOG = {
+    // ── AI / ML ──────────────────────────────────────────────────────────────
+    "mit_tech_review": {
+        url: "https://www.technologyreview.com/feed/",
+        label: "MIT Tech Review",
+        category: "ai",
+        description: "AI, biotech, computing research",
+    },
+    "huggingface": {
+        url: "https://huggingface.co/blog/feed.xml",
+        label: "Hugging Face Blog",
+        category: "ai",
+        description: "Open-source ML models & tools",
+    },
+    "analytics_vidhya": {
+        url: "https://www.analyticsvidhya.com/feed/",
+        label: "Analytics Vidhya",
+        category: "ai",
+        description: "Data science & ML tutorials",
+    },
+    "towards_data_science": {
+        url: "https://towardsdatascience.com/feed",
+        label: "Towards Data Science",
+        category: "ai",
+        description: "ML & AI articles on Medium",
+    },
+    "ai_business": {
+        url: "https://aibusiness.com/rss.xml",
+        label: "AI Business",
+        category: "ai",
+        description: "Artificial intelligence industry",
+    },
+    "import_ai": {
+        url: "https://importai.substack.com/feed",
+        label: "Import AI",
+        category: "ai",
+        description: "AI research & policy (Substack)",
+    },
+    "the_gradient": {
+        url: "https://thegradient.pub/rss/",
+        label: "The Gradient",
+        category: "ai",
+        description: "ML research & ideas",
+    },
+    "ai_news": {
+        url: "https://www.artificialintelligence-news.com/feed/",
+        label: "AI News",
+        category: "ai",
+        description: "Daily AI industry news",
+    },
+    // ── DEVELOPER ────────────────────────────────────────────────────────────
+    "hn_frontpage": {
+        url: "https://hnrss.org/frontpage",
+        label: "Hacker News Frontpage",
+        category: "developer",
+        description: "Top HN stories",
+    },
+    "hn_newest": {
+        url: "https://hnrss.org/newest",
+        label: "Hacker News Newest",
+        category: "developer",
+        description: "New HN submissions",
+    },
+    "hn_ask": {
+        url: "https://hnrss.org/ask",
+        label: "HN Ask HN",
+        category: "developer",
+        description: "HN community questions",
+    },
+    "hn_show": {
+        url: "https://hnrss.org/show",
+        label: "HN Show HN",
+        category: "developer",
+        description: "HN show-off posts",
+    },
+    "hn_best": {
+        url: "https://hnrss.org/best",
+        label: "HN Best",
+        category: "developer",
+        description: "HN top by score",
+    },
+    "devto": {
+        url: "https://dev.to/feed",
+        label: "Dev.to",
+        category: "developer",
+        description: "Community dev articles",
+    },
+    "stack_overflow": {
+        url: "https://stackoverflow.com/feeds",
+        label: "Stack Overflow Blog",
+        category: "developer",
+        description: "Q&A community blog",
+    },
+    "stack_exchange": {
+        url: "https://stackexchange.com/feeds",
+        label: "Stack Exchange",
+        category: "developer",
+        description: "All Stack Exchange sites",
+    },
+    "codrops": {
+        url: "https://tympanus.net/codrops/feed/",
+        label: "Codrops",
+        category: "developer",
+        description: "Web design & development",
+    },
+    "smashing_mag": {
+        url: "https://www.smashingmagazine.com/feed/",
+        label: "Smashing Magazine",
+        category: "developer",
+        description: "Web dev, design, UX",
+    },
+    "github_blog": {
+        url: "https://github.blog/feed/",
+        label: "GitHub Blog",
+        category: "developer",
+        description: "GitHub engineering & product",
+    },
+    "docker_blog": {
+        url: "https://www.docker.com/feed/",
+        label: "Docker Blog",
+        category: "developer",
+        description: "Containers & DevOps",
+    },
+    "kubernetes": {
+        url: "https://kubernetes.io/feed.xml",
+        label: "Kubernetes Blog",
+        category: "developer",
+        description: "K8s releases & community",
+    },
+    "cloudflare": {
+        url: "https://blog.cloudflare.com/rss/",
+        label: "Cloudflare Blog",
+        category: "developer",
+        description: "Web performance & security",
+    },
+    "redhat": {
+        url: "https://www.redhat.com/en/rss/blog",
+        label: "Red Hat Blog",
+        category: "developer",
+        description: "Enterprise open source",
+    },
+    // ── TECH NEWS ─────────────────────────────────────────────────────────────
+    "techcrunch": {
+        url: "https://techcrunch.com/feed/",
+        label: "TechCrunch",
+        category: "tech",
+        description: "Startup & tech news",
+    },
+    "theverge": {
+        url: "https://www.theverge.com/rss/index.xml",
+        label: "The Verge",
+        category: "tech",
+        description: "Technology, science, culture",
+    },
+    "arstechnica": {
+        url: "https://feeds.arstechnica.com/arstechnica/index",
+        label: "Ars Technica",
+        category: "tech",
+        description: "In-depth tech & science",
+    },
+    "wired": {
+        url: "https://www.wired.com/feed/rss",
+        label: "Wired",
+        category: "tech",
+        description: "Tech culture & business",
+    },
+    "zdnet": {
+        url: "https://www.zdnet.com/news/rss.xml",
+        label: "ZDNet",
+        category: "tech",
+        description: "Enterprise tech & software",
+    },
+    "techradar": {
+        url: "https://www.techradar.com/rss",
+        label: "TechRadar",
+        category: "tech",
+        description: "Gadgets & how-to",
+    },
+    "engadget": {
+        url: "https://www.engadget.com/rss.xml",
+        label: "Engadget",
+        category: "tech",
+        description: "Gadgets & entertainment",
+    },
+    "venturebeat": {
+        url: "https://venturebeat.com/feed/",
+        label: "VentureBeat",
+        category: "tech",
+        description: "AI, gaming, enterprise",
+    },
+    "quartz": {
+        url: "https://qz.com/feed",
+        label: "Quartz",
+        category: "tech",
+        description: "Global business & tech",
+    },
+    "stratechery": {
+        url: "https://stratechery.com/feed/",
+        label: "Stratechery",
+        category: "tech",
+        description: "Tech strategy & analysis",
+    },
+    "decrypt": {
+        url: "https://decrypt.co/feed",
+        label: "Decrypt",
+        category: "tech",
+        description: "Crypto & blockchain",
+    },
+    "cointelegraph": {
+        url: "https://cointelegraph.com/rss",
+        label: "Cointelegraph",
+        category: "tech",
+        description: "Crypto journalism",
+    },
+    "coindesk": {
+        url: "https://www.coindesk.com/arc/outboundfeeds/rss/",
+        label: "CoinDesk",
+        category: "tech",
+        description: "Bitcoin & crypto news",
+    },
+    "the_block": {
+        url: "https://www.theblock.co/rss.xml",
+        label: "The Block",
+        category: "tech",
+        description: "Crypto & blockchain",
+    },
+    "kotaku": {
+        url: "https://kotaku.com/rss",
+        label: "Kotaku",
+        category: "tech",
+        description: "Gaming & tech culture",
+    },
+    "ign": {
+        url: "http://feeds.ign.com/ign/all",
+        label: "IGN",
+        category: "tech",
+        description: "Gaming, movies, tech",
+    },
+    "polygon": {
+        url: "https://www.polygon.com/rss/index.xml",
+        label: "Polygon",
+        category: "tech",
+        description: "Gaming & entertainment",
+    },
+    "buzzfeed": {
+        url: "https://www.buzzfeed.com/feed.xml",
+        label: "BuzzFeed",
+        category: "tech",
+        description: "Tech & culture",
+    },
+    "rest_of_world": {
+        url: "https://restofworld.org/feed/",
+        label: "Rest of World",
+        category: "tech",
+        description: "Global tech & society",
+    },
+    "noema": {
+        url: "https://www.noemamag.com/feed/",
+        label: "Noema Magazine",
+        category: "tech",
+        description: "Technology & society",
+    },
+    // ── BUSINESS / SaaS ───────────────────────────────────────────────────────
+    "saastr": {
+        url: "https://www.saastr.com/feed/",
+        label: "SaaStr",
+        category: "business",
+        description: "B2B SaaS community",
+    },
+    "startup_grind": {
+        url: "https://medium.com/feed/startup-grind",
+        label: "Startup Grind",
+        category: "business",
+        description: "Startup stories & advice",
+    },
+    "producthunt": {
+        url: "https://www.producthunt.com/feed",
+        label: "Product Hunt",
+        category: "business",
+        description: "New products daily",
+    },
+    // ── FINANCE ──────────────────────────────────────────────────────────────
+    "bloomberg_markets": {
+        url: "https://feeds.bloomberg.com/markets/news.rss",
+        label: "Bloomberg Markets",
+        category: "finance",
+        description: "Markets & business news",
+    },
+    "bloomberg_tech": {
+        url: "https://feeds.bloomberg.com/technology/news.rss",
+        label: "Bloomberg Tech",
+        category: "finance",
+        description: "Tech industry news",
+    },
+    "financial_times": {
+        url: "https://www.ft.com/rss/home",
+        label: "Financial Times",
+        category: "finance",
+        description: "Global business & finance",
+    },
+    // ── GENERAL NEWS ─────────────────────────────────────────────────────────
+    "bbc_news": {
+        url: "http://feeds.bbci.co.uk/news/rss.xml",
+        label: "BBC News",
+        category: "general",
+        description: "BBC top stories",
+    },
+    "bbc_world": {
+        url: "http://feeds.bbci.co.uk/news/world/rss.xml",
+        label: "BBC World",
+        category: "general",
+        description: "World news from BBC",
+    },
+    "guardian": {
+        url: "https://www.theguardian.com/world/rss",
+        label: "The Guardian",
+        category: "general",
+        description: "World news & analysis",
+    },
+    "guardian_tech": {
+        url: "https://www.theguardian.com/technology/rss",
+        label: "Guardian Tech",
+        category: "general",
+        description: "Technology news",
+    },
+    "npr": {
+        url: "https://feeds.npr.org/1001/rss.xml",
+        label: "NPR News",
+        category: "general",
+        description: "NPR top stories",
+    },
+    "npr_tech": {
+        url: "https://feeds.npr.org/1019/rss.xml",
+        label: "NPR Technology",
+        category: "general",
+        description: "NPR tech & science",
+    },
+    "aljazeera": {
+        url: "https://www.aljazeera.com/xml/rss/all.xml",
+        label: "Al Jazeera",
+        category: "general",
+        description: "International news",
+    },
+    "france24": {
+        url: "https://www.france24.com/en/rss",
+        label: "France 24",
+        category: "general",
+        description: "International news",
+    },
+    "atlantic": {
+        url: "https://www.theatlantic.com/feed/all/",
+        label: "The Atlantic",
+        category: "general",
+        description: "Politics, tech, culture",
+    },
+    "foreign_policy": {
+        url: "https://foreignpolicy.com/feed/",
+        label: "Foreign Policy",
+        category: "general",
+        description: "Global affairs",
+    },
+    "sifted": {
+        url: "https://sifted.eu/feed/",
+        label: "Sifted (EU/UK)",
+        category: "general",
+        description: "European startup ecosystem",
+    },
+    "vox": {
+        url: "https://www.vox.com/rss/index.xml",
+        label: "Vox",
+        category: "general",
+        description: "Explainer journalism",
+    },
+    "dw_news": {
+        url: "https://rss.dw.com/rdf/rss-en-all",
+        label: "DW News",
+        category: "general",
+        description: "Deutsche Welle global",
+    },
+    // ── SCIENCE / RESEARCH ─────────────────────────────────────────────────
+    "science_daily": {
+        url: "https://www.sciencedaily.com/rss/all.xml",
+        label: "Science Daily",
+        category: "science",
+        description: "Latest science news",
+    },
+    "new_scientist": {
+        url: "https://www.newscientist.com/feed/home/",
+        label: "New Scientist",
+        category: "science",
+        description: "Science news & features",
+    },
+    "ieee_spectrum": {
+        url: "https://spectrum.ieee.org/feeds/feed.rss",
+        label: "IEEE Spectrum",
+        category: "science",
+        description: "Engineering & technology",
+    },
+    "quanta": {
+        url: "https://www.quantamagazine.org/feed/",
+        label: "Quanta Magazine",
+        category: "science",
+        description: "Mathematics & science",
+    },
+    "nasa": {
+        url: "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+        label: "NASA Breaking News",
+        category: "science",
+        description: "NASA missions & discoveries",
+    },
+    // ── CYBERSECURITY ───────────────────────────────────────────────────────
+    "thehackernews": {
+        url: "https://feeds.feedburner.com/TheHackersNews",
+        label: "The Hacker News",
+        category: "security",
+        description: "Cybersecurity news",
+    },
+    "darkreading": {
+        url: "https://www.darkreading.com/rss.xml",
+        label: "Dark Reading",
+        category: "security",
+        description: "Cybersecurity strategies",
+    },
+    "bleepingcomputer": {
+        url: "https://www.bleepingcomputer.com/feed/",
+        label: "Bleeping Computer",
+        category: "security",
+        description: "Tech news & security",
+    },
+    "securityweek": {
+        url: "https://www.securityweek.com/feed/",
+        label: "Security Week",
+        category: "security",
+        description: "Cybersecurity news",
+    },
+    "krebs": {
+        url: "https://krebsonsecurity.com/feed/",
+        label: "Krebs on Security",
+        category: "security",
+        description: "Cybersecurity investigations",
+    },
+    "schneier": {
+        url: "https://www.schneier.com/feed/atom/",
+        label: "Schneier on Security",
+        category: "security",
+        description: "Security & cryptography",
+    },
+    "cisa": {
+        url: "https://www.cisa.gov/uscert/ncas/alerts.xml",
+        label: "CISA Alerts",
+        category: "security",
+        description: "US cyber advisories",
+    },
+    // ── MARKETING / SALES ───────────────────────────────────────────────────
+    "hubspot": {
+        url: "https://blog.hubspot.com/marketing/feed",
+        label: "HubSpot Marketing",
+        category: "marketing",
+        description: "Inbound marketing & sales",
+    },
+    "ahrefs": {
+        url: "https://ahrefs.com/blog/feed/",
+        label: "Ahrefs Blog",
+        category: "marketing",
+        description: "SEO & digital marketing",
+    },
+    "moz": {
+        url: "https://moz.com/blog/feed",
+        label: "Moz Blog",
+        category: "marketing",
+        description: "SEO insights & tools",
+    },
+    "adweek": {
+        url: "https://www.adweek.com/feed/",
+        label: "Adweek",
+        category: "marketing",
+        description: "Advertising & marketing",
+    },
+    "martech": {
+        url: "https://martech.org/feed/",
+        label: "MarTech Today",
+        category: "marketing",
+        description: "Marketing technology",
+    },
+    "intercom": {
+        url: "https://www.intercom.com/blog/feed",
+        label: "Intercom Blog",
+        category: "marketing",
+        description: "Customer engagement",
+    },
+    "sales_hacker": {
+        url: "https://saleshacker.com/feed/",
+        label: "Sales Hacker",
+        category: "marketing",
+        description: "Sales tips & trends",
+    },
+    // ── ENGINEERING BLOGS ──────────────────────────────────────────────────
+    "netflix_techblog": {
+        url: "https://netflixtechblog.com/feed",
+        label: "Netflix Tech Blog",
+        category: "engineering",
+        description: "Netflix engineering",
+    },
+    "airbnb_eng": {
+        url: "https://medium.com/feed/airbnb-engineering",
+        label: "Airbnb Engineering",
+        category: "engineering",
+        description: "Airbnb tech & product",
+    },
+    "spotify_eng": {
+        url: "https://engineering.atspotify.com/feed/",
+        label: "Spotify Engineering",
+        category: "engineering",
+        description: "Spotify tech & infra",
+    },
+    // ── INTERNATIONAL ──────────────────────────────────────────────────────
+    "tech_eu": {
+        url: "https://tech.eu/feed/",
+        label: "Tech.eu",
+        category: "international",
+        description: "European tech news",
+    },
+    "eu_startups": {
+        url: "https://www.eu-startups.com/feed/",
+        label: "EU-Startups",
+        category: "international",
+        description: "European startups",
+    },
+    "diginomica": {
+        url: "https://diginomica.com/rss.xml",
+        label: "Diginomica",
+        category: "international",
+        description: "IT research & analysis",
+    },
+    // ── GOOGLE NEWS ─────────────────────────────────────────────────────────
+    "google_news_tech": {
+        url: "https://news.google.com/rss/search?q=technology",
+        label: "Google News: Technology",
+        category: "aggregator",
+        description: "Top tech news from Google",
+    },
+    "bing_news": {
+        url: "https://www.bing.com/news/search?q=technology&format=rss",
+        label: "Bing News: Technology",
+        category: "aggregator",
+        description: "Top tech news from Bing",
+    },
+    "linode": {
+        url: "https://www.linode.com/blog/feed/",
+        label: "Linode Blog",
+        category: "aggregator",
+        description: "Cloud tutorials & news",
+    },
+    // ── INDUSTRY (2026-11-20, migration 196) ─────────────────────────────────
+    // The catalog was tech and general news: in three days 4,429 articles matched "freight" twice and "cold email" or "lead generation"
+    // never, so monitors for freight, sales or jewelry customers found nothing. These are the industry publications that answered.
+    "freightwaves": {
+        url: "https://www.freightwaves.com/news/feed",
+        label: "FreightWaves",
+        category: "logistics",
+        description: "Freight markets, brokerage, trucking",
+    },
+    "supplychaindive": {
+        url: "https://www.supplychaindive.com/feeds/news/",
+        label: "Supply Chain Dive",
+        category: "logistics",
+        description: "Supply chain and logistics news",
+    },
+    "transport_topics": {
+        url: "https://www.ttnews.com/rss.xml",
+        label: "Transport Topics",
+        category: "logistics",
+        description: "Trucking and freight transportation news",
+    },
+    "dc_velocity": {
+        url: "https://www.dcvelocity.com/feeds/feed.rss",
+        label: "DC Velocity",
+        category: "logistics",
+        description: "Logistics, warehousing and distribution",
+    },
+    "joc": {
+        url: "https://www.joc.com/rssfeed",
+        label: "Journal of Commerce",
+        category: "logistics",
+        description: "Shipping, freight and trade",
+    },
+    "ccj": {
+        url: "https://www.ccjdigital.com/feed",
+        label: "CCJ",
+        category: "logistics",
+        description: "Commercial carriers and fleets",
+    },
+    "hubspot_sales": {
+        url: "https://blog.hubspot.com/sales/rss.xml",
+        label: "HubSpot Sales Blog",
+        category: "sales",
+        description: "Sales and prospecting",
+    },
+    "hubspot_marketing": {
+        url: "https://blog.hubspot.com/marketing/rss.xml",
+        label: "HubSpot Marketing Blog",
+        category: "marketing",
+        description: "Marketing and demand generation",
+    },
+    "close_blog": {
+        url: "https://close.com/blog/rss.xml",
+        label: "Close Blog",
+        category: "sales",
+        description: "Outbound, cold email and sales process",
+    },
+    "marketing_dive": {
+        url: "https://www.marketingdive.com/feeds/news/",
+        label: "Marketing Dive",
+        category: "marketing",
+        description: "Marketing industry news",
+    },
+    "instore_mag": {
+        url: "https://instoremag.com/feed/",
+        label: "INSTORE",
+        category: "retail",
+        description: "Jewelry retail news",
+    },
+    // More industry, sales, business and AI sources (2026-11-20). Each answered from the server on 2026-11-20 with recent posts.
+    "supply_chain_brain": {
+        url: "https://www.supplychainbrain.com/rss",
+        label: "SupplyChainBrain",
+        category: "logistics",
+        description: "Supply chain and logistics news",
+    },
+    "sc247": {
+        url: "https://www.supplychain247.com/rss/all/feeds",
+        label: "Supply Chain 24/7",
+        category: "logistics",
+        description: "Warehousing, transportation and supply chain",
+    },
+    "logistics_viewpoints": {
+        url: "https://logisticsviewpoints.com/feed/",
+        label: "Logistics Viewpoints",
+        category: "logistics",
+        description: "Supply chain technology and analysis",
+    },
+    "trucking_info": {
+        url: "https://www.truckinginfo.com/rss",
+        label: "HDT Trucking Info",
+        category: "logistics",
+        description: "Fleets and trucking operations",
+    },
+    "overdrive": {
+        url: "https://www.overdriveonline.com/feed",
+        label: "Overdrive",
+        category: "logistics",
+        description: "Owner operators and small fleets",
+    },
+    "landline": {
+        url: "https://landline.media/feed/",
+        label: "Land Line",
+        category: "logistics",
+        description: "Trucking news for owner operators",
+    },
+    "dat_blog": {
+        url: "https://www.dat.com/blog/feed",
+        label: "DAT Freight",
+        category: "logistics",
+        description: "Spot freight rates and load boards",
+    },
+    "truckstop_blog": {
+        url: "https://truckstop.com/blog/feed/",
+        label: "Truckstop",
+        category: "logistics",
+        description: "Carriers, brokers and load boards",
+    },
+    "freightcaviar": {
+        url: "https://www.freightcaviar.com/rss",
+        label: "FreightCaviar",
+        category: "logistics",
+        description: "Freight brokerage newsletter",
+    },
+    "the_loadstar": {
+        url: "https://theloadstar.com/feed/",
+        label: "The Loadstar",
+        category: "logistics",
+        description: "Freight forwarding and shipping (UK)",
+    },
+    "logistics_manager_uk": {
+        url: "https://www.logisticsmanager.com/feed/",
+        label: "Logistics Manager",
+        category: "logistics",
+        description: "UK logistics and supply chain",
+    },
+    "logistics_business": {
+        url: "https://logisticsbusiness.com/feed/",
+        label: "Logistics Business",
+        category: "logistics",
+        description: "UK and European logistics",
+    },
+    "inside_logistics": {
+        url: "https://www.insidelogistics.ca/feed/",
+        label: "Inside Logistics",
+        category: "logistics",
+        description: "Canadian logistics and supply chain",
+    },
+    "gcaptain": {
+        url: "https://gcaptain.com/feed/",
+        label: "gCaptain",
+        category: "logistics",
+        description: "Ocean shipping and maritime",
+    },
+    "salesforce_blog": {
+        url: "https://www.salesforce.com/blog/feed/",
+        label: "Salesforce Blog",
+        category: "sales",
+        description: "Sales, service and CRM",
+    },
+    "instantly_blog": {
+        url: "https://instantly.ai/blog/rss/",
+        label: "Instantly Blog",
+        category: "sales",
+        description: "Cold email and outbound",
+    },
+    "saleshandy_blog": {
+        url: "https://www.saleshandy.com/blog/feed/",
+        label: "Saleshandy Blog",
+        category: "sales",
+        description: "Cold email and sales prospecting",
+    },
+    "reply_blog": {
+        url: "https://reply.io/blog/feed/",
+        label: "Reply Blog",
+        category: "sales",
+        description: "Sales engagement and outbound",
+    },
+    "spam_resource": {
+        url: "https://www.spamresource.com/feeds/posts/default",
+        label: "Spam Resource",
+        category: "sales",
+        description: "Email deliverability news",
+    },
+    "word_to_the_wise": {
+        url: "https://www.wordtothewise.com/index.xml",
+        label: "Word to the Wise",
+        category: "sales",
+        description: "Email deliverability and sender rules",
+    },
+    "social_media_today": {
+        url: "https://www.socialmediatoday.com/feeds/news/",
+        label: "Social Media Today",
+        category: "marketing",
+        description: "LinkedIn and social platform updates",
+    },
+    "digiday": {
+        url: "https://digiday.com/feed/",
+        label: "Digiday",
+        category: "marketing",
+        description: "Agencies, media and marketing",
+    },
+    "search_engine_journal": {
+        url: "https://www.searchenginejournal.com/feed/",
+        label: "Search Engine Journal",
+        category: "marketing",
+        description: "Search, SEO and paid ads",
+    },
+    "entrepreneur": {
+        url: "https://www.entrepreneur.com/rss-feed/latest",
+        label: "Entrepreneur",
+        category: "business",
+        description: "Founders and small business",
+    },
+    "inc": {
+        url: "https://www.inc.com/rss/",
+        label: "Inc.",
+        category: "business",
+        description: "Founders and growing companies",
+    },
+    "fast_company": {
+        url: "https://www.fastcompany.com/latest/rss",
+        label: "Fast Company",
+        category: "business",
+        description: "Business, work and innovation",
+    },
+    "openai_news": {
+        url: "https://openai.com/news/rss.xml",
+        label: "OpenAI News",
+        category: "ai",
+        description: "OpenAI product and research news",
+    },
+    "google_ai": {
+        url: "https://blog.google/innovation-and-ai/technology/ai/rss/",
+        label: "Google AI Blog",
+        category: "ai",
+        description: "Google AI and Gemini news",
+    },
+    "verge_ai": {
+        url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        label: "The Verge AI",
+        category: "ai",
+        description: "AI products and industry",
+    },
+    "techcrunch_ai": {
+        url: "https://techcrunch.com/category/artificial-intelligence/feed/",
+        label: "TechCrunch AI",
+        category: "ai",
+        description: "AI startups and funding",
+    },
+    "the_decoder": {
+        url: "https://the-decoder.com/feed/",
+        label: "The Decoder",
+        category: "ai",
+        description: "Daily AI news",
+    },
+    "simon_willison": {
+        url: "https://simonwillison.net/atom/everything/",
+        label: "Simon Willison",
+        category: "ai",
+        description: "Hands-on notes on AI tools and models",
+    },
+    "latent_space": {
+        url: "https://latent.space/feed",
+        label: "Latent Space",
+        category: "ai",
+        description: "AI engineering news",
+    },
+    "bens_bites": {
+        url: "https://www.bensbites.com/feed",
+        label: "Ben's Bites",
+        category: "ai",
+        description: "AI news for builders",
+    },
+    "jck": {
+        url: "https://www.jckonline.com/editorial-article/feed/",
+        label: "JCK",
+        category: "retail",
+        description: "Jewelry industry news",
+    },
+    "jewellery_focus": {
+        url: "https://www.jewelleryfocus.co.uk/feed",
+        label: "Jewellery Focus",
+        category: "retail",
+        description: "UK jewellery trade news",
+    },
+    "solitaire": {
+        url: "https://www.solitairemagazine.com/feed/",
+        label: "Solitaire",
+        category: "retail",
+        description: "Jewellery and gem trade",
+    },
+};
+/** All unique categories */
+export const FEED_CATEGORIES = [...new Set(Object.values(FEED_CATALOG).map(f => f.category))].sort();
+/** All feed keys */
+export const ALL_FEED_KEYS = Object.keys(FEED_CATALOG);
+/** Count */
+export const FEED_COUNT = Object.keys(FEED_CATALOG).length;

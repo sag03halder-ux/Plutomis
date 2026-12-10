@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Plutomis</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="tools.css"></head>
+<body>
+  <header><span class="mark" aria-hidden="true">G</span><span class="title">Plutomis</span><span class="where" id="where"></span></header>
+  <nav class="seg" id="seg" role="tablist" aria-label="Sections" hidden><button type="button" role="tab" id="seg-tools" aria-selected="false" aria-controls="tools">LinkedIn and tasks</button><button type="button" role="tab" id="seg-meetings" aria-selected="true" aria-controls="view">Meeting notes</button></nav>
+  <main id="tools" class="tools" aria-live="polite" hidden></main>
+  <main id="view" aria-live="polite"></main>
+  <script type="module" src="popup.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "plutomis-meeting-notes-extension",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "The Plutomis browser extension: records the audio of meetings scheduled in Plutomis, and (when the workspace turns them on) LinkedIn connect, a people side panel, saving LinkedIn searches and posts to lists, and tasks.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:review": "GP_ENV=review node scripts/build.mjs",
+    "build:dev": "GP_ENV=dev node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

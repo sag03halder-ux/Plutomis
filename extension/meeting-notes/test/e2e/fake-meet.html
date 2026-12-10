@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fake Meet call (browser test)</title>
+<script>
+  // What the test page's own scripts can see. A script of the page listens for every message from the very first line, like any page script could.
+  window.__spy = [];
+  window.addEventListener("message", (e) => window.__spy.push({ keys: e.data && typeof e.data === "object" ? Object.keys(e.data) : [String(e.data)], ports: (e.ports || []).length }));
+</script>
+<style>body { font: 16px system-ui; margin: 0; padding: 24px; background: #202124; color: #e8eaed; } #stage { height: 360px; display: grid; place-items: center; border: 1px solid #5f6368; border-radius: 12px; }</style>
+</head><body>
+<h1>Fake Meet</h1>
+<div id="stage"><div id="state">Lobby</div></div>
+<script>
+  // Behaves like a call: the microphone comes from getUserMedia and is sent on a peer connection; the other people's voices arrive as remote audio
+  // tracks on ANOTHER peer connection and are played in an audio element (a loopback inside the page stands in for Meet's servers).
+  const q = new URLSearchParams(location.search);
+  let client, server, mic, toneCtx;
+  async function join() {
+    mic = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    client = new RTCPeerConnection();
+    server = new RTCPeerConnection();
+    const sent = client.addTrack(mic.getAudioTracks()[0], mic); // what Meet sends: the microphone
+    toneCtx = new AudioContext();
+    const dest = toneCtx.createMediaStreamDestination();
+    for (const f of [440, 554]) { const o = toneCtx.createOscillator(); o.frequency.value = f; const g = toneCtx.createGain(); g.gain.value = 0.25; o.connect(g); g.connect(dest); o.start(); }
+    server.addTrack(dest.stream.getAudioTracks()[0], dest.stream); // the other people: a two-tone voice
+    for (const [a, b] of [[client, server], [server, client]]) a.onicecandidate = (e) => e.candidate && b.addIceCandidate(e.candidate);
+    client.ontrack = (e) => { const el = new Audio(); el.srcObject = new MediaStream([e.track]); el.play().catch(() => {}); document.body.appendChild(el); };
+    // this connection also carries the person's microphone to "the server"
+    const offer = await client.createOffer();
+    await client.setLocalDescription(offer);
+    await server.setRemoteDescription(offer);
+    const answer = await server.createAnswer();
+    await server.setLocalDescription(answer);
+    await client.setRemoteDescription(answer);
+    document.getElementById("state").textContent = "In the call";
+    window.__joined = true;
+  }
+  window.__leave = () => { client?.close(); server?.close(); document.getElementById("state").textContent = "You left the call"; };
+  window.__hangUpRemote = () => { server?.close(); };
+  window.__mute = (m) => { mic.getAudioTracks()[0].enabled = !m; };
+  if (!q.has("lobby")) join().catch((e) => { document.getElementById("state").textContent = "join failed: " + e; });
+  window.__join = join;
+</script>
+</body></html>

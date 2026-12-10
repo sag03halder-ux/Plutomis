@@ -1,0 +1,61 @@
+import type { Guide } from "./types";
+
+export const handleReplies: Guide = {
+  slug: "handle-replies",
+  title: "Handle replies in the Inbox",
+  summary: "Triage, snooze, archive and answer. AI can suggest a reply, and nothing sends until you tap Send.",
+  topic: "inbox",
+  minutes: 3,
+  icon: "inbox",
+  pathStep: "reply",
+  tour: "inbox",
+  blocks: [
+    { type: "paragraph", text: "The [Inbox](/inbox) puts LinkedIn conversations and email threads in one list. You read, decide and answer. The Inbox never sends anything by itself." },
+    { type: "callout", tone: "why", title: "Nothing sends without your tap", text: "A message leaves only when you press the Send button, or press Ctrl or Cmd with Enter while your cursor is in the message box. Suggest, snippets, Offer times and Approve and send on a bot draft only put text in the box for you to read and edit. No keyboard shortcut sends." },
+    { type: "heading", id: "views", text: "The six views" },
+    { type: "diagram", id: "inbox-views", caption: "Views across the top, conversations in the list, the thread and the composer on the right." },
+    { type: "list", items: [
+      "**Needs reply**: the last message is theirs, and it is not archived or snoozed. Messages that ask for a meeting or a question come first.",
+      "**Bot drafts**: replies the reply bot wrote that need your eyes. You approve, edit or discard each one.",
+      "**Waiting on them**: conversations where you wrote last, with how long ago.",
+      "**Snoozed**: conversations that come back to Needs reply at the time you chose.",
+      "**Done**: archived conversations. Archiving never touches LinkedIn or your mailbox.",
+      "**All**: everything.",
+    ] },
+    { type: "paragraph", text: "You can filter by channel (LinkedIn or email), campaign, account or mailbox, conversations assigned to you, and hot leads only." },
+    { type: "heading", id: "triage", text: "Triage" },
+    { type: "paragraph", text: "Each conversation can carry small labels. Intent labels such as Wants a meeting, Question, Interested, Not now, Not interested, Out of office or Referral are suggested by the reply classifier, and the reason can show on hover. Treat them as a hint, and read the message." },
+    { type: "steps", items: [
+      { title: "Open the first conversation", body: "Click it, or move with J and K and press Enter." },
+      { title: "Decide", body: "Answer it, snooze it for later, archive it, or assign it to a teammate." },
+      { title: "Move on", body: "Press T for Triage mode: one conversation at a time with big buttons to archive, snooze or skip." },
+    ] },
+    { type: "list", items: [
+      "**Snooze** offers later today at 5 pm, tomorrow at 9 am, next Monday at 9 am, in a week, or a date and time you pick. Nothing is sent. The conversation returns to Needs reply.",
+      "**Archive** moves it to Done. It stays in your Inbox history.",
+      "**Assign** hands it to a workspace member.",
+      "**Select** with X for bulk archive, snooze, mark read or assign. There is no bulk send.",
+    ] },
+    { type: "heading", id: "reply", text: "Write a reply" },
+    { type: "steps", items: [
+      { title: "Press R", body: "Or click into the message box. The box says which account it will send as. Check it." },
+      { title: "Try Suggest", body: "Suggest asks for three drafts and shows them as chips marked AI drafts, not sent. Pick one to put it in the box, then edit it in your own voice." },
+      { title: "Read it once", body: "Check names, facts and the ask. AI can be wrong." },
+      { title: "Press Send", body: "Email replies go out with a short undo window of about ten seconds." },
+    ] },
+    { type: "tryIt", label: "Open the Inbox", to: "/inbox", tour: "inbox", note: "Opening the Inbox reads only. Nothing is sent." },
+    { type: "callout", tone: "tip", title: "Offer times", text: "When someone wants to talk, Offer times in the message box lets you tick free times from the next ten days. It adds them, and a booking link made for that person, as text. It needs an active meeting type. You still press Send. See [Meetings and your booking page](/guides/meetings-and-booking)." },
+    { type: "heading", id: "keys", text: "Keyboard shortcuts" },
+    { type: "paragraph", text: "Press ? in the Inbox for the full list. The main ones: J and K move, Enter opens, R replies, E archives, S snoozes, U marks unread, A assigns, I shows or hides the side panel, T starts Triage mode, and 1 to 6 switch views. Plain keys do nothing while you are typing." },
+    { type: "faq", items: [
+      { q: "Does archiving a conversation delete it on LinkedIn?", a: "No. Archiving only changes how it shows in Plutomis." },
+      { q: "A reply is missing.", a: "Conversations appear once people reply to your campaigns or write to a connected mailbox. See [Troubleshooting](/guides/troubleshooting) if you expected one." },
+      { q: "Where are my snoozes kept?", a: "Read marks, snoozes and archives are saved on the server, so they stay the same when you switch device." },
+    ] },
+    { type: "checklist", title: "Before you move on", items: [
+      "I know the Inbox only sends when I press Send.",
+      "I tried Suggest and edited the draft.",
+      "I know Snooze and Archive do not message the person.",
+    ] },
+  ],
+};

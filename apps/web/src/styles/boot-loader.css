@@ -1,0 +1,38 @@
+/*
+  The one full-screen loading screen: the globe orb (thinking-orbs) and the word "Loading", centred on the whole window.
+  index.html links this file, so the static splash that shows before React starts and the React <BootLoader /> use the
+  same rules: same colours, same sizes, same place. The colours are written out (not var(--background)) because this file
+  is needed before index.css has loaded; they mirror the tokens in index.css (--background, --muted-foreground), light and dark.
+
+  The splash draws the orb's still first frame as SVG dots (the dot colours are the .k0 to .k7 rules at the end, generated
+  from the library's own painter by components/brand/orb-frame.ts; splash-parity.test.ts keeps index.html in step with it).
+  A person who prefers reduced motion gets this same still frame from the library itself.
+*/
+.gp-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  background: hsl(0 0% 100%);
+  color: hsl(0 0% 45.1%);
+}
+.dark .gp-boot { background: hsl(0 0% 4.9%); color: hsl(0 0% 63.9%); }
+
+.gp-boot-label { font: 500 14px/20px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* A fixed box for the orb in both the splash and the live canvas, so nothing moves when React takes over. */
+.gp-boot > .gp-orb, .gp-boot > canvas { display: block; width: 64px; height: 64px; }
+
+.gp-orb .k0 { fill: rgb(16, 16, 16); } .dark .gp-orb .k0 { fill: rgb(239, 239, 239); }
+.gp-orb .k1 { fill: rgb(48, 48, 48); } .dark .gp-orb .k1 { fill: rgb(207, 207, 207); }
+.gp-orb .k2 { fill: rgb(80, 80, 80); } .dark .gp-orb .k2 { fill: rgb(175, 175, 175); }
+.gp-orb .k3 { fill: rgb(112, 112, 112); } .dark .gp-orb .k3 { fill: rgb(143, 143, 143); }
+.gp-orb .k4 { fill: rgb(143, 143, 143); } .dark .gp-orb .k4 { fill: rgb(112, 112, 112); }
+.gp-orb .k5 { fill: rgb(175, 175, 175); } .dark .gp-orb .k5 { fill: rgb(80, 80, 80); }
+.gp-orb .k6 { fill: rgb(207, 207, 207); } .dark .gp-orb .k6 { fill: rgb(48, 48, 48); }
+.gp-orb .k7 { fill: rgb(239, 239, 239); } .dark .gp-orb .k7 { fill: rgb(16, 16, 16); }

@@ -1,0 +1,16 @@
+[
+  { "in": "https://meet.google.com/ABC-defg-hij?authuser=2#x", "key": "meet:abc-defg-hij" },
+  { "in": "meet.google.com/abc-defg-hij", "key": "meet:abc-defg-hij" },
+  { "in": "https://meet.google.com/abc-defg-hij/", "key": "meet:abc-defg-hij" },
+  { "in": "https://us02web.zoom.us/j/123456789?pwd=SECRET", "key": "zoom:123456789" },
+  { "in": "https://app.zoom.us/wc/123456789/join?pwd=SECRET", "key": "zoom:123456789" },
+  { "in": "https://zoom.us/s/98765432101", "key": "zoom:98765432101" },
+  { "in": "https://acme.zoom.us/my/jane.doe", "key": "url:zoom.us/my/jane.doe" },
+  { "in": "https://teams.microsoft.com/l/meetup-join/xyz?a=b", "key": "url:teams.microsoft.com/l/meetup-join/xyz" },
+  { "in": "https://meet.google.com/landing", "key": "url:meet.google.com/landing" },
+  { "in": "javascript:alert(1)", "key": null },
+  { "in": "chrome://extensions", "key": null },
+  { "in": "", "key": null },
+  { "in": "   ", "key": null },
+  { "in": null, "key": null }
+]

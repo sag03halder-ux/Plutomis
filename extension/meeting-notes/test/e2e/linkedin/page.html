@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- A stand-in for a LinkedIn page in the browser test (served in place of https://www.linkedin.com/* by Playwright; the real site is never
+     opened). It only records whether anything clicks, types, scrolls or changes this page, which the Plutomis extension must never do. -->
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ | LinkedIn stand-in</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:0;background:#f4f2ee;color:#222}main{max-width:720px;margin:24px auto;padding:16px;background:#fff;border-radius:8px}li{padding:8px 0;border-bottom:1px solid #eee}</style></head>
+<body><main><h1>__TITLE__</h1><p>Test fixture standing in for a LinkedIn page. No LinkedIn code or content.</p><ul>__ITEMS__</ul></main>
+<script>
+  window.__events = [];
+  for (const t of ["click", "mousedown", "keydown", "input", "scroll", "wheel", "submit", "focusin"]) addEventListener(t, (e) => window.__events.push(t + (e.isTrusted ? "" : ":synthetic")), true);
+  window.__mutations = 0;
+  window.__mutationLog = [];
+  // observe once parsing is done (the parser itself still appends the whitespace after this script)
+  addEventListener("DOMContentLoaded", () => new MutationObserver((list) => {
+    for (const m of list) { window.__mutations++; window.__mutationLog.push(`${m.type} ${m.target.nodeName} ${m.attributeName ?? ""} +${[...m.addedNodes].map((n) => n.nodeName).join(",")}`); }
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true }));
+</script></body></html>

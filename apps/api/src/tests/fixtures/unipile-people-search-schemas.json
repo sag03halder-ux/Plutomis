@@ -1,0 +1,1669 @@
+{
+ "Classic - People": {
+  "title": "Classic - People",
+  "type": "object",
+  "properties": {
+   "api": {
+    "const": "classic",
+    "type": "string"
+   },
+   "category": {
+    "const": "people",
+    "type": "string"
+   },
+   "keywords": {
+    "description": "Linkedin native filter : KEYWORDS.",
+    "type": "string"
+   },
+   "industry": {
+    "description": "The ID of the parameter. Use type INDUSTRY on the List search parameters route to find out the right ID.\nLinkedin native filter : INDUSTRY.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "location": {
+    "description": "The ID of the parameter. Use type LOCATION on the List search parameters route to find out the right ID.\nLinkedin native filter : LOCATIONS.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "profile_language": {
+    "description": "ISO 639-1 language code.\nLinkedin native filter : PROFILE LANGUAGE.",
+    "type": "array",
+    "items": {
+     "minLength": 2,
+     "maxLength": 2,
+     "type": "string"
+    }
+   },
+   "network_distance": {
+    "description": "First, second or third+ degree.\nLinkedin native filter : CONNECTIONS.",
+    "type": "array",
+    "items": {
+     "type": "number",
+     "enum": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "company": {
+    "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.\nLinkedin native filter : CURRENT COMPANY.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "past_company": {
+    "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.\nLinkedin native filter : PAST COMPANY.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "school": {
+    "description": "The ID of the parameter. Use type SCHOOL on the List search parameters route to find out the right ID.\nLinkedin native filter : SCHOOL.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "service": {
+    "description": "The ID of the parameter. Use type SERVICE on the List search parameters route to find out the right ID.\nLinkedin native filter : SERVICE CATEGORIES.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "connections_of": {
+    "description": "The ID of the parameter. Use type CONNECTIONS on the List search parameters route to find out the right ID.\nLinkedin native filter : CONNECTIONS OF.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^.+$"
+    }
+   },
+   "followers_of": {
+    "description": "The ID of the parameter. Use type PEOPLE on the List search parameters route to find out the right ID.\nLinkedin native filter : FOLLOWERS OF.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^.+$"
+    }
+   },
+   "open_to": {
+    "description": "Linkedin native filter : OPEN TO.",
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "proBono",
+      "boardMember"
+     ]
+    }
+   },
+   "advanced_keywords": {
+    "type": "object",
+    "properties": {
+     "first_name": {
+      "description": "Linkedin native filter : KEYWORDS / FIRST NAME.",
+      "type": "string"
+     },
+     "last_name": {
+      "description": "Linkedin native filter : KEYWORDS / LAST NAME.",
+      "type": "string"
+     },
+     "title": {
+      "description": "Linkedin native filter : KEYWORDS / TITLE.",
+      "type": "string"
+     },
+     "company": {
+      "description": "Linkedin native filter : KEYWORDS / COMPANY.",
+      "type": "string"
+     },
+     "school": {
+      "description": "Linkedin native filter : KEYWORDS / SCHOOL.",
+      "type": "string"
+     }
+    }
+   }
+  },
+  "required": [
+   "api",
+   "category"
+  ]
+ },
+ "Sales Navigator - People": {
+  "title": "Sales Navigator - People",
+  "type": "object",
+  "properties": {
+   "api": {
+    "const": "sales_navigator",
+    "type": "string"
+   },
+   "category": {
+    "const": "people",
+    "type": "string"
+   },
+   "keywords": {
+    "description": "Linkedin native filter : KEYWORDS.",
+    "type": "string"
+   },
+   "last_viewed_at": {
+    "description": "Unix timestamp to be used with a saved search to filter new results from this date.",
+    "type": "number"
+   },
+   "saved_search_id": {
+    "description": "The ID of the parameter. Use type SAVED_SEARCHES on the List search parameters route to find out the right ID.\nOverrides all other parameters.",
+    "type": "string",
+    "pattern": "^\\d+$"
+   },
+   "recent_search_id": {
+    "description": "The ID of the parameter. Use type RECENT_SEARCHES on the List search parameters route to find out the right ID.\nOverrides all other parameters.",
+    "type": "string",
+    "pattern": "^\\d+$"
+   },
+   "location": {
+    "description": "Linkedin native filter : GEOGRAPHY.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type REGION on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type REGION on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "location_by_postal_code": {
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type POSTAL_CODE on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type POSTAL_CODE on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "within_area": {
+      "description": "The search zone around the location in miles.",
+      "type": "number"
+     }
+    }
+   },
+   "industry": {
+    "description": "Linkedin native filter : INDUSTRY.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type SALES_INDUSTRY on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type SALES_INDUSTRY on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "first_name": {
+    "description": "Linkedin native filter : FIRST NAME.",
+    "type": "string"
+   },
+   "last_name": {
+    "description": "Linkedin native filter : LAST NAME.",
+    "type": "string"
+   },
+   "tenure": {
+    "description": "Linkedin native filter : YEARS OF EXPERIENCE.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "min": {
+       "type": "number",
+       "enum": [
+        0,
+        1,
+        3,
+        6,
+        10
+       ]
+      },
+      "max": {
+       "type": "number",
+       "enum": [
+        1,
+        2,
+        5,
+        10
+       ]
+      }
+     }
+    }
+   },
+   "groups": {
+    "description": "The ID of the parameter. Use type GROUPS on the List search parameters route to find out the right ID.\nLinkedin native filter : GROUPS.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "school": {
+    "description": "Linkedin native filter : SCHOOL.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type SCHOOL on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type SCHOOL on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "profile_language": {
+    "description": "ISO 639-1 language code.\nLinkedin native filter : PROFILE LANGUAGE.",
+    "type": "array",
+    "items": {
+     "minLength": 2,
+     "maxLength": 2,
+     "type": "string"
+    }
+   },
+   "company": {
+    "description": "Linkedin native filter : CURRENT COMPANY.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.\nYou can also set a plain text company name instead.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": ".+"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.\nYou can also set a plain text company name instead.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": ".+"
+      }
+     }
+    }
+   },
+   "company_headcount": {
+    "description": "Linkedin native filter : COMPANY HEADCOUNT.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "min": {
+       "type": "number",
+       "enum": [
+        1,
+        11,
+        51,
+        201,
+        501,
+        1001,
+        5001,
+        10001
+       ]
+      },
+      "max": {
+       "type": "number",
+       "enum": [
+        1,
+        10,
+        50,
+        200,
+        500,
+        1000,
+        5000,
+        10000
+       ]
+      }
+     }
+    }
+   },
+   "company_type": {
+    "description": "Linkedin native filter : COMPANY TYPE.",
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "public_company",
+      "privately_held",
+      "non_profit",
+      "educational_institution",
+      "partnership",
+      "self_employed",
+      "self_owned",
+      "government_agency"
+     ]
+    }
+   },
+   "company_location": {
+    "description": "Linkedin native filter : COMPANY HEADQUARTERS LOCATION.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type REGION on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type REGION on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "tenure_at_company": {
+    "description": "Linkedin native filter : YEARS IN CURRENT COMPANY.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "min": {
+       "type": "number",
+       "enum": [
+        0,
+        1,
+        3,
+        6,
+        10
+       ]
+      },
+      "max": {
+       "type": "number",
+       "enum": [
+        1,
+        2,
+        5,
+        10
+       ]
+      }
+     }
+    }
+   },
+   "past_company": {
+    "description": "Linkedin native filter : PAST COMPANY.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.\nYou can also set a plain text company name instead.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": ".+"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.\nYou can also set a plain text company name instead.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": ".+"
+      }
+     }
+    }
+   },
+   "function": {
+    "description": "Linkedin native filter : FUNCTION.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type DEPARTMENT on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type DEPARTMENT on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "role": {
+    "description": "Linkedin native filter : CURRENT JOB TITLE.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type JOB_TITLE on the List search parameters route to find out the right ID.\nYou can also set a plain text job title instead.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": ".+"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type JOB_TITLE on the List search parameters route to find out the right ID.\nYou can also set a plain text job title instead.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": ".+"
+      }
+     }
+    }
+   },
+   "tenure_at_role": {
+    "description": "Linkedin native filter : YEARS IN CURRENT POSITION.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "min": {
+       "type": "number",
+       "enum": [
+        0,
+        1,
+        3,
+        6,
+        10
+       ]
+      },
+      "max": {
+       "type": "number",
+       "enum": [
+        1,
+        2,
+        5,
+        10
+       ]
+      }
+     }
+    }
+   },
+   "seniority": {
+    "description": "Linkedin native filter : SENIORITY LEVEL.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "owner/partner",
+        "cxo",
+        "vice_president",
+        "director",
+        "experienced_manager",
+        "entry_level_manager",
+        "strategic",
+        "senior",
+        "entry_level",
+        "in_training"
+       ]
+      }
+     },
+     "exclude": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "owner/partner",
+        "cxo",
+        "vice_president",
+        "director",
+        "experienced_manager",
+        "entry_level_manager",
+        "strategic",
+        "senior",
+        "entry_level",
+        "in_training"
+       ]
+      }
+     }
+    }
+   },
+   "past_role": {
+    "description": "Linkedin native filter : PAST JOB TITLE.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type JOB_TITLE on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type JOB_TITLE on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "following_your_company": {
+    "description": "Linkedin native filter : FOLLOWING YOUR COMPANY.",
+    "type": "boolean"
+   },
+   "viewed_your_profile_recently": {
+    "description": "Linkedin native filter : VIEWED YOUR PROFILE RECENTLY.",
+    "type": "boolean"
+   },
+   "network_distance": {
+    "description": "First, second, third+ degree or GROUP.\nLinkedin native filter : CONNECTION.",
+    "type": "array",
+    "items": {
+     "anyOf": [
+      {
+       "type": "number",
+       "enum": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "GROUP",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "connections_of": {
+    "description": "The ID of the parameter. Use type PEOPLE on the List search parameters route to find out the right ID.\nLinkedin native filter : CONNECTIONS OF.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^.+$"
+    }
+   },
+   "past_colleague": {
+    "description": "Linkedin native filter : PAST COLLEAGUE.",
+    "type": "boolean"
+   },
+   "shared_experiences": {
+    "description": "Linkedin native filter : SHARED EXPERIENCES.",
+    "type": "boolean"
+   },
+   "changed_jobs": {
+    "description": "Linkedin native filter : CHANGED JOBS.",
+    "type": "boolean"
+   },
+   "posted_on_linkedin": {
+    "description": "Linkedin native filter : POSTED ON LINKEDIN.",
+    "type": "boolean"
+   },
+   "mentionned_in_news": {
+    "description": "Linkedin native filter : MENTIONNED IN NEWS.",
+    "type": "boolean"
+   },
+   "persona": {
+    "description": "The ID of the parameter. Use type PERSONA on the List search parameters route to find out the right ID.\nLinkedin native filter : PERSONA.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "account_lists": {
+    "description": "Linkedin native filter : ACCOUNT LISTS.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type ACCOUNT_LISTS on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(\\d+|ALL)$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type ACCOUNT_LISTS on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(\\d+|ALL)$"
+      }
+     }
+    }
+   },
+   "lead_lists": {
+    "description": "Linkedin native filter : LEAD LISTS.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type LEAD_LISTS on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(\\d+|ALL)$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type LEAD_LISTS on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(\\d+|ALL)$"
+      }
+     }
+    }
+   },
+   "viewed_profile_recently": {
+    "description": "Linkedin native filter : PEOPLE YOU INTERACTED WITH / VIEWED PROFILE.",
+    "type": "boolean"
+   },
+   "messaged_recently": {
+    "description": "Linkedin native filter : PEOPLE YOU INTERACTED WITH / MESSAGED.",
+    "type": "boolean"
+   },
+   "include_saved_leads": {
+    "description": "Linkedin native filter : SAVED LEADS AND ACCOUNTS / ALL MY SAVED LEADS.",
+    "type": "boolean"
+   },
+   "include_saved_accounts": {
+    "description": "Linkedin native filter : SAVED LEADS AND ACCOUNTS / ALL MY SAVED ACCOUNTS.",
+    "type": "boolean"
+   },
+   "save_search": {
+    "description": "Saves the current search.",
+    "type": "object",
+    "properties": {
+     "name": {
+      "description": "The name of the new saved search.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "required": [
+   "api",
+   "category"
+  ]
+ },
+ "Recruiter - People": {
+  "title": "Recruiter - People",
+  "type": "object",
+  "properties": {
+   "api": {
+    "const": "recruiter",
+    "type": "string"
+   },
+   "category": {
+    "const": "people",
+    "type": "string"
+   },
+   "keywords": {
+    "minLength": 1,
+    "description": "Boolean modifiers can be used to refine your search.\nExample : developers AND product owners NOT managers",
+    "type": "string"
+   },
+   "locale": {
+    "description": "As results may vary depending on Linkedin application chosen language, you may need to set the same locale if you observe inconsistencies. Default is english.",
+    "type": "string",
+    "enum": [
+     "arabic",
+     "bangla",
+     "czech",
+     "danish",
+     "german",
+     "greek",
+     "english",
+     "spanish",
+     "persian",
+     "finnish",
+     "french",
+     "hindi",
+     "hungarian",
+     "indonesian",
+     "italian",
+     "hebrew",
+     "japanese",
+     "korean",
+     "marathi",
+     "malay",
+     "dutch",
+     "norwegian",
+     "punjabi",
+     "polish",
+     "portuguese",
+     "romanian",
+     "russian",
+     "swedish",
+     "telugu",
+     "thai",
+     "tagalog",
+     "turkish",
+     "ukrainian",
+     "vietnamese",
+     "chinese_simplified",
+     "chinese_traditional"
+    ]
+   },
+   "saved_search": {
+    "description": "This parameter will override all others.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "description": "The ID of the parameter. Use type SAVED_SEARCHES on the List search parameters route to find out the right ID.",
+      "type": "string",
+      "pattern": "^\\d+$"
+     },
+     "project_id": {
+      "description": "The ID of the parameter. Use type SAVED_SEARCHES on the List search parameters route to find out the right ID.",
+      "type": "string",
+      "pattern": "^\\d+$"
+     },
+     "newest_results_only": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "project_id"
+    ]
+   },
+   "saved_filter": {
+    "description": "The ID of the parameter. Use type SAVED_FILTERS on the List search parameters route to find out the right ID.",
+    "type": "string",
+    "pattern": "^\\d+$"
+   },
+   "location": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "description": "The ID of the parameter. Use type LOCATION on the List search parameters route to find out the right ID.",
+       "type": "string",
+       "pattern": "^\\d+$"
+      },
+      "priority": {
+       "description": "DOESNT_HAVE value cannot be used together with `location_within_area` filter.",
+       "type": "string",
+       "enum": [
+        "CAN_HAVE",
+        "MUST_HAVE",
+        "DOESNT_HAVE"
+       ]
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "CURRENT",
+        "OPEN_TO_RELOCATE_ONLY",
+        "CURRENT_OR_OPEN_TO_RELOCATE"
+       ]
+      },
+      "title": {
+       "description": "The title that came along with the ID in the List search parameters route response. Only necessary if the CURRENT_OR_OPEN_TO_RELOCATE value of the scope parameter is used.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   "location_within_area": {
+    "description": "The search zone around the location in miles.",
+    "type": "number"
+   },
+   "industry": {
+    "description": "Linkedin native filter : INDUSTRIES.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type INDUSTRY on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type INDUSTRY on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "role": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : JOB TITLES.",
+     "anyOf": [
+      {
+       "title": "ID based",
+       "scope": {
+        "type": "string",
+        "enum": [
+         "CURRENT_OR_PAST",
+         "CURRENT",
+         "PAST",
+         "PAST_NOT_CURRENT",
+         "OPEN_TO_WORK"
+        ]
+       },
+       "type": "object",
+       "properties": {
+        "id": {
+         "description": "The ID of the parameter. Use type JOB_TITLE on the List search parameters route to find out the right ID.",
+         "type": "string",
+         "pattern": "^\\d+$"
+        },
+        "title": {
+         "description": "The title that came along with the ID in the List search parameters route response.",
+         "type": "string"
+        },
+        "is_selection": {
+         "description": "Linkedin job titles are either strict filters (only the people with that job) or selections (can include people with related jobs). A strict parameter cannot be used as a selection and vice versa. This information is provided on the List search parameters route results.",
+         "type": "boolean"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "CAN_HAVE",
+          "MUST_HAVE",
+          "DOESNT_HAVE"
+         ]
+        },
+        "scope": {
+         "type": "string",
+         "enum": [
+          "CURRENT_OR_PAST",
+          "CURRENT",
+          "PAST",
+          "PAST_NOT_CURRENT",
+          "OPEN_TO_WORK"
+         ]
+        }
+       },
+       "required": [
+        "id",
+        "is_selection"
+       ]
+      },
+      {
+       "title": "Keywords based",
+       "scope": {
+        "type": "string",
+        "enum": [
+         "CURRENT_OR_PAST",
+         "CURRENT",
+         "PAST",
+         "PAST_NOT_CURRENT",
+         "OPEN_TO_WORK"
+        ]
+       },
+       "type": "object",
+       "properties": {
+        "keywords": {
+         "minLength": 1,
+         "description": "Boolean modifiers can be used to refine your search.\nExample : developers AND product owners NOT managers",
+         "type": "string"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "CAN_HAVE",
+          "MUST_HAVE",
+          "DOESNT_HAVE"
+         ]
+        },
+        "scope": {
+         "type": "string",
+         "enum": [
+          "CURRENT_OR_PAST",
+          "CURRENT",
+          "PAST",
+          "PAST_NOT_CURRENT",
+          "OPEN_TO_WORK"
+         ]
+        }
+       },
+       "required": [
+        "keywords"
+       ]
+      }
+     ]
+    }
+   },
+   "skills": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : SKILLS AND ASSESSMENTS.",
+     "anyOf": [
+      {
+       "title": "ID based",
+       "type": "object",
+       "properties": {
+        "id": {
+         "description": "The ID of the parameter. Use type SKILL on the List search parameters route to find out the right ID.",
+         "type": "string",
+         "pattern": "^\\d+$"
+        },
+        "title": {
+         "type": "string"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "CAN_HAVE",
+          "MUST_HAVE",
+          "DOESNT_HAVE"
+         ]
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      {
+       "title": "Keywords based",
+       "type": "object",
+       "properties": {
+        "keywords": {
+         "minLength": 1,
+         "description": "Boolean modifiers can be used to refine your search.\nExample : developers AND product owners NOT managers",
+         "type": "string"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "CAN_HAVE",
+          "MUST_HAVE",
+          "DOESNT_HAVE"
+         ]
+        }
+       },
+       "required": [
+        "keywords"
+       ]
+      }
+     ]
+    }
+   },
+   "company": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : COMPANIES.",
+     "anyOf": [
+      {
+       "title": "ID based",
+       "scope": {
+        "type": "string",
+        "enum": [
+         "CURRENT_OR_PAST",
+         "CURRENT",
+         "PAST",
+         "PAST_NOT_CURRENT"
+        ]
+       },
+       "type": "object",
+       "properties": {
+        "id": {
+         "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.",
+         "type": "string",
+         "pattern": "^\\d+$"
+        },
+        "name": {
+         "description": "The company name.",
+         "type": "string"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "CAN_HAVE",
+          "MUST_HAVE",
+          "DOESNT_HAVE"
+         ]
+        },
+        "scope": {
+         "type": "string",
+         "enum": [
+          "CURRENT_OR_PAST",
+          "CURRENT",
+          "PAST",
+          "PAST_NOT_CURRENT"
+         ]
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      {
+       "title": "Keywords based",
+       "scope": {
+        "type": "string",
+        "enum": [
+         "CURRENT_OR_PAST",
+         "CURRENT",
+         "PAST",
+         "PAST_NOT_CURRENT"
+        ]
+       },
+       "type": "object",
+       "properties": {
+        "keywords": {
+         "minLength": 1,
+         "description": "Boolean modifiers can be used to refine your search.\nExample : developers AND product owners NOT managers",
+         "type": "string"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "CAN_HAVE",
+          "MUST_HAVE",
+          "DOESNT_HAVE"
+         ]
+        },
+        "scope": {
+         "type": "string",
+         "enum": [
+          "CURRENT_OR_PAST",
+          "CURRENT",
+          "PAST",
+          "PAST_NOT_CURRENT"
+         ]
+        }
+       },
+       "required": [
+        "keywords"
+       ]
+      }
+     ]
+    }
+   },
+   "company_headcount": {
+    "description": "Linkedin native filter : COMPANY SIZES.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "min": {
+       "type": "number",
+       "enum": [
+        1,
+        11,
+        51,
+        201,
+        501,
+        1001,
+        5001,
+        10001
+       ]
+      },
+      "max": {
+       "type": "number",
+       "enum": [
+        1,
+        10,
+        50,
+        200,
+        500,
+        1000,
+        5000,
+        10000
+       ]
+      }
+     }
+    }
+   },
+   "current_company": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : CURRENT COMPANIES.",
+     "type": "object",
+     "properties": {
+      "id": {
+       "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.",
+       "type": "string",
+       "pattern": "^\\d+$"
+      },
+      "priority": {
+       "type": "string",
+       "enum": [
+        "CAN_HAVE",
+        "MUST_HAVE",
+        "DOESNT_HAVE"
+       ]
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   "past_company": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : PAST COMPANIES.",
+     "type": "object",
+     "properties": {
+      "id": {
+       "description": "The ID of the parameter. Use type COMPANY on the List search parameters route to find out the right ID.",
+       "type": "string",
+       "pattern": "^\\d+$"
+      },
+      "priority": {
+       "type": "string",
+       "enum": [
+        "CAN_HAVE",
+        "MUST_HAVE",
+        "DOESNT_HAVE"
+       ]
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   "school": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : SCHOOLS.",
+     "type": "object",
+     "properties": {
+      "id": {
+       "description": "The ID of the parameter. Use type SCHOOL on the List search parameters route to find out the right ID.",
+       "type": "string",
+       "pattern": "^\\d+$"
+      },
+      "priority": {
+       "type": "string",
+       "enum": [
+        "CAN_HAVE",
+        "MUST_HAVE",
+        "DOESNT_HAVE"
+       ]
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   "degree": {
+    "description": "Linkedin native filter : DEGREES.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type DEGREE on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type DEGREE on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "employment_type": {
+    "description": "Linkedin native filter : EMPLOYMENT TYPE.  Only available to Recruiter PRO contracts.",
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "FULL_TIME",
+      "PART_TIME",
+      "CONTRACT",
+      "INTERNSHIP"
+     ]
+    }
+   },
+   "groups": {
+    "description": "The ID of the parameter. Use type GROUPS on the List search parameters route to find out the right ID.\nLinkedin native filter : ALL GROUPS.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "graduation_year": {
+    "description": "A range of years.\nLinkedin native filter : YEAR OF GRADUATION.",
+    "type": "object",
+    "properties": {
+     "min": {
+      "minimum": 1000,
+      "maximum": 9999,
+      "type": "number"
+     },
+     "max": {
+      "minimum": 1000,
+      "maximum": 9999,
+      "type": "number"
+     }
+    }
+   },
+   "tenure": {
+    "description": "Linkedin native filter : YEARS OF EXPERIENCE.",
+    "type": "object",
+    "properties": {
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     }
+    }
+   },
+   "tenure_in_company": {
+    "description": "Linkedin native filter : YEARS IN CURRENT COMPANY.",
+    "type": "object",
+    "properties": {
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     }
+    }
+   },
+   "tenure_in_position": {
+    "description": "Linkedin native filter : YEARS IN CURRENT POSITION.",
+    "type": "object",
+    "properties": {
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     }
+    }
+   },
+   "seniority": {
+    "description": "Linkedin native filter : SENIORITY.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "owner",
+        "partner",
+        "cxo",
+        "vp",
+        "director",
+        "manager",
+        "senior",
+        "entry",
+        "training",
+        "unpaid"
+       ]
+      }
+     },
+     "exclude": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "owner",
+        "partner",
+        "cxo",
+        "vp",
+        "director",
+        "manager",
+        "senior",
+        "entry",
+        "training",
+        "unpaid"
+       ]
+      }
+     }
+    }
+   },
+   "function": {
+    "description": "The ID of the parameter. Use type DEPARTMENT on the List search parameters route to find out the right ID.\nLinkedin native filter : JOB FUNCTIONS.",
+    "minItems": 1,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "network_distance": {
+    "description": "First, second, third+ degree or GROUP.\nLinkedin native filter : NETWORK RELATIONSHIPS.",
+    "type": "array",
+    "items": {
+     "anyOf": [
+      {
+       "type": "number",
+       "enum": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "GROUP",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "spoken_languages": {
+    "description": "Linkedin native filter : SPOKEN LANGUAGES. Only available to Recruiter PRO contracts.",
+    "type": "array",
+    "items": {
+     "scope": {
+      "type": "string",
+      "enum": [
+       "ELEMENTARY",
+       "LIMITED_WORKING",
+       "PROFESSIONAL_WORKING",
+       "FULL_PROFESSIONAL",
+       "NATIVE_OR_BILINGUAL"
+      ]
+     },
+     "type": "object",
+     "properties": {
+      "language": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "string",
+       "enum": [
+        "CAN_HAVE",
+        "MUST_HAVE",
+        "DOESNT_HAVE"
+       ]
+      },
+      "scope": {
+       "type": "string",
+       "enum": [
+        "ELEMENTARY",
+        "LIMITED_WORKING",
+        "PROFESSIONAL_WORKING",
+        "FULL_PROFESSIONAL",
+        "NATIVE_OR_BILINGUAL"
+       ]
+      }
+     },
+     "required": [
+      "language"
+     ]
+    }
+   },
+   "hide_previously_viewed": {
+    "description": "Linkedin native filter : HIDE PREVIOUSLY VIEWED.",
+    "type": "object",
+    "properties": {
+     "timespan": {
+      "description": "The timespan in days since today for the filter to be applied.",
+      "type": "number"
+     }
+    },
+    "required": [
+     "timespan"
+    ]
+   },
+   "profile_language": {
+    "description": "ISO 639-1 language code.\nLinkedin native filter : PROFILE LANGUAGES.",
+    "type": "array",
+    "items": {
+     "minLength": 2,
+     "maxLength": 2,
+     "type": "string"
+    }
+   },
+   "recently_joined": {
+    "description": "Linkedin native filter : RECENTLY JOINED LINKEDIN.",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "min": {
+       "type": "number",
+       "enum": [
+        2,
+        8,
+        15,
+        31
+       ]
+      },
+      "max": {
+       "type": "number",
+       "enum": [
+        1,
+        7,
+        14,
+        30,
+        90
+       ]
+      }
+     }
+    }
+   },
+   "spotlights": {
+    "description": "Linkedin native filter : SPOTLIGHTS. For users with advanced Recruiter subscription.",
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "OPEN_TO_WORK",
+      "ACTIVE_TALENT",
+      "REDISCOVERED_CANDIDATES",
+      "INTERNAL_CANDIDATES",
+      "INTERESTED_IN_YOUR_COMPANY",
+      "HAVE_COMPANY_CONNECTIONS"
+     ]
+    }
+   },
+   "first_name": {
+    "description": "Linkedin native filter : FIRST NAMES.",
+    "type": "array",
+    "items": {
+     "minLength": 1,
+     "description": "Boolean modifiers can be used to refine your search.\nExample : developers AND product owners NOT managers",
+     "type": "string"
+    }
+   },
+   "last_name": {
+    "description": "Linkedin native filter : LAST NAMES.",
+    "type": "array",
+    "items": {
+     "minLength": 1,
+     "description": "Boolean modifiers can be used to refine your search.\nExample : developers AND product owners NOT managers",
+     "type": "string"
+    }
+   },
+   "has_military_background": {
+    "description": "Linkedin native filter : HAS US MILITARY BACKGROUND.",
+    "type": "boolean"
+   },
+   "past_applicants": {
+    "description": "Linkedin native filter : PAST APPLICANTS.",
+    "type": "boolean"
+   },
+   "hiring_projects": {
+    "description": "Linkedin native filter : PROJECTS.",
+    "type": "object",
+    "properties": {
+     "include": {
+      "description": "The ID of the parameter. Use type HIRING_PROJECTS on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     },
+     "exclude": {
+      "description": "The ID of the parameter. Use type HIRING_PROJECTS on the List search parameters route to find out the right ID.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    }
+   },
+   "recruiting_activity": {
+    "type": "array",
+    "items": {
+     "description": "Linkedin native filter : RECRUITING ACTIVITY.",
+     "timespan": {
+      "description": "The timespan in days since today for the filter to be applied.",
+      "type": "number"
+     },
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "enum": [
+        "messages",
+        "tags",
+        "notes",
+        "projects",
+        "resumes",
+        "reviews"
+       ]
+      },
+      "priority": {
+       "type": "string",
+       "enum": [
+        "CAN_HAVE",
+        "MUST_HAVE",
+        "DOESNT_HAVE"
+       ]
+      },
+      "timespan": {
+       "description": "The timespan in days since today for the filter to be applied.",
+       "type": "number"
+      }
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   "notes": {
+    "description": "Linkedin native filter : NOTES.",
+    "type": "array",
+    "items": {
+     "minLength": 1,
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "api",
+   "category"
+  ]
+ }
+}

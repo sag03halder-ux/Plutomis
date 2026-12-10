@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "ok": true,
+ "channel": "reddit",
+ "action": "search",
+ "backend": "public-web",
+ "items": [
+  {
+   "title": "What Your Fav LinkedIn Outreach Tool? : r/LeadGeneration",
+   "url": "https://www.reddit.com/r/LeadGeneration/comments/1lkfiaq/what_your_fav_linkedin_outreach_tool/",
+   "author": "u/example_user_1",
+   "published_at": "2025-06-25T19:45:54.000Z",
+   "text": "**u/CarFlipExpert** · 3 points · June 26, 2025 at 4:10 AM UTC\n> Linked helper\n\n**u/RoundThought1053** · 2 points · June 26, 2025 at 12:08 PM UTC\n> Expandi is more feature-rich and better for solo users; HeyReach is great for teams and safer with multi-account outreach. For a lean, budget-friendly pick, HeyReach usually wins.\n\n**u/Ak-B2B-LeadGen** · 2 points · June 26, 2025 at 1:43 PM UTC\n> Heyreac",
+   "raw": {
+    "source": {
+     "title": "What Your Fav LinkedIn Outreach Tool? : r/LeadGeneration",
+     "url": "https://www.reddit.com/r/LeadGeneration/comments/1lkfiaq/what_your_fav_linkedin_outreach_tool/",
+     "published": "2025-06-25T19:45:54.000Z",
+     "author": "u/example_user_1"
+    },
+    "content_scope": "search_results",
+    "access": "public",
+    "completeness_verified": false
+   }
+  },
+  {
+   "title": "Best LinkedIn Automation and Prospecting Tools (September 2025) : r/LinkedInTips",
+   "url": "https://www.reddit.com/r/LinkedInTips/comments/1nis5gf/best_linkedin_automation_and_prospecting_tools/",
+   "author": "u/example_user_2",
+   "published_at": "2025-09-16T20:03:48.000Z",
+   "text": "**Quick Summary:** If you need scale across multiple LinkedIn accounts, go with Heyreach. Sales reps who want everything in one workflow should check out Amplemarket. SMB teams will love lemlist's simplicity. Agencies managing multiple clients should look at Waalaxy. Solo founders and recruiters wanting simple cloud-based LinkedIn sequences should try Dripify.\n\n**Heyreach - The GTM Engineer's Drea",
+   "raw": {
+    "source": {
+     "title": "Best LinkedIn Automation and Prospecting Tools (September 2025) : r/LinkedInTips",
+     "url": "https://www.reddit.com/r/LinkedInTips/comments/1nis5gf/best_linkedin_automation_and_prospecting_tools/",
+     "published": "2025-09-16T20:03:48.000Z",
+     "author": "u/example_user_2"
+    },
+    "content_scope": "search_results",
+    "access": "public",
+    "completeness_verified": false
+   }
+  },
+  {
+   "title": "What’s the best tool for LinkedIn outreaching? : r/AskMarketing",
+   "url": "https://www.reddit.com/r/AskMarketing/comments/1p15o93/whats_the_best_tool_for_linkedin_outreaching/",
+   "author": "u/example_user_3",
+   "published_at": "2025-11-19T11:52:25.000Z",
+   "text": "**u/FrancisMulatya** · 1 point · November 19, 2025 at 11:57 AM UTC\n> For targeted LinkedIn outreach, the tools that consistently perform best are Apollo, Waalaxy, and LinkedIn Sales Navigator depending on your budget and how automated you want the workflow to be. Apollo is great if you need precise filtering and verified emails outside LinkedIn, while Waalaxy is strong for automated sequences dire",
+   "raw": {
+    "source": {
+     "title": "What’s the best tool for LinkedIn outreaching? : r/AskMarketing",
+     "url": "https://www.reddit.com/r/AskMarketing/comments/1p15o93/whats_the_best_tool_for_linkedin_outreaching/",
+     "published": "2025-11-19T11:52:25.000Z",
+     "author": "u/example_user_3"
+    },
+    "content_scope": "search_results",
+    "access": "public",
+    "completeness_verified": false
+   }
+  }
+ ],
+ "meta": {
+  "elapsed_ms": 883,
+  "attempts": [
+   {
+    "backend": "public-web/exa",
+    "result": "ok"
+   }
+  ],
+  "access": {
+   "mode": "public",
+   "scope": "search_results",
+   "completeness_verified": false,
+   "note": "公开网页结果；不保证站内排序、最新状态、全文或全部评论。需要站内数据时指定 --backend。"
+  }
+ },
+ "error": null
+}

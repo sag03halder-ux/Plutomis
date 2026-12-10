@@ -1,0 +1,30 @@
+{
+  "hits": [
+    {
+      "objectID": "41000001",
+      "title": "Ask HN: Best LinkedIn outreach tool that does not get my account banned?",
+      "url": null,
+      "author": "synthetic_founder",
+      "points": 14,
+      "num_comments": 3,
+      "story_text": "We are a 3 person B2B agency. Sales Navigator alone is too slow. What do you use for <i>LinkedIn outreach</i> &amp; follow ups?",
+      "created_at_i": 1762678800,
+      "created_at": "2025-11-09T09:00:00.000Z",
+      "_tags": ["story", "author_synthetic_founder", "story_41000001", "ask_hn"]
+    },
+    {
+      "objectID": "41000002",
+      "comment_text": "We moved from Expandi to a cheaper tool.<p>The real problem was cold email follow up timing, not the tool.",
+      "story_id": 41000000,
+      "story_title": "Show HN: An open source CRM",
+      "author": "synthetic_commenter",
+      "points": null,
+      "created_at_i": 1762675200,
+      "_tags": ["comment", "author_synthetic_commenter", "story_41000000"]
+    },
+    { "objectID": "not-a-number", "title": "broken" },
+    { "objectID": "41000003", "comment_text": "", "created_at_i": 1762675200, "_tags": ["comment"] },
+    { "objectID": "41000004", "title": "Show HN: A weather app", "author": "x", "points": 3, "num_comments": 0, "created_at_i": 1762675200, "_tags": ["story"] }
+  ],
+  "nbHits": 5
+}

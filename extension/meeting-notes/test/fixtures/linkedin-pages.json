@@ -1,0 +1,25 @@
+{
+  "_comment": "Shared by the extension (src/core/linkedin.js) and the API (lib/linkedin-page.ts). Each case: the address, then the expected kind and fields. null = not LinkedIn.",
+  "cases": [
+    { "url": "https://www.linkedin.com/in/priya-nair-12ab/", "kind": "profile", "publicId": "priya-nair-12ab" },
+    { "url": "https://www.linkedin.com/in/Priya-Nair-12AB?trk=public", "kind": "profile", "publicId": "priya-nair-12ab" },
+    { "url": "https://linkedin.com/in/j%C3%BCrgen-m%C3%BCller/details/experience/", "kind": "profile", "publicId": "jürgen-müller" },
+    { "url": "https://www.linkedin.com/sales/lead/ACwAAAB1234567890abcdefgh,NAME_SEARCH,xyZ1", "kind": "sales_profile", "memberId": "ACwAAAB1234567890abcdefgh" },
+    { "url": "https://www.linkedin.com/search/results/people/?keywords=head%20of%20sales&origin=GLOBAL_SEARCH_HEADER", "kind": "search_people" },
+    { "url": "https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_TITLE)))", "kind": "sales_search" },
+    { "url": "https://www.linkedin.com/sales/lists/people/7250000000000000001?sortCriteria=CREATED_TIME", "kind": "sales_list", "listId": "7250000000000000001" },
+    { "url": "https://www.linkedin.com/posts/priya-nair-12ab_sales-growth-activity-7250123456789012345-AbCd/", "kind": "post", "activityId": "7250123456789012345" },
+    { "url": "https://www.linkedin.com/feed/update/urn:li:activity:7250123456789012345/", "kind": "post", "activityId": "7250123456789012345" },
+    { "url": "https://www.linkedin.com/events/7249999999999999999/comments/", "kind": "event", "slug": "7249999999999999999" },
+    { "url": "https://www.linkedin.com/company/acme-robotics/people/?keywords=sales", "kind": "company_people", "slug": "acme-robotics" },
+    { "url": "https://www.linkedin.com/company/acme-robotics/", "kind": "other" },
+    { "url": "https://www.linkedin.com/feed/", "kind": "other" },
+    { "url": "https://www.linkedin.com/in/", "kind": "other" },
+    { "url": "http://www.linkedin.com/in/priya/", "kind": null },
+    { "url": "https://evil-linkedin.com/in/priya/", "kind": null },
+    { "url": "https://www.linkedin.com.evil.test/in/priya/", "kind": null },
+    { "url": "https://uk.linkedin.com/in/priya/", "kind": null },
+    { "url": "https://example.com/", "kind": null },
+    { "url": "not a url", "kind": null }
+  ]
+}

@@ -1,0 +1,55 @@
+import type { Guide } from "./types";
+
+export const writeMessages: Guide = {
+  slug: "write-messages",
+  title: "Write messages that get replies",
+  summary: "A connection note, a first message and follow-ups, with variables and the Message library.",
+  topic: "outreach",
+  minutes: 3,
+  icon: "pen",
+  pathStep: "sequence",
+  blocks: [
+    { type: "paragraph", text: "A campaign sends a short sequence: a connection request, a first message once someone accepts, and follow-ups after a delay. You write the text once and Plutomis fills in each person's details." },
+    { type: "heading", id: "sequence", text: "The sequence" },
+    { type: "diagram", id: "sequence-timeline", caption: "A typical sequence. You decide which steps are on and how long each waits." },
+    { type: "list", items: [
+      "**Connection request**: sent first, with an optional note.",
+      "**Follow-up messages**: sent after the person accepts. Each one has a delay in days and hours before it goes out.",
+      "**Other steps**: react to a post, endorse a skill, send an InMail, accept incoming requests and withdraw old requests. All are optional and off unless you switch them on.",
+    ] },
+    { type: "callout", tone: "careful", title: "Notes need a Premium account", text: "In the Campaign Flow tab, the connection note is available for Premium accounts. With a free account the request goes out without a note, so put your reason to talk into the first follow-up instead." },
+    { type: "heading", id: "library", text: "The Message library" },
+    { type: "paragraph", text: "The [Message library](/templates) keeps your messages in one place so you can reuse and improve them. Each message has a type: Connection note, Follow-up, Meeting, Sales, InMail or Email." },
+    { type: "list", items: [
+      "A character counter for the channel. A connection note can be up to 300 characters, and the counter warns past 200 because free LinkedIn accounts allow 200.",
+      "Checks while you type. They flag text over the limit and variables they do not recognise, and suggest the fix.",
+      "A preview filled in with a real person, so you see the message as they would.",
+      "Version history with restore, and a list of where each message is used.",
+    ] },
+    { type: "tryIt", label: "Open the Message library", to: "/templates", note: "If it is empty, Add three starter messages gives you a connection note, a first message and a gentle follow-up to edit." },
+    { type: "diagram", id: "message-editor", caption: "The editor: your text, a variable picker, the counter and a preview." },
+    { type: "heading", id: "variables", text: "Variables" },
+    { type: "paragraph", text: "A variable is a word in double curly braces that Plutomis replaces for each person. Pick them from the variable picker so the spelling is right." },
+    { type: "list", items: [
+      "About the person: `{{first_name}}`, `{{last_name}}`, `{{full_name}}`, `{{company}}`, `{{headline}}`, `{{occupation}}` (job title) and `{{location}}`.",
+      "About you: `{{Sender First Name}}`, `{{Sender Last Name}}`, `{{Sender Full Name}}`, `{{Sender Occupation}}` and `{{Sender Current Company}}`.",
+    ] },
+    { type: "callout", tone: "tip", title: "Check the preview for gaps", text: "If a person has no company on their profile, the company variable has nothing to fill in. The preview marks missing and unknown variables so you can write a sentence that still reads well." },
+    { type: "heading", id: "write", text: "Write it" },
+    { type: "steps", items: [
+      { title: "Open with them, not you", body: "One short reason that is about the other person, for example something you noticed about their work. Skip the long introduction." },
+      { title: "Say one thing", body: "One idea and one easy question. The first message after they accept should not be a pitch deck." },
+      { title: "Make it easy to say no", body: "A line like telling them to say if now is not the right time keeps the tone friendly. The starter follow-up in the Message library does this." },
+      { title: "Keep follow-ups short", body: "Each one adds one useful thing, not a repeat of the last message." },
+    ] },
+    { type: "callout", tone: "why", title: "Do not invent facts", text: "Only write what is true. Do not claim results, customers or numbers you cannot back up. If Xupy drafts for you, read every line before you use it." },
+    { type: "heading", id: "in-campaign", text: "Put them in a campaign" },
+    { type: "paragraph", text: "In a campaign, open Campaign Flow. Configure on the connection step sets the note. Configure under Follow-up Messages opens the follow-up editor, where you add each message, set its delay and can pick a message from the library." },
+    { type: "callout", tone: "careful", title: "A follow-up step with no message cannot start", text: "If the Follow-up step is on and no message is written, the campaign cannot be started. It tells you so and sends you to Campaign Flow." },
+    { type: "checklist", title: "Before you move on", items: [
+      "I have a connection note, or know my account cannot add one.",
+      "I have at least one follow-up message.",
+      "I read the preview for a real person and every variable filled in.",
+    ] },
+  ],
+};

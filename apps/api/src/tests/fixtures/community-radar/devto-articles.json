@@ -1,0 +1,27 @@
+[
+  {
+    "type_of": "article",
+    "id": 2100001,
+    "title": "How I booked 30 sales calls with LinkedIn automation",
+    "description": "A breakdown of my linkedin outreach sequence and the connection limits I hit.",
+    "url": "https://dev.to/synthetic/how-i-booked-30-sales-calls-1abc",
+    "comments_count": 2,
+    "public_reactions_count": 11,
+    "published_timestamp": "2025-11-09T06:00:00Z",
+    "tag_list": ["linkedin", "sales", "startup"],
+    "user": { "name": "Synthetic Writer", "username": "synthetic" }
+  },
+  {
+    "type_of": "article",
+    "id": 2100002,
+    "title": "Rust lifetimes explained",
+    "description": "Nothing to do with sales.",
+    "url": "https://dev.to/synthetic/rust-lifetimes-2abc",
+    "comments_count": 9,
+    "public_reactions_count": 40,
+    "published_timestamp": "2025-11-09T05:00:00Z",
+    "tag_list": ["rust"],
+    "user": { "username": "synthetic" }
+  },
+  { "id": "x", "title": "no id" }
+]
