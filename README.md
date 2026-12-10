@@ -1,6 +1,6 @@
 # Plutomis Community
 
-Plutomis is a LinkedIn and email outreach workspace: campaigns, a shared inbox, lead lists, a CRM with pipelines, posts, meeting notes and booking pages. This is the free Community edition, which you run on your own server.
+Plutomis is an AI tool for B2B and B2C lead generation, outreach and marketing: campaigns, a shared inbox, lead lists, a CRM with pipelines, posts, meeting notes and booking pages. This is the free Community edition, which you run on your own server.
 
 Plutomis Community is free for your own business under the [Plutomis Community License 1.0](LICENSE). Read it before you install: it allows internal business use and personal use, one workspace per installation, and requires the "Powered by Plutomis" mark to stay in place. Running Plutomis for clients, white-label use, SSO, roles and permissions, audit logs, more than one workspace and the AI SDR are part of Plutomis Enterprise, under a separate commercial licence.
 
@@ -8,7 +8,7 @@ Plutomis Community is free for your own business under the [Plutomis Community L
 
 - **A server** with Docker and Docker Compose v2. 2 CPU cores, 4 GB of memory and 20 GB of disk is a comfortable start.
 - **A domain name** pointing at the server, and a reverse proxy that serves it over https (Caddy, nginx or Traefik). For a quick test on your own computer, `http://localhost:3000` works without one.
-- **Your own Unipile account** ([unipile.com](https://www.unipile.com)). Plutomis connects LinkedIn and email accounts through Unipile, and each installation needs its own Unipile account and API key.
+- **Your own Unipile account** ([unipile.com](https://www.unipile.com)). Plutomis connects social and email accounts through Unipile, and each installation needs its own Unipile account and API key.
 - **An AI provider key.** OpenAI, or any OpenAI-compatible service, and a Groq key. AI features send requests straight from your server to the provider you choose, and you pay that provider directly.
 - **An SMTP mailbox** for the email Plutomis itself sends (invitations, password resets, notifications).
 - **S3-compatible storage** for uploads: AWS S3, Cloudflare R2, Backblaze B2, Wasabi or your own MinIO.
@@ -110,7 +110,7 @@ Everything is in `.env`, and `.env.example` explains each setting. Optional serv
 
 ## What Community includes
 
-- Campaigns for LinkedIn and email, lead lists and lead capture
+- Outreach campaigns, lead lists and lead capture
 - The shared inbox, with 3 AI reply drafts per conversation using your own AI key
 - CRM: people, companies, deals and pipelines
 - Posts, templates and scheduling
