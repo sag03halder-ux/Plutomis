@@ -43,7 +43,7 @@ const contentAutomationRoutes = async (fastify) => {
     });
 
     // THE keyword list of the workspace, read and written from the Trends and Engagement pages (and the setup page through the settings above).
-    // One list: an edit here is what Feed Automation, the Trend monitors and Xupy use from the next run on.
+    // One list: an edit here is what Feed Automation, the Trend monitors and Pluto use from the next run on.
     fastify.post("/api/v1/content-automation/keywords/get", async (req: any, reply: any) => {
         const body = z.object({ workspace_id: workspaceIdSchema }).parse(req.body);
         return reply.send({ success: true, data: await loadKeywordsView(realDb, body.workspace_id) });

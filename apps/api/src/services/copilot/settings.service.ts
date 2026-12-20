@@ -1,7 +1,7 @@
 /**
- * Xupy settings and the daily model call budget (migration 69).
+ * Pluto settings and the daily model call budget (migration 69).
  *
- *   - one row per workspace; no row means the defaults (name "Xupy", on, 300 calls a day, every domain on suggest, AI-created marking on, Efficient mode off)
+ *   - one row per workspace; no row means the defaults (name "Pluto", on, 300 calls a day, every domain on suggest, AI-created marking on, Efficient mode off)
  *   - viewers and members read; only owners and admins change it
  *   - the kill switch and the budget are enforced HERE on the server (chat route, plan runner); the page only shows them
  *   - budget counter: copilot_usage, one row per workspace per UTC day
@@ -44,7 +44,7 @@ export async function loadSettings(db: Db, workspaceId: string): Promise<Copilot
         const r = await db.queryOne(`SELECT * FROM copilot_settings WHERE workspace_id = ? LIMIT 1`, [workspaceId]);
         return r ? rowToSettings(r) : defaultCopilotSettings();
     } catch (err: any) {
-        if (err?.code === "ER_NO_SUCH_TABLE") return defaultCopilotSettings(); // migration 69 not applied yet: Xupy runs with its defaults
+        if (err?.code === "ER_NO_SUCH_TABLE") return defaultCopilotSettings(); // migration 69 not applied yet: Pluto runs with its defaults
         throw err;
     }
 }
@@ -63,7 +63,7 @@ export const settingsPatch = z.object({
 export type SettingsPatch = z.infer<typeof settingsPatch>;
 
 export async function saveSettings(db: Db, ctx: CopilotCtx, rawPatch: unknown, expectRevision?: number | null): Promise<CopilotSettings> {
-    if (ctx.role !== "owner" && ctx.role !== "admin") throw new CopilotError(403, "forbidden", "Only workspace owners and admins can change Xupy settings.");
+    if (ctx.role !== "owner" && ctx.role !== "admin") throw new CopilotError(403, "forbidden", "Only workspace owners and admins can change Pluto settings.");
     const parsed = settingsPatch.safeParse(rawPatch ?? {});
     if (!parsed.success) {
         const violations = parsed.error.issues.map((i) => ({ field: i.path.join(".") || "request", message: i.code === "unrecognized_keys" ? `${i.keys.join(", ")} is not a setting you can change` : i.message }));
@@ -71,7 +71,7 @@ export async function saveSettings(db: Db, ctx: CopilotCtx, rawPatch: unknown, e
     }
     const patch = parsed.data;
     const current = await loadSettings(db, ctx.workspaceId);
-    if (current.exists && expectRevision !== undefined && expectRevision !== null && expectRevision !== current.revision) throw new CopilotError(409, "stale", "Xupy settings were changed by someone else. Reload to see them.");
+    if (current.exists && expectRevision !== undefined && expectRevision !== null && expectRevision !== current.revision) throw new CopilotError(409, "stale", "Pluto settings were changed by someone else. Reload to see them.");
     const next: CopilotSettings = {
         ...current,
         ...(patch.name !== undefined ? { name: patch.name } : {}),
@@ -128,9 +128,9 @@ export async function consumeModelCall(db: Db, workspaceId: string, budget: numb
 /** What the chat route and the plan runner call before any work: the kill switch and the budget, enforced on the server. */
 export async function assertCopilotAvailable(db: Db, workspaceId: string): Promise<{ settings: CopilotSettings; usage: Usage }> {
     const settings = await loadSettings(db, workspaceId);
-    if (!settings.enabled) throw new CopilotError(403, "copilot_disabled", `${settings.name} is switched off for this workspace. An owner or admin can switch it on in Settings > Xupy.`);
+    if (!settings.enabled) throw new CopilotError(403, "copilot_disabled", `${settings.name} is switched off for this workspace. An owner or admin can switch it on in Settings > Pluto.`);
     const usage = await loadUsage(db, workspaceId, settings.daily_call_budget);
-    if (usage.exhausted) throw new CopilotError(429, "copilot_budget_exhausted", `${settings.name} used today's model call budget (${settings.daily_call_budget}). It resets at 00:00 UTC, or an owner or admin can raise the budget in Settings > Xupy.`);
+    if (usage.exhausted) throw new CopilotError(429, "copilot_budget_exhausted", `${settings.name} used today's model call budget (${settings.daily_call_budget}). It resets at 00:00 UTC, or an owner or admin can raise the budget in Settings > Pluto.`);
     return { settings, usage };
 }
 

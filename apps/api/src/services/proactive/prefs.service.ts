@@ -1,5 +1,5 @@
 /**
- * Preferences of the proactive Xupy (migration 71).
+ * Preferences of the proactive Pluto (migration 71).
  *   per person   briefing cadence, hour, time zone, quiet days, bell, whether the setup card on Today was closed (copilot_user_prefs)
  *   per workspace  the alert switches and thresholds (copilot_alert_settings), changed by owners and admins only
  * No row means the defaults. Every value is validated against the registry (lib/proactive.ts, lib/proactive-alerts.ts) and the server is the only judge.

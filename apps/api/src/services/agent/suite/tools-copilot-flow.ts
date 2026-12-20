@@ -1,6 +1,6 @@
 /**
- * Xupy's campaign flow tools (feature flag XUPY_SETUP_FLOW): look at what exists before building, ask one question card, and edit ONE part of an
- * existing campaign at a time, including the "Xupy follow-ups" follow-up mode with a goal per step.
+ * Pluto's campaign flow tools (feature flag XUPY_SETUP_FLOW): look at what exists before building, ask one question card, and edit ONE part of an
+ * existing campaign at a time, including the "Pluto follow-ups" follow-up mode with a goal per step.
  *
  * Same rules as the other creation and edit tools (see tools-copilot-build.ts):
  *   - every write goes through the same service and validator the screens use (CampaignService + assertCampaignPayload, the template checks),
@@ -106,7 +106,7 @@ const LIST_FOLLOW_UPS = z.object({ campaign_id: campaignId, channel: CHANNEL }).
 
 export const listFollowUpsTool: SuiteTool<z.infer<typeof LIST_FOLLOW_UPS>> = {
     name: "list_follow_ups", title: "Follow-ups", tier: "T0", effect: "read", minRole: "viewer",
-    description: "List a campaign's follow-up messages in order, each with its delay, how it is written (a fixed text, or Xupy follow-ups), its goal, the SOP documents it reads and its text (the fallback text for an AI step). Use it before changing one follow-up.",
+    description: "List a campaign's follow-up messages in order, each with its delay, how it is written (a fixed text, or Pluto follow-ups), its goal, the SOP documents it reads and its text (the fallback text for an AI step). Use it before changing one follow-up.",
     schema: LIST_FOLLOW_UPS,
     async run(a, ctx) {
         const row = await loadCampaign(ctx, a.campaign_id);
@@ -196,7 +196,7 @@ export const discoverSetupTool: SuiteTool<z.infer<typeof DISCOVER>> = {
 export { NEW_OPTION, ICP_OPTION, OTHER_OPTION };
 
 const ASK = z.object({
-    questions: z.array(z.object({ topic: z.enum(QUESTION_TOPICS).describe("campaign = which campaign to work on; lead_sheet = which lead sheet is the audience; sender = which LinkedIn account sends (only asked when there is more than one); follow_up_mode = fixed texts or Xupy follow-ups"), reason: z.string().trim().max(200).optional().describe("One short plain sentence on why you ask this") }).strict()).min(1).max(4).describe("Only what is unknown or ambiguous. Never ask for something the person already said"),
+    questions: z.array(z.object({ topic: z.enum(QUESTION_TOPICS).describe("campaign = which campaign to work on; lead_sheet = which lead sheet is the audience; sender = which LinkedIn account sends (only asked when there is more than one); follow_up_mode = fixed texts or Pluto follow-ups"), reason: z.string().trim().max(200).optional().describe("One short plain sentence on why you ask this") }).strict()).min(1).max(4).describe("Only what is unknown or ambiguous. Never ask for something the person already said"),
     hint: z.string().trim().max(80).optional().describe("Words from the person's request (a name or an audience) used to put the likeliest options first"),
     intro: z.string().trim().max(240).optional().describe("One plain sentence shown above the questions"),
 }).strict();
@@ -245,7 +245,7 @@ async function buildQuestion(topic: QuestionTopic, reason: string | undefined, h
                 meta: daily ? ["Daily ICP leads"] : undefined, kind: "existing" as const, recommended: only === r,
             };
         });
-        // "from my ICP" is the Daily ICP leads sheet; without that feature there is no ICP sheet to build (Xupy makes no keyword search sheets)
+        // "from my ICP" is the Daily ICP leads sheet; without that feature there is no ICP sheet to build (Pluto makes no keyword search sheets)
         if (dailyLeadsEnabled())
             options.push({ id: ICP_OPTION, label: "Daily ICP leads from my ICP", detail: "Finds new decision makers every day at companies hiring for what you sell. It starts only after you confirm it.", meta: ["Daily ICP leads"], kind: "new" as any, recommended: ranked.length === 0 });
         if (options.length === 0) return { q: null, skipped: "There is no lead list yet and no ICP list can be built here. Ask the person, in one short question, for a LinkedIn post link, a search link, or whether to sync their connections, incoming invitations or sent requests." };
@@ -263,7 +263,7 @@ async function buildQuestion(topic: QuestionTopic, reason: string | undefined, h
             topic, prompt: "How should the follow-ups be written?", ...(reason ? { reason } : {}),
             options: [
                 { id: "template", label: "Write it myself", detail: "One text per follow-up, the same for every lead (their name and company filled in).", kind: "existing" as const, recommended: sop.length === 0 },
-                { id: "ai_sop", label: "Written by AI from my SOP (Xupy follow-ups)", detail: sop.length ? `A different message for each lead, from ${sop.length} SOP document${sop.length === 1 ? "" : "s"}. Each follow-up gets its own goal.` : "A different message for each lead. You have no SOP document for follow-ups yet, so I would help you add one first.", kind: "existing" as const, recommended: sop.length > 0 },
+                { id: "ai_sop", label: "Written by AI from my SOP (Pluto follow-ups)", detail: sop.length ? `A different message for each lead, from ${sop.length} SOP document${sop.length === 1 ? "" : "s"}. Each follow-up gets its own goal.` : "A different message for each lead. You have no SOP document for follow-ups yet, so I would help you add one first.", kind: "existing" as const, recommended: sop.length > 0 },
             ],
         },
     };
@@ -271,7 +271,7 @@ async function buildQuestion(topic: QuestionTopic, reason: string | undefined, h
 
 export const askChoiceTool: SuiteTool<z.infer<typeof ASK>> = {
     name: "ask_choice", title: "Question", tier: "T0", effect: "read", minRole: "viewer",
-    description: "Ask the person ONE question card before you create or change anything, when it is unknown or ambiguous which campaign, which lead sheet, which sender account (only when they have more than one) or how the follow-ups are written (fixed text or Xupy follow-ups). You give only the topics: the options are built from the person's real records, so you never write options. The card has a Something else box. After this call STOP: the card is shown and the answer arrives as the person's next message starting with 'My answers:' with record ids you can use. Never ask what the person already said; never call it twice in a row.",
+    description: "Ask the person ONE question card before you create or change anything, when it is unknown or ambiguous which campaign, which lead sheet, which sender account (only when they have more than one) or how the follow-ups are written (fixed text or Pluto follow-ups). You give only the topics: the options are built from the person's real records, so you never write options. The card has a Something else box. After this call STOP: the card is shown and the answer arrives as the person's next message starting with 'My answers:' with record ids you can use. Never ask what the person already said; never call it twice in a row.",
     schema: ASK,
     async run(a, ctx) {
         const built: any[] = [];
@@ -325,7 +325,7 @@ function restorePayload(before: Snap): Record<string, unknown> {
     return out;
 }
 
-const changedSince = () => new ToolRefused("That changed after Xupy's edit, so it was not undone. Change it by hand if you want it back.", "changed_since");
+const changedSince = () => new ToolRefused("That changed after Pluto's edit, so it was not undone. Change it by hand if you want it back.", "changed_since");
 
 export const FLOW_UNDO_HANDLERS: Record<string, (ctx: SuiteCtx, plan: Record<string, any>) => Promise<void>> = {
     async campaign_fields_restore(ctx, p) {
@@ -343,7 +343,7 @@ const statusProblem = (row: any, touchesAudience = false) => {
     return null;
 };
 
-/** The confirmation rule shared by the edits that do not change how a message is written: running campaigns and campaigns Xupy did not create ask first. */
+/** The confirmation rule shared by the edits that do not change how a message is written: running campaigns and campaigns Pluto did not create ask first. */
 async function editConfirm(ctx: SuiteCtx, id: string, touchesContent: boolean): Promise<string | null> {
     const row = await loadCampaign(ctx, id);
     if (String(row.status) === "active" && touchesContent) return "This campaign is running, so a change to its messages always needs your confirmation.";
@@ -426,7 +426,7 @@ const SET_AI = z.object({
 
 export const setFollowUpAiModeTool: SuiteTool<z.infer<typeof SET_AI>> = {
     name: "use_ai_for_follow_up", title: "Follow-up set to AI", tier: "T1", effect: "internal_write", minRole: "member", domain: "campaigns", confirmLabel: "Use AI for this follow-up",
-    description: "Set ONE follow-up of a campaign (LinkedIn or email) to 'Xupy follow-ups': the AI writes a different message for each lead by following the SOP documents marked for follow-ups. A GOAL IS MANDATORY and must be specific to this step (step 1 differs from step 3), derived from the campaign purpose and the SOP: always write one, the person can edit it on the card. The step keeps its own text as the fallback. Use position one past the last follow-up to add a new AI step (then delay_days and fallback_message are required). It waits for the person's Confirm card and never starts or sends anything. If no SOP document exists it refuses with no_sop: tell the person plainly and offer to save an SOP.",
+    description: "Set ONE follow-up of a campaign (LinkedIn or email) to 'Pluto follow-ups': the AI writes a different message for each lead by following the SOP documents marked for follow-ups. A GOAL IS MANDATORY and must be specific to this step (step 1 differs from step 3), derived from the campaign purpose and the SOP: always write one, the person can edit it on the card. The step keeps its own text as the fallback. Use position one past the last follow-up to add a new AI step (then delay_days and fallback_message are required). It waits for the person's Confirm card and never starts or sends anything. If no SOP document exists it refuses with no_sop: tell the person plainly and offer to save an SOP.",
     schema: SET_AI,
     pendingTitle: "Use AI for a follow-up: waiting for you",
     confirm: () => ALWAYS_CONFIRM_WRITING,
@@ -448,7 +448,7 @@ async function edit(a: z.infer<typeof SET_AI>, ctx: SuiteCtx): Promise<Edit> {
         // the fallback is a normal template: it passes the same checks as the Message Library
         templateGate(`Follow-up ${a.position} fallback`, String(step.message ?? ""), a.channel === "email" ? "email" : "follow_up", { subject: step.subject ?? null });
         return next;
-    }, (row) => `Set follow-up ${a.position} of "${clip(row.name, 50)}" to a Xupy follow-up`);
+    }, (row) => `Set follow-up ${a.position} of "${clip(row.name, 50)}" to a Pluto follow-up`);
     e.details.push(...notes.map((v) => ({ label: "SOP", value: v })));
     return e;
 }
@@ -459,7 +459,7 @@ const SET_GOAL = z.object({ campaign_id: campaignId, channel: CHANNEL, position:
 
 export const setFollowUpGoalTool: SuiteTool<z.infer<typeof SET_GOAL>> = {
     name: "edit_follow_up_goal", title: "Follow-up goal set", tier: "T1", effect: "internal_write", minRole: "member", domain: "campaigns", confirmLabel: "Save the goal",
-    description: "Change only the GOAL of a follow-up that is already 'Xupy follow-ups' (a goal is mandatory and cannot be empty). A fixed-text follow-up has no goal: switch it with use_ai_for_follow_up first. It waits for the person's Confirm card.",
+    description: "Change only the GOAL of a follow-up that is already 'Pluto follow-ups' (a goal is mandatory and cannot be empty). A fixed-text follow-up has no goal: switch it with use_ai_for_follow_up first. It waits for the person's Confirm card.",
     schema: SET_GOAL,
     pendingTitle: "Change a follow-up goal: waiting for you",
     confirm: () => ALWAYS_CONFIRM_WRITING,
@@ -482,7 +482,7 @@ const SET_FIXED = z.object({
 
 export const useFixedFollowUpTool: SuiteTool<z.infer<typeof SET_FIXED>> = {
     name: "use_fixed_follow_up", title: "Follow-up set to fixed text", tier: "T1", effect: "internal_write", minRole: "member", domain: "campaigns", confirmLabel: "Use a fixed text",
-    description: "Switch ONE follow-up that is 'Xupy follow-ups' back to a fixed text that every lead gets. Its goal is dropped. It waits for the person's Confirm card.",
+    description: "Switch ONE follow-up that is 'Pluto follow-ups' back to a fixed text that every lead gets. Its goal is dropped. It waits for the person's Confirm card.",
     schema: SET_FIXED,
     pendingTitle: "Use a fixed text for a follow-up: waiting for you",
     confirm: () => ALWAYS_CONFIRM_WRITING,

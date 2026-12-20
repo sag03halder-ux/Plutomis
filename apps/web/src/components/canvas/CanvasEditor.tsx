@@ -228,7 +228,7 @@ function ProposalBar({ proposals, canvasId, flush, onReload }: { proposals: Canv
     }
   };
   return (
-    <div className="shrink-0 divide-y divide-primary/10 border-b border-primary/20 bg-primary/[0.05]" role="region" aria-label="Suggestions from Xupy">
+    <div className="shrink-0 divide-y divide-primary/10 border-b border-primary/20 bg-primary/[0.05]" role="region" aria-label="Suggestions from Pluto">
       {proposals.slice(0, 3).map((p, i) => (
         <div key={p.id} className={cn("flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:px-4", i === 0 ? "flex" : "hidden sm:flex")}>
           <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
@@ -236,7 +236,7 @@ function ProposalBar({ proposals, canvasId, flush, onReload }: { proposals: Canv
           </div>
           <div className="min-w-0 flex-1 basis-56">
             <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium">
-              Xupy suggests {p.operations.length} change{p.operations.length === 1 ? "" : "s"}
+              Pluto suggests {p.operations.length} change{p.operations.length === 1 ? "" : "s"}
               {p.stale && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-inset ring-amber-500/25 dark:text-amber-300">Out of date</span>}
             </p>
             <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">

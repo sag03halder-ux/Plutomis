@@ -1,5 +1,5 @@
 /**
- * Every 10 minutes: the proactive Xupy's two sweeps (migration 71).
+ * Every 10 minutes: the proactive Pluto's two sweeps (migration 71).
  *   briefings  people whose cadence, hour, time zone and quiet days say a briefing is due and who have none for this period get one (idempotent per person and period)
  *   alerts     a few workspaces per run (the least recently checked): find alerts, keep their state, ring the bell once per fingerprint per cooldown
  * Neither sends anything to a lead. A failure never breaks the worker.

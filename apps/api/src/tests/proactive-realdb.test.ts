@@ -1,5 +1,5 @@
 /**
- * Real-database checks for the proactive Xupy (migration 71): preferences and alert settings, the setup score from real tables, briefings (idempotent per person
+ * Real-database checks for the proactive Pluto (migration 71): preferences and alert settings, the setup score from real tables, briefings (idempotent per person
  * and period, the cron run twice, role and hidden-person filtering, the model step and its fallback, one bell notification), alerts with sample-size honesty and the
  * cooldown, the setup interview (resume, save, delete, proposals only, nothing applied), the launch plan through the real plan system (no start, no send), and tenancy.
  *
@@ -11,7 +11,7 @@ import { afterAll, beforeAll, describe, it } from "vitest";
 
 const URL_ = process.env.PROACTIVE_TEST_DATABASE_URL;
 
-describe.skipIf(!URL_)("the proactive Xupy on a real database", () => {
+describe.skipIf(!URL_)("the proactive Pluto on a real database", () => {
 let execute: any, query: any, queryOne: any, closePool: any;
 let db: any, prefs: any, setup: any, briefing: any, alerts: any, interview: any, launch: any, suite: any, plans: any, routes: any, attention: any, settingsSvc: any, common: any;
 
@@ -70,7 +70,7 @@ async function cohort(n: number, replied: number, daysAgo: number, campaign: str
 }
 const notificationsOf = (user: string, type: string) => count(`SELECT COUNT(*) AS n FROM notifications WHERE workspace_id = ? AND user_id = ? AND type = ?`, [WS1, user, type]);
 
-// the launch and starter plans build a Daily ICP leads list (Xupy makes no keyword search sheet), which needs the feature switched on
+// the launch and starter plans build a Daily ICP leads list (Pluto makes no keyword search sheet), which needs the feature switched on
 const savedDaily = process.env.DAILY_LEADS_ENABLED;
 beforeAll(async () => {
     process.env.DAILY_LEADS_ENABLED = "true";
@@ -370,7 +370,7 @@ describe("alerts and opportunities", () => {
         assert.ok(cleared.cleared_at);
         await execute(`UPDATE linkedin_accounts SET status = 'credentials' WHERE id = ?`, [accMember2]);
     });
-    it("the sweep stays inside its workspace and does nothing while Xupy is switched off", async () => {
+    it("the sweep stays inside its workspace and does nothing while Pluto is switched off", async () => {
         assert.equal(await count(`SELECT COUNT(*) AS n FROM copilot_alert_state WHERE workspace_id = ?`, [WS2]), 0);
         await execute(`INSERT INTO copilot_settings (workspace_id, enabled) VALUES (?, 0)`, [WS1]);
         const off = await alerts.sweepWorkspace(db, WS1, log);
@@ -465,7 +465,7 @@ describe("briefings", () => {
         assert.equal(next.created, true);
         assert.equal(next.briefing.period_key, "2026-11-04");
     });
-    it("the cron respects the hour, quiet days and the cadence, and skips viewers and a switched-off Xupy", async () => {
+    it("the cron respects the hour, quiet days and the cadence, and skips viewers and a switched-off Pluto", async () => {
         await execute(`DELETE FROM copilot_briefings WHERE workspace_id = ?`, [WS1]);
         await execute(`DELETE FROM notifications WHERE workspace_id = ?`, [WS1]);
         const early = await briefing.sweepBriefings(db, log, new Date("2026-11-03T06:00:00Z")); // 07:00 in Berlin, before the 08:00 hour
@@ -475,7 +475,7 @@ describe("briefings", () => {
         await prefs.savePrefs(db, member, { quiet_days: [] });
         await execute(`INSERT INTO copilot_user_prefs (workspace_id, user_id, briefing_cadence) VALUES (?, 'u-viewer', 'daily') ON DUPLICATE KEY UPDATE briefing_cadence = 'daily'`, [WS1]);
         await execute(`INSERT INTO copilot_settings (workspace_id, enabled) VALUES (?, 0)`, [WS1]);
-        assert.equal((await briefing.sweepBriefings(db, log, now)).created, 0, "Xupy is switched off");
+        assert.equal((await briefing.sweepBriefings(db, log, now)).created, 0, "Pluto is switched off");
         await rejects(() => briefing.ensureBriefing(db, member, "daily", { now }), 403, "copilot_disabled");
         await execute(`DELETE FROM copilot_settings WHERE workspace_id = ?`, [WS1]);
         const ok = await briefing.sweepBriefings(db, log, now);
@@ -568,7 +568,7 @@ describe("the setup interview", () => {
         assert.equal(await interview.getInterview(db, member2), null);
         await interview.deleteAllInterviews(db, member);
     });
-    it("finishing makes PROPOSALS only: a draft SOP for Xupy alone, profile fields citing the answers, a starter plan waiting for approval and a Brain check; nothing is applied", async () => {
+    it("finishing makes PROPOSALS only: a draft SOP for Pluto alone, profile fields citing the answers, a starter plan waiting for approval and a Brain check; nothing is applied", async () => {
         const s = (await interview.startInterview(db, member)).interview;
         await fill(member, s.id);
         await interview.skipStep(db, member, s.id, "voice", true);

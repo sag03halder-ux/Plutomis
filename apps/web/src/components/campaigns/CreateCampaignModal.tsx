@@ -46,7 +46,6 @@ const LEAD_SHEET_MULTI_ACCOUNT_SUPPORT: Record<string, boolean> = {
   post_engagers: true,
   feed_automation: true,
   custom_list: true,
-  recruit_job: true,
   existing_connections: false,
   incoming_invitations: false,
   sent_connection_requests: false,
@@ -80,7 +79,7 @@ export interface CreateCampaignModalProps {
   onSuccess?: (campaignId: string) => void;
   accounts?: LinkedInAccountOption[]; // optional pre-loaded
   leadSheets?: LeadSheetOption[];     // optional pre-loaded
-  /** Opens with this list chosen and this name filled in (a Recruit job starts a sequence on its own list). */
+  /** Opens with this list chosen and this name filled in. */
   initialLeadSheetId?: string;
   initialName?: string;
 }

@@ -15,7 +15,7 @@ export async function runCronCleanupAgentActionsJob(_db: unknown, log: any, { no
     const cutoff = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
     const dropped = await run.execute(`DELETE FROM agent_actions WHERE created_at < ? AND status IN ('pending','declined','expired','failed') AND kind <> 'memory_admin'`, [cutoff]);
     const cleared = await run.execute(`UPDATE agent_actions SET args_json = NULL WHERE created_at < ? AND status IN ('done','undone') AND args_json IS NOT NULL`, [cutoff]);
-    // Xupy plans (migration 69) follow the same window: a plan that was never run, or has finished, is kept only as long as the chats that showed it
+    // Pluto plans (migration 69) follow the same window: a plan that was never run, or has finished, is kept only as long as the chats that showed it
     let plansDeleted = 0;
     try {
         const p = await run.execute(`DELETE FROM copilot_plans WHERE created_at < ? AND status IN ('draft','done','failed','cancelled')`, [cutoff]);

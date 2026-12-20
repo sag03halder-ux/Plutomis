@@ -1,5 +1,5 @@
 /**
- * /api/v1/follow-ups: the screens of "Xupy follow-ups" follow-ups (migration 103). Behind authenticate + verifyWorkspaceAccess.
+ * /api/v1/follow-ups: the screens of "Pluto follow-ups" follow-ups (migration 103). Behind authenticate + verifyWorkspaceAccess.
  *
  *   GET  /api/v1/follow-ups/sop-docs                      the docs marked for the follow-ups job: what the AI will read (any role)
  *   GET  /api/v1/follow-ups/sample-leads?campaign_id&q    leads of the campaign's sheet to pick a preview from (any role)

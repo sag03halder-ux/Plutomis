@@ -1,5 +1,5 @@
 /**
- * Xupy's ICP finder (read only, migration 69). It works from data Plutomis already has (stored leads, replies, bookings, won deals,
+ * Pluto's ICP finder (read only, migration 69). It works from data Plutomis already has (stored leads, replies, bookings, won deals,
  * the Business Profile and the SOP docs) and never queries LinkedIn:
  *   analyze_best_customers   which titles, seniorities, industries, company sizes and sources the leads that replied, booked or were won have, against all leads
  *   suggest_keywords         phrases from the profile, the best customers and the SOPs, minus what the keyword list already has
@@ -173,7 +173,7 @@ export const suggestKeywordsTool: SuiteTool<z.infer<typeof KEYWORDS>> = {
         } catch (err: any) {
             if (err?.code !== "ER_NO_SUCH_TABLE") throw err;
         }
-        // SOP docs Xupy may read: workspace visible, agent visible, a SOP, instruction, playbook, ICP or pricing role
+        // SOP docs Pluto may read: workspace visible, agent visible, a SOP, instruction, playbook, ICP or pricing role
         const docs = (await dbOf(ctx).query(
             `SELECT id, title, content_md FROM docs WHERE workspace_id = ? AND deleted_at IS NULL AND archived_at IS NULL AND agent_visible = 1 AND (visibility = 'workspace' OR created_by = ?)
               AND doc_role IN ('sop','ai_instructions','playbook','icp','pricing') ORDER BY updated_at DESC LIMIT 6`,

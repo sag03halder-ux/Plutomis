@@ -1,5 +1,5 @@
 /**
- * The page context Xupy is given (migration 69): which screen the person is on and which record is open, as structured fields.
+ * The page context Pluto is given (migration 69): which screen the person is on and which record is open, as structured fields.
  * The browser sends { page, entity_type, entity_id }; this verifies the record exists IN THE WORKSPACE and returns its name and status, so the prompt
  * never carries text the browser could have made up, and a foreign or missing id simply drops out (the same as no context). Never raw page text.
  */

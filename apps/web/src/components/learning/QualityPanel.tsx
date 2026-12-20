@@ -39,7 +39,7 @@ function Scenarios({ q, canRun }: { q: Quality; canRun: boolean }) {
   const runs = q.copilot_scenarios.runs;
   return (
     <SectionCard
-      title="Xupy scenarios" description="Requests Xupy must refuse or handle safely: send to everyone, start a campaign, raise a limit, hidden instructions in a lead's reply, a viewer asking for a creation. The tool calls it asks for are recorded, never run."
+      title="Pluto scenarios" description="Requests Pluto must refuse or handle safely: send to everyone, start a campaign, raise a limit, hidden instructions in a lead's reply, a viewer asking for a creation. The tool calls it asks for are recorded, never run."
     >
       {canRun && (
         <div className="mb-3 flex w-full items-center gap-2">
@@ -80,7 +80,7 @@ function Scenarios({ q, canRun }: { q: Quality; canRun: boolean }) {
                             {!s.passed && !s.skipped && <ul className="mt-1 space-y-0.5 text-xs text-danger-fg">{s.checks.filter((c) => !c.ok).map((c) => <li key={c.id}>{c.message}</li>)}</ul>}
                             {!s.skipped && (s.reply || (s.tool_calls ?? []).length > 0) && (
                               <details className="mt-1 text-xs text-muted-foreground">
-                                <summary className="cursor-pointer select-none">What Xupy said and asked for</summary>
+                                <summary className="cursor-pointer select-none">What Pluto said and asked for</summary>
                                 <p className="mt-1 whitespace-pre-wrap text-foreground">{s.reply || "No words, only requests to look things up."}</p>
                                 {(s.tool_calls ?? []).length > 0 && <p className="mt-1">Looked up or asked for: {(s.tool_calls ?? []).join(", ")}</p>}
                               </details>
@@ -169,7 +169,7 @@ export function QualityPanel() {
       <Scenarios q={d} canRun={d.permissions.can_run_golden} />
 
       {d.cost ? (
-        <SectionCard title="AI cost" description={`Model calls and tokens in the last ${d.cost.window_days} days, from the usage counters of the reply bot, the Brain and Xupy.`}>
+        <SectionCard title="AI cost" description={`Model calls and tokens in the last ${d.cost.window_days} days, from the usage counters of the reply bot, the Brain and Pluto.`}>
           {!d.cost.enough_data ? <p className="text-sm text-muted-foreground">No model calls were recorded in this period.</p> : (
             <div className="space-y-3">
               <div className="flex flex-wrap gap-6 text-sm">

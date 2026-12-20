@@ -1,6 +1,6 @@
 /**
  * The Business Profile service (migration 67): one profile per workspace, read by the Content Automation setup, the reply bot, the booking bot
- * and Xupy.
+ * and Pluto.
  *
  * Rules
  *   - every statement carries workspace_id; segment ids from a client are looked up inside the workspace (a foreign and a missing id are the same 404)

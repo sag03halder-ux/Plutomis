@@ -329,7 +329,7 @@ function BrainMap() {
       </div>
       <div className="flex flex-col items-center gap-1 text-center"><ArrowRightIcon className="size-4 rotate-90 text-muted-foreground sm:rotate-0" /><span className="text-[11px] text-muted-foreground">you choose who reads what</span></div>
       <Mini className="divide-y">
-        {[["Xupy", "Reads internal docs"], ["Reply bot", "Only what you mark shareable"], ["Booking bot", "Only what you mark shareable"], ["Content tools", "Voice and red lines"]].map(([a, b]) => (
+        {[["Pluto", "Reads internal docs"], ["Reply bot", "Only what you mark shareable"], ["Booking bot", "Only what you mark shareable"], ["Content tools", "Voice and red lines"]].map(([a, b]) => (
           <div key={a} className="flex items-center justify-between gap-2 px-3 py-2"><span className="text-xs font-medium">{a}</span><span className="text-[11px] text-muted-foreground">{b}</span></div>
         ))}
       </Mini>

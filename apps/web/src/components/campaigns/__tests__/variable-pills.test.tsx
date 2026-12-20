@@ -7,8 +7,6 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 
 // the Funding suite answer (suite access): on unless a test turns it off
-const fundingSuite = vi.hoisted(() => ({ enabled: true }));
-vi.mock("@/hooks/useFundingSuite", () => ({ useFundingSuite: () => ({ enabled: fundingSuite.enabled, loading: false }) }));
 vi.mock("@/api/entities", () => ({ MessageTemplate: { filter: vi.fn().mockResolvedValue([]) }, Lead: { filter: vi.fn().mockResolvedValue([]) } }));
 vi.mock("@/api/appwriteClient", () => ({ storage: { getFilePreview: () => ({ href: "" }) } }));
 vi.mock("@/lib/functions", () => ({ generateGroqResponse: vi.fn().mockResolvedValue({ generatedText: "AI TEXT" }) }));

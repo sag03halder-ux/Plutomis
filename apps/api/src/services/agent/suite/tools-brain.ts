@@ -4,7 +4,7 @@
  *   set_doc_ai_use       PROPOSE ONLY. It stores a pending action and shows a card; only the person pressing Confirm changes the
  *                        doc's role, jobs or visibility. Tagging a doc for a reply or booking job, or making it shareable, needs an
  *                        admin or owner (checked when the card is prepared and again when it runs), exactly like the screen.
- *   import_sop_from_text creates a doc through the same import path as the Import SOP dialog: role sop, read by Xupy only.
+ *   import_sop_from_text creates a doc through the same import path as the Import SOP dialog: role sop, read by Pluto only.
  *                        It cannot pick jobs, so nothing reaches leads by it.
  */
 import { z } from "zod";
@@ -77,13 +77,13 @@ const IMPORT = z.object({
 
 export const importSopFromTextTool: SuiteTool<z.infer<typeof IMPORT>> = {
     name: "import_sop_from_text", title: "SOP imported", tier: "T1", effect: "internal_write", minRole: "member",
-    description: "Create a doc from SOP text the person gave you, marked as an SOP and readable by Xupy only (never by reply or booking jobs). Use it only when the person asked you to save text as an SOP. It does not change any setting.",
+    description: "Create a doc from SOP text the person gave you, marked as an SOP and readable by Pluto only (never by reply or booking jobs). Use it only when the person asked you to save text as an SOP. It does not change any setting.",
     schema: IMPORT,
     async run(a, ctx) {
         try {
             const out = await commitImport(ctx.workspaceId, actor(ctx), { type: "paste", text: a.text }, { title: a.title, doc_role: "sop", ai_jobs: ["copilot"] }, { r2: null, log: ctx.log });
             return {
-                result: { ok: true, doc_id: out.doc.id, warnings: out.warnings, note: "The doc is marked SOP and read by Xupy only. The person can choose more jobs in the doc's AI use panel." },
+                result: { ok: true, doc_id: out.doc.id, warnings: out.warnings, note: "The doc is marked SOP and read by Pluto only. The person can choose more jobs in the doc's AI use panel." },
                 action: { summary: a.title, entity: { type: "doc", id: out.doc.id, label: a.title }, openUrl: `/docs/${out.doc.id}`, undo: { type: "doc_delete", doc_id: out.doc.id }, noActivity: true },
             };
         } catch (err) {

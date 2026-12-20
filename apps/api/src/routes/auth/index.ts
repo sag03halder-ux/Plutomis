@@ -277,9 +277,9 @@ const authRoutes = async (fastify) => {
             const protocol = request.headers["x-forwarded-proto"] || request.protocol || "http";
             // IMPORTANT: Use BETTER_AUTH_URL as the host so cookies are set on the
             // backend domain. Better Auth constructs cookies based on the URL it sees;
-            // if it sees the incoming Host (e.g. app.plutomis.com) when the request
+            // if it sees the incoming Host (e.g. app.example.com) when the request
             // is proxied via sitev2/nginx, cookies are set on that domain. But the
-            // OAuth callback goes to backend.plutomis.com, where the cookie
+            // OAuth callback goes to the API host, where the cookie
             // would be missing, causing state_mismatch. Always rewrite to BETTER_AUTH_URL.
             const baseUrl = process.env.BETTER_AUTH_URL || `${protocol}://${request.headers.host || "localhost:4000"}`;
             let url = new URL(request.url, baseUrl);
@@ -287,8 +287,8 @@ const authRoutes = async (fastify) => {
             if (mcpPath === MCP_AUTHORIZE_PATH && request.method === "GET") url = withScopeDefaults(withForcedConsent(url));
             // CRITICAL: Rewrite the Host header to BETTER_AUTH_URL host so Better Auth
             // sets cookies on the correct domain. Without this, cookies are set on
-            // app.plutomis.com (from the X-Forwarded-Host header) but the OAuth
-            // callback goes to backend.plutomis.com, where those cookies are missing.
+            // the app host (from the X-Forwarded-Host header) but the OAuth
+            // callback goes to the API host, where those cookies are missing.
             const betterAuthHost = new URL(baseUrl).host;
             const headers = fromNodeHeaders(request.headers);
             headers.set("Host", betterAuthHost);

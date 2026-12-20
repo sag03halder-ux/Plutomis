@@ -40,7 +40,7 @@ const EVENT_LABELS: Record<string, string> = {
   reconciled: "Checked against Google Calendar",
 };
 
-const ACTOR_LABELS: Record<string, string> = { user: "A team member", agent: "Xupy", contact: "The attendee", system: "The system" };
+const ACTOR_LABELS: Record<string, string> = { user: "A team member", agent: "Pluto", contact: "The attendee", system: "The system" };
 
 function eventLine(e: BookingEvent, members: Map<string, string>): string {
   const label = EVENT_LABELS[e.type] ?? e.type.replace(/_/g, " ");

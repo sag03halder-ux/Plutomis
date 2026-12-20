@@ -24,9 +24,6 @@ import { PROACTIVE_TOOLS } from "./tools-proactive.js";
 import { PLAYBOOK_TOOLS } from "./tools-playbooks.js";
 import { LEARNING_TOOLS } from "./tools-learning.js";
 import { COPILOT_FLOW_TOOLS } from "./tools-copilot-flow.js";
-import { RECRUIT_TOOLS } from "./tools-recruit.js";
-import { AGENCY_TOOLS } from "./tools-recruit-agency.js";
-import { CAREER_TOOLS } from "./tools-career.js";
 
 export const TOOLS: SuiteTool<any>[] = [
     ...TASK_TOOLS,
@@ -39,13 +36,13 @@ export const TOOLS: SuiteTool<any>[] = [
     ...MEETING_NOTE_TOOLS,
     ...BRAIN_TOOLS,
     ...PROFILE_TOOLS,
-    // Xupy (migration 69): creation and edit tools, the ICP finder, overview and diagnosis, show me, plans. No tool here sends, starts, runs or deletes.
+    // Pluto (migration 69): creation and edit tools, the ICP finder, overview and diagnosis, show me, plans. No tool here sends, starts, runs or deletes.
     ...COPILOT_BUILD_TOOLS,
     ...COPILOT_ICP_TOOLS,
     ...COPILOT_OVERVIEW_TOOLS,
     ...COPILOT_PLAN_TOOLS,
     ...BRAIN_CHECK_TOOLS,
-    // the proactive Xupy (migration 71): briefing, setup score, alerts, the setup interview and the launch plan. Reads, drafts and proposals only.
+    // the proactive Pluto (migration 71): briefing, setup score, alerts, the setup interview and the launch plan. Reads, drafts and proposals only.
     ...PROACTIVE_STEP_TOOLS,
     ...PROACTIVE_TOOLS,
     ...PLAYBOOK_TOOLS,
@@ -53,10 +50,4 @@ export const TOOLS: SuiteTool<any>[] = [
     ...LEARNING_TOOLS,
     // the campaign setup flow (feature flag XUPY_SETUP_FLOW, off by default: with the flag off these are neither offered nor run, see setup-flow.ts)
     ...COPILOT_FLOW_TOOLS,
-    // Plutomis Recruit (feature flag RECRUITER_SUITE per workspace, off by default: with it off these are neither offered nor run, see tools-recruit.ts)
-    ...RECRUIT_TOOLS,
-    // Recruit agency mode (offered only for a workspace in agency mode, see tools-recruit-agency.ts)
-    ...AGENCY_TOOLS,
-    // Plutomis Career (feature flag CAREERS_SUITE, off by default: with it off these are neither offered nor run, see tools-career.ts)
-    ...CAREER_TOOLS,
 ];

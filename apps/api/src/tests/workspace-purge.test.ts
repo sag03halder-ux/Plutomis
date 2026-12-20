@@ -171,11 +171,11 @@ describe("purgeWorkspaceData", () => {
     });
 
     it("never touches a denylisted table, even though it was discovered, and reports it as retained", async () => {
-        const { calls, rows } = fakeDb({ ai_credit_ledger: 50, ai_credit_purchases: 5, suite_access_grants: 2, docs: 1 }, ["ai_credit_ledger", "ai_credit_purchases", "suite_access_grants", "ai_usage_events", "docs"]);
+        const { calls, rows } = fakeDb({ ai_credit_ledger: 50, ai_credit_purchases: 5, contact_suppressions: 2, docs: 1 }, ["ai_credit_ledger", "ai_credit_purchases", "contact_suppressions", "ai_usage_events", "docs"]);
         const r = await purgeWorkspaceData({ log }, WS, { sleepMs: 0 });
         for (const t of Object.keys(WORKSPACE_PURGE_DENYLIST)) expect(calls).not.toContain(t);
         expect(rows.ai_credit_ledger).toBe(50);
-        expect(r.retained).toEqual(["ai_credit_ledger", "ai_credit_purchases", "ai_usage_events", "suite_access_grants"]);
+        expect(r.retained).toEqual(["ai_credit_ledger", "ai_credit_purchases", "ai_usage_events", "contact_suppressions"]);
         expect(r.deleted).toEqual({ docs: 1 });
     });
 

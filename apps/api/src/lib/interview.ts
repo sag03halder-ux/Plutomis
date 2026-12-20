@@ -2,7 +2,7 @@
  * Interview mode ("Set me up", migration 71): the steps and questions, the validation of what a person writes, and the pure part of what finishing makes.
  *
  * Answers are plain text the person wrote. They are never secrets: a text that looks like a key, a token or a password is refused with the reason, so it is
- * never stored. Finishing makes PROPOSALS only (a draft SOP doc that only Xupy may read, fields for the Business Profile review, a starter plan and a
+ * never stored. Finishing makes PROPOSALS only (a draft SOP doc that only Pluto may read, fields for the Business Profile review, a starter plan and a
  * Brain check); nothing is applied. Every proposed field cites the person's own answer, which sits verbatim in the draft SOP, as its source.
  */
 import { VOICE_TONES } from "./content-automation-schema.js";
@@ -116,7 +116,7 @@ const valueText = (q: Question, v: string) => (q.kind === "list" ? listText(v) :
 
 /** The draft SOP: every answer verbatim under its question, so each proposal can quote the person's own words. */
 export function sopMarkdown(a: Answers, skipped: string[] = []): string {
-    const out: string[] = ["# Company SOP (draft from your interview)", "", "This is a draft Xupy wrote from your own answers. Edit it, then choose which AI jobs may read it."];
+    const out: string[] = ["# Company SOP (draft from your interview)", "", "This is a draft Pluto wrote from your own answers. Edit it, then choose which AI jobs may read it."];
     for (const s of INTERVIEW) {
         if (skipped.includes(s.key)) continue;
         const rows = s.questions.map((q) => ({ q, v: valueText(q, answerOf(a, s.key, q.key)) })).filter((r) => r.v);

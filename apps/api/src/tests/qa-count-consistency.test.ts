@@ -59,7 +59,7 @@ describe("meetings without an outcome: one query for every surface", () => {
     });
 });
 
-describe("the setup score in Xupy overview", () => {
+describe("the setup score in Pluto overview", () => {
     it("quotes the same score and done-of-total as the Setup score card", async () => {
         const db = fakeDb(0);
         const ctx: any = { workspaceId: "w1", userId: "u1", role: "member", db };

@@ -3,7 +3,7 @@
  * list guarantee. Before the setup-flow work each of these failed against master (see the red run in the PR description); with XUPY_SETUP_FLOW on
  * they pass, and with the flag off the first scenario of each group still shows the old behaviour (flag-off tests are in xupy-flow-flag.test.ts).
  *
- *   1. "use the write with AI SOP mode": Xupy had no tool that sets a follow-up to "Xupy follow-ups", called list_docs four times in a row
+ *   1. "use the write with AI SOP mode": Pluto had no tool that sets a follow-up to "Pluto follow-ups", called list_docs four times in a row
  *      and answered that it has no such tool.
  *   2. The same read call four times with identical arguments, each drawn as a raw "List docs / Count 0" card.
  *   3. "set up the campaign": the default was to create NEW lead sheets and campaigns at once.
@@ -46,7 +46,7 @@ beforeEach(() => { process.env.XUPY_SETUP_FLOW = "1"; calls.docsQueries = 0; });
 afterEach(() => { delete process.env.XUPY_SETUP_FLOW; });
 
 describe("X1 transcript 1: 'use the write with AI SOP mode'", () => {
-    it("Xupy is offered a tool that can make a follow-up a Xupy follow-up, with a goal", async () => {
+    it("Pluto is offered a tool that can make a follow-up a Pluto follow-up, with a goal", async () => {
         const { requests } = await converse("use the write with AI SOP mode for the follow-ups of my campaign", [say("ok")]);
         const names = toolNames(requests[0]);
         expect(names).toContain("use_ai_for_follow_up");

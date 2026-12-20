@@ -1,7 +1,7 @@
 /**
  * The one validator for the settings of a campaign that have a range or a shape the UI controls already enforce: name length, the daily
  * limit (limits registry), the follow-up messages (days, hours, count, text length), the working hours (a day that is on needs an end after its
- * start, at least one day on) and the time zone. CampaignService runs it on every create and update, so the Campaigns API (the UI) and Xupy
+ * start, at least one day on) and the time zone. CampaignService runs it on every create and update, so the Campaigns API (the UI) and Pluto
  * hit exactly the same rules and the same 400 with `violations[]`. Only fields that are present are checked; unknown fields are ignored.
  */
 import { LIMITS, limitMessage } from "@plutomis/shared-constants";
@@ -43,7 +43,7 @@ const parseMaybe = (v: unknown) => {
     }
 };
 
-/** "Xupy follow-ups" settings of a follow-up step (LinkedIn or email, migrations 103 and 104). */
+/** "Pluto follow-ups" settings of a follow-up step (LinkedIn or email, migrations 103 and 104). */
 function aiStepProblems(m: any, at: string, text: unknown, bad: (field: string, message: string, extra?: Partial<Violation>) => void, goalExempt = false) {
     if (m?.mode !== undefined && m.mode !== null && m.mode !== "template" && m.mode !== "ai_sop") bad(`${at}.mode`, 'mode must be "template" or "ai_sop"');
     if (m?.mode === "ai_sop" && !(typeof text === "string" && text.trim())) bad(`${at}.message`, "A follow-up written by AI needs your own text as the fallback, for when the AI cannot write a safe message");

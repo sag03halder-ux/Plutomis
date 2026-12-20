@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Settings > Xupy, the proactive part: your briefing (off, daily or weekly, the hour and time zone, quiet days, the bell), the alerts and opportunities the
+ * Settings > Pluto, the proactive part: your briefing (off, daily or weekly, the hour and time zone, quiet days, the bell), the alerts and opportunities the
  * workspace watches (a switch and a threshold for each, owners and admins change them), and your interview answers (delete them). Every value is checked on the
  * server against the same ranges shown here. Briefings and alerts never send an email or a message to a lead.
  */
@@ -155,7 +155,7 @@ function AlertSettings() {
   if (q.isPending) return <SectionCard title="Alerts and opportunities"><div aria-busy="true" className="space-y-3"><Skeleton className="h-14 w-full" /><Skeleton className="h-14 w-full" /><Skeleton className="h-14 w-full" /></div></SectionCard>;
   if (q.isError || !data) return <Alert variant="destructive"><AlertTitle>Could not load the alert settings</AlertTitle><AlertDescription>Try again in a moment.</AlertDescription></Alert>;
   return (
-    <SectionCard title="Alerts and opportunities" description="What Xupy watches for the whole workspace. Rates need at least 5 people in both periods before they can raise an alert, and under 20 an alert says it is only directional. An alert never acts: it links to the screen that fixes it.">
+    <SectionCard title="Alerts and opportunities" description="What Pluto watches for the whole workspace. Rates need at least 5 people in both periods before they can raise an alert, and under 20 an alert says it is only directional. An alert never acts: it links to the screen that fixes it.">
       <div className="space-y-5" data-testid="alert-settings">
         {!canEdit && <Alert><AlertTitle>Only owners and admins can change these settings</AlertTitle><AlertDescription>You can see what the workspace watches.</AlertDescription></Alert>}
         <ul className="divide-y">

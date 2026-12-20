@@ -1,5 +1,5 @@
 /**
- * Lead sheet writes: the one code path of the Lead Sheets routes and Xupy's lead sheet tools. A lead sheet row is the CONFIGURATION of a sheet
+ * Lead sheet writes: the one code path of the Lead Sheets routes and Pluto's lead sheet tools. A lead sheet row is the CONFIGURATION of a sheet
  * (name, source type, sender accounts, keywords, filters, target size). Creating or updating one never imports anything: an import is started
  * from the lead sheet page by a person.
  */

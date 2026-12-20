@@ -67,7 +67,7 @@ const goalField = () => screen.getByLabelText(/^goal/i) as HTMLInputElement;
 describe("LinkedIn follow-up editor: the field is called Goal and is required", () => {
   it("is labelled Goal with a required marker, not 'What should this message do? (optional)'", async () => {
     render(<Linkedin />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     const f = goalField();
     expect(f.required).toBe(true);
     expect(f.getAttribute("aria-required")).toBe("true");
@@ -77,7 +77,7 @@ describe("LinkedIn follow-up editor: the field is called Goal and is required", 
   it("blocks Save with a reason until the goal is filled, then saves the trimmed goal", async () => {
     const onSave = vi.fn();
     render(<Linkedin onSave={onSave} />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     expect(save().disabled).toBe(true);
     expect(screen.getByText(/add a goal to message 1 to save/i)).toBeTruthy();
     fireEvent.change(goalField(), { target: { value: "   " } });
@@ -89,7 +89,7 @@ describe("LinkedIn follow-up editor: the field is called Goal and is required", 
   });
   it("shows the inline error once the person leaves the empty field", async () => {
     render(<Linkedin />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     expect(screen.queryByText(REQUIRED)).toBeNull();
     fireEvent.blur(goalField());
     const err = screen.getByText(REQUIRED);
@@ -162,7 +162,7 @@ describe("email follow-up editor", () => {
   const esave = () => screen.getByRole("button", { name: /save sequence/i }) as HTMLButtonElement;
   it("uses the same Goal field wording with the email noun, required", async () => {
     render(<Email initial={emails()} />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     expect((screen.getByLabelText(/^goal/i) as HTMLInputElement).required).toBe(true);
     expect(screen.queryByText(/what should this email do/i)).toBeNull();
     expect(esave().disabled).toBe(true);

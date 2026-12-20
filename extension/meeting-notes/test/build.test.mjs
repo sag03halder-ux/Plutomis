@@ -20,7 +20,7 @@ describe("the built extension", () => {
 
   it("asks for exactly the permissions it justifies and nothing else; LinkedIn access is OPTIONAL and limited to www.linkedin.com", () => {
     assert.deepEqual([...manifest.permissions].sort(), ["activeTab", "alarms", "offscreen", "sidePanel", "storage", "tabCapture"]);
-    assert.deepEqual(manifest.host_permissions, ["https://backend.plutomis.com/*"], "required host access only to the configured Plutomis API");
+    assert.deepEqual(manifest.host_permissions, ["http://localhost:4000/*"], "required host access only to the configured Plutomis API");
     assert.deepEqual(manifest.optional_permissions, ["cookies"], "the cookie permission is asked for when the person presses Connect");
     assert.deepEqual(manifest.optional_host_permissions, ["https://www.linkedin.com/*"], "one LinkedIn host, optional");
     for (const k of ["externally_connectable", "web_accessible_resources", "commands", "declarative_net_request", "sandbox"]) assert.equal(manifest[k], undefined, k);
@@ -135,11 +135,11 @@ describe("the built extension", () => {
   });
   it("bakes the API address in at build time and nowhere else", () => {
     const cfg = readFileSync(join(r.out, "config.js"), "utf8");
-    assert.match(cfg, /API_ORIGIN = "https:\/\/backend\.plutomis\.com"/);
+    assert.match(cfg, /API_ORIGIN = "http:\/\/localhost:4000"/);
     for (const f of walk(r.out).filter((p) => p.endsWith(".js") && !p.endsWith("config.js"))) assert.ok(!/https?:\/\/[a-z0-9.-]+\.(com|io|net)/i.test(readFileSync(f, "utf8").replace(/https:\/\/\$\{|https:\/\/\$\{host/g, "").replace(/https:\/\/(www\.)?linkedin\.com/g, "")) || /format\.js$/.test(f), `${f} hard-codes an address`);
   });
-  it("review and dev builds use their own address and are labelled", () => {
-    for (const env of ["review", "dev"]) {
+  it("dev and test builds use their own address and are labelled", () => {
+    for (const env of ["dev", "test"]) {
       const b = build({ env, outRoot: out });
       const m = JSON.parse(readFileSync(join(b.out, "manifest.json"), "utf8"));
       assert.deepEqual(m.host_permissions, [`${PROFILES[env].api}/*`]);
@@ -148,16 +148,16 @@ describe("the built extension", () => {
   });
   it("refuses an insecure production address and a malformed origin", () => {
     assert.throws(() => build({ env: "production", apiOrigin: "http://api.example.com", outRoot: out }), /https/);
-    assert.throws(() => build({ env: "review", apiOrigin: "https://api.example.com/path", outRoot: out }), /bare origin/);
-    assert.throws(() => build({ env: "review", apiOrigin: "https://*.example.com", outRoot: out }), /bare origin/);
+    assert.throws(() => build({ env: "production", apiOrigin: "https://api.example.com/path", outRoot: out }), /bare origin/);
+    assert.throws(() => build({ env: "production", apiOrigin: "https://*.example.com", outRoot: out }), /bare origin/);
     assert.throws(() => build({ env: "nope", outRoot: out }), /GP_ENV/);
   });
   it("every file the manifest and the pages name exists", () => {
     const names = new Set(r.files);
     for (const f of [manifest.background.service_worker, manifest.action.default_popup, ...Object.values(manifest.icons), ...Object.values(manifest.action.default_icon), "offscreen.html", "offscreen.js", "mic.html", "mic.js", "popup.js", "popup.css", "auto-controller.js", manifest.side_panel.default_path, "sidepanel.js", "tools.css", "tools-view.js", "linkedin-controller.js", ...manifest.content_scripts.flatMap((c) => c.js)]) assert.ok(names.has(f), f);
   });
-  it("the production and review builds contain no test hook at all", () => {
-    for (const env of ["production", "review", "dev"]) {
+  it("the production and dev builds contain no test hook at all", () => {
+    for (const env of ["production", "dev"]) {
       const b = build({ env, outRoot: out });
       for (const f of walk(b.out).filter((p) => /\.(js|html)$/.test(p))) {
         const text = readFileSync(f, "utf8");

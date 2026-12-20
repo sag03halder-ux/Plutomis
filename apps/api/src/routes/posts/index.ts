@@ -129,7 +129,7 @@ const postsRoutes = async (fastify) => {
         catch (err: any) {
             request.log.error({ status: err?.status, body: err?.body }, "[POSTS] image upload to R2 failed");
             if (claim === "created") await releaseStorageObject(POST_ATTACHMENT_BUCKET, image.fileId, workspaceId).catch(() => { });
-            return reply.code(502).send({ success: false, error: { code: "upload_failed", message: "The image could not be stored. Try again." } });
+            return reply.code(503).send({ success: false, error: { code: "upload_failed", message: "The image could not be stored. Try again." } });
         }
         return reply.code(201).send({ success: true, data: { file_id: image.fileId, content_type: image.contentType, size_bytes: image.buffer.length } });
     });

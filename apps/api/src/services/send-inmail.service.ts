@@ -4,8 +4,6 @@ import { registerOutbound, confirmOutbound, abortOutbound } from "./bot/outbound
 import { effectiveDaily } from "../lib/daily-metrics.js";
 import { incrementCampaignMetric } from "./increment-campaign-metric.service.js";
 import { personalizeMessage as sharedPersonalize } from "../lib/personalize-message.js";
-import { hasUnresolvedDeckLink, isDeckLinkUnavailable } from "../lib/deck-link.js";
-import { deckLinkResolver } from "./funding-raise/deck-link.service.js";
 import { ignoredLeadSkip, isIgnoredLead, LEAD_IGNORED } from "../lib/lead-ignore.js";
 
 /**
@@ -292,30 +290,17 @@ export async function sendInMail(_db, input, log) {
                         location: accountRow.location,
                         timeAtCurrentCompany: accountRow.time_at_current_company,
                     };
-                    const deckLink = deckLinkResolver(leadRow.workspace_id, leadRow.id, log);
-                    finalMessage = await sharedPersonalize({ template: message || "", lead: leadCtx, account: accountCtx, deckLink, log });
+                    finalMessage = await sharedPersonalize({ template: message || "", lead: leadCtx, account: accountCtx, log });
                     log.info({ campaign_id, lead_id, bodyPreview: finalMessage?.substring(0, 100) }, "[SEND_INMAIL] Personalization result for body");
                     if (subject) {
-                        finalSubject = await sharedPersonalize({ template: subject, lead: leadCtx, account: accountCtx, deckLink, log });
+                        finalSubject = await sharedPersonalize({ template: subject, lead: leadCtx, account: accountCtx, log });
                         log.info({ campaign_id, lead_id, subject: finalSubject }, "[SEND_INMAIL] Personalization result for subject");
                     }
                 }
                 catch (personalizeError) {
-                    // {{deck_link}} with no deck (or no link for this lead): nothing is sent, the lead and the slot are freed so the next tick tries again
-                    if (isDeckLinkUnavailable(personalizeError)) {
-                        log.warn({ campaign_id, lead_id, reason: personalizeError.reason }, "[SEND_INMAIL] Held: the pitch deck link is not available");
-                        await settle("retry_later", "");
-                        return { success: false, skipped: true, held: true, skip_reason: "deck_link_unavailable", message: personalizeError.message };
-                    }
                     log.error({ err: personalizeError, campaign_id, lead_id }, "[SEND_INMAIL] Error personalizing message, using original");
                 }
             }
-        }
-        // the last line of defence: a text that still has the pitch deck variable is never sent as written
-        if (hasUnresolvedDeckLink(finalMessage, finalSubject)) {
-            log.warn({ campaign_id, lead_id }, "[SEND_INMAIL] Held: the text still has the pitch deck link variable");
-            await settle("retry_later", "");
-            return { success: false, skipped: true, held: true, skip_reason: "deck_link_unavailable", message: "The message still has the pitch deck link variable, so it was not sent." };
         }
         // Bug 3 + Bug 4 fix: pre-flight limit check used a stale snapshot from `accountRow`
         // loaded at the top of the function, while the actual increment happened later via

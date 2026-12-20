@@ -31,7 +31,7 @@ export type SuiteCtx = {
     log?: any;
     /** set while a confirmed action runs: the person pressed Confirm */
     confirmed?: boolean;
-    /** set while a step of an approved Xupy plan runs (the person approved the plan; a step that needs its own confirm card refuses to run) */
+    /** set while a step of an approved Pluto plan runs (the person approved the plan; a step that needs its own confirm card refuses to run) */
     fromPlan?: boolean;
     planId?: string | null;
     /** the agent_actions id of the confirmed action that is running (a stable idempotency key) */
@@ -92,7 +92,7 @@ export type SuiteTool<A = any> = {
     /** the card title while it waits, for example "Delete this task?" */
     pendingTitle?: string;
     destructive?: boolean;
-    /** Xupy domain the tool edits in (its mode setting, ask or suggest, applies). */
+    /** Pluto domain the tool edits in (its mode setting, ask or suggest, applies). */
     domain?: string;
     /** Present only on the creation and edit tools that may be a step of a plan: describes the step without running it. */
     plan?: { describe: (args: A, ctx: SuiteCtx) => Promise<PlanPreview> };

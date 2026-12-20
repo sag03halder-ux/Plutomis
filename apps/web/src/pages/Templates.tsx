@@ -62,7 +62,7 @@ export default function TemplatesPage() {
   const dirty = !!selection && isDirty(saved, draft);
 
   // The first message opens by itself on a wide screen, so the page is never an empty editor beside a full list.
-  // opened by Xupy ("show me"): /templates?template=<id> selects that message
+  // opened by Pluto ("show me"): /templates?template=<id> selects that message
   const [params] = useSearchParams();
   const wantedId = params.get("template");
   useEffect(() => {

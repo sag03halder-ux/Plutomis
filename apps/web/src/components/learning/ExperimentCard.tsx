@@ -76,7 +76,7 @@ export function ExperimentCard({ exp, canAdmin, canPropose, busy, onSetup, onAss
           <div className="flex flex-wrap items-center gap-2">
             <Tag><FlaskConicalIcon className="size-3" aria-hidden /> {exp.metric_label}</Tag>
             <StatusBadge tone={s.tone}>{s.label}</StatusBadge>
-            {exp.ai_created && <Tag>Suggested by Xupy</Tag>}
+            {exp.ai_created && <Tag>Suggested by Pluto</Tag>}
           </div>
           <h4 className="text-sm font-semibold leading-snug">{exp.name}</h4>
           {exp.hypothesis && <p className="text-sm text-muted-foreground">{exp.hypothesis}</p>}

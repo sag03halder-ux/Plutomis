@@ -283,7 +283,7 @@ export default async function feedAutomationSettingsRoutes(fastify) {
             setValues.push(row.linkedinAccountId);
         }
         if (row.keywords !== undefined) {
-            // the list is shared by every account, Trends and Xupy: this edits THE list, not a copy on this row
+            // the list is shared by every account, Trends and Pluto: this edits THE list, not a copy on this row
             await setWorkspaceKeywords(realDb, { workspaceId, userId: request.auth.userId, queues: fastify.queues, log: request.log }, row.keywords, { note: "Edited on the Engagement page" });
         }
         if (row.minLikes !== undefined) {

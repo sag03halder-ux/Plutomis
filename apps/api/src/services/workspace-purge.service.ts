@@ -41,8 +41,6 @@ export const WORKSPACE_PURGE_DENYLIST: Readonly<Record<string, string>> = {
         "Payment records for credit packs (Razorpay order and payment ids, amounts). Tax and refund evidence belongs to the paying user or organization, not to the workspace.",
     ai_usage_events:
         "Per-call AI usage and cost records, matched to the credit ledger by idem_key. Kept so the ledger can be reconciled and AI cost per customer stays explainable.",
-    suite_access_grants:
-        "Trail of which platform admin opened a paid suite (funding, recruit, career) for which workspace and when it was revoked. Admin audit data.",
     // Opt-out, block and consent records are kept on purpose (owner decision 2026-12-06): proof of consent and of an opt-out must survive a
     // workspace deletion in case a dispute or a regulator asks later. Deleting them cannot be undone; keeping them can be revisited.
     contact_suppressions:

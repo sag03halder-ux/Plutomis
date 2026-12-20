@@ -17,10 +17,6 @@ import { usePostHogIdentify } from "@/lib/posthog";
 import { PageLoader } from "@/components/PageLoader";
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { ShellProvider } from "@/components/brand/shell-context";
-import { FundingGate } from "@/components/funding/FundingGate";
-import { RecruitGate } from "@/components/recruit/RecruitGate";
-import { AgencyGate } from "@/components/recruit/agency/AgencyGate";
-import { CareerGate } from "@/components/career/CareerGate";
 import { RealtimeProvider } from "@/components/realtime/RealtimeProvider";
 import { CopilotProvider, useCopilotOptional } from "@/components/copilot/CopilotProvider";
 import { CopilotDock } from "@/components/copilot/CopilotDock";
@@ -89,35 +85,8 @@ const CrmSettingsPage = lazy(() => import("@/pages/CrmSettings"));
 // Canvas pulls in React Flow, so both pages are separate chunks that load on first visit.
 const CanvasesPage = lazy(() => import("@/pages/Canvases"));
 const FunnelsPage = lazy(() => import("@/pages/Funnels"));
-const FundsPage = lazy(() => import("@/pages/Funds"));
-const FundProfilePage = lazy(() => import("@/pages/FundProfile"));
-// Funding suite, Raise (behind the per-workspace flag, see FundingGate)
-const RaisePage = lazy(() => import("@/pages/RaiseHome"));
-const RaiseProfilePage = lazy(() => import("@/pages/RaiseProfile"));
-const RaiseMatchesPage = lazy(() => import("@/pages/RaiseMatches"));
-const RaisePipelinePage = lazy(() => import("@/pages/RaisePipeline"));
-// Plutomis Recruit (behind the per-workspace flag RECRUITER_SUITE, see RecruitGate)
-const RecruitJobsPage = lazy(() => import("@/pages/RecruitJobs"));
-const RecruitJobPage = lazy(() => import("@/pages/RecruitJob"));
-const RecruitJobNewPage = lazy(() => import("@/pages/RecruitJobNew"));
-// Recruit's agency mode (a per-workspace setting inside Recruit; the pages answer "agency mode is off" when it is)
-const RecruitClientsPage = lazy(() => import("@/pages/RecruitClients"));
-const RecruitClientPage = lazy(() => import("@/pages/RecruitClient"));
-const RecruitPoolPage = lazy(() => import("@/pages/RecruitPool"));
-const RecruitPlacementsPage = lazy(() => import("@/pages/RecruitPlacements"));
-const RecruitFindClientsPage = lazy(() => import("@/pages/RecruitFindClients"));
-// The page a client opens from a shortlist link: no login, no app shell
-const PublicShortlistPage = lazy(() => import("@/pages/PublicShortlist"));
 // The page a LinkedIn connect link opens (/connect-linkedin/<token>): someone without an account connects their LinkedIn into the member's workspace.
 const PublicConnectLinkedInPage = lazy(() => import("@/pages/PublicConnectLinkedIn"));
-// Career suite (behind the per-workspace flag CAREERS_SUITE, see CareerGate)
-const CareerHomePage = lazy(() => import("@/pages/CareerHome"));
-const CareerJobsPage = lazy(() => import("@/pages/CareerJobs"));
-const CareerTrackerPage = lazy(() => import("@/pages/CareerTracker"));
-const CareerApplicationPage = lazy(() => import("@/pages/CareerApplication"));
-const CareerProfilePage = lazy(() => import("@/pages/CareerProfile"));
-// The public page of a deck link: no login, no app shell. Loaded only for investors who open a link.
-const PublicDeckPage = lazy(() => import("@/pages/PublicDeck"));
 const FunnelDetailPage = lazy(() => import("@/pages/FunnelDetail"));
 const FunnelEditorPage = lazy(() => import("@/pages/FunnelEditor"));
 // Review page for the design system primitives. Registered only in dev builds (or with VITE_ENABLE_DS_SHOWCASE=true).
@@ -184,7 +153,7 @@ function AuthLayout({ children }: { children: React.ReactNode }) {
 
 // Protected layout with sidebar
 function ProtectedLayout({ children }: { children: React.ReactNode }) {
-  // Xupy focus mode: on Xupy page the app sidebar and top bar are hidden so only the chat is on screen
+  // Pluto focus mode: on Pluto page the app sidebar and top bar are hidden so only the chat is on screen
   const focus = !!useCopilotOptional()?.focusActive;
   return (
     <ShellProvider value={true}>
@@ -208,7 +177,7 @@ function ProtectedLayout({ children }: { children: React.ReactNode }) {
                 <ErrorBoundaryWithRoute><Suspense fallback={<PageSkeleton />}>{children}</Suspense></ErrorBoundaryWithRoute>
               </main>
             </SidebarInset>
-            {/* Xupy side panel sits beside the page so you keep working; its conversation lives above the routes */}
+            {/* Pluto side panel sits beside the page so you keep working; its conversation lives above the routes */}
             <CopilotDock />
           </div>
         </SidebarProvider>
@@ -277,10 +246,6 @@ function AppRoutes() {
         <Route path="/book/:ref" element={<Suspense fallback={<PageLoader />}><PublicBookingPage mode="book" /></Suspense>} />
         <Route path="/b/:ref" element={<Suspense fallback={<PageLoader />}><PublicBookingPage mode="link" /></Suspense>} />
         <Route path="/m/:ref" element={<Suspense fallback={<PageLoader />}><PublicBookingPage mode="manage" /></Suspense>} />
-        {/* A founder's pitch deck link (/deck/<token>): no login, no sidebar. Unknown, expired and revoked links look the same. */}
-        <Route path="/deck/:token" element={<Suspense fallback={<PageLoader />}><PublicDeckPage /></Suspense>} />
-        {/* A recruitment agency's shortlist for its client (/shortlist/<token>): no login, no sidebar. Unknown, expired and revoked links look the same. */}
-        <Route path="/shortlist/:token" element={<Suspense fallback={<PageLoader />}><PublicShortlistPage /></Suspense>} />
         {/* A LinkedIn connect link (/connect-linkedin/<token>): no login, no sidebar. Unipile returns here with ?step=done or ?step=failed. */}
         <Route path="/connect-linkedin/:token" element={<Suspense fallback={<PageLoader />}><PublicConnectLinkedInPage /></Suspense>} />
         {/* Public partner programme page, application form and terms: no login, no sidebar. */}
@@ -300,28 +265,6 @@ function AppRoutes() {
         <Route path="/campaigns" element={<AuthCheck><ProtectedLayout><CampaignsPage /></ProtectedLayout></AuthCheck>} />
         <Route path="/campaigndetails" element={<AuthCheck><ProtectedLayout><CampaignDetailsPage /></ProtectedLayout></AuthCheck>} />
         <Route path="/funnels" element={<AuthCheck><ProtectedLayout><Suspense fallback={<PageLoader />}><FunnelsPage /></Suspense></ProtectedLayout></AuthCheck>} />
-        <Route path="/funds" element={<AuthCheck><ProtectedLayout><FundingGate><Suspense fallback={<PageLoader />}><FundsPage /></Suspense></FundingGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/funds/:slug" element={<AuthCheck><ProtectedLayout><FundingGate><Suspense fallback={<PageLoader />}><FundProfilePage /></Suspense></FundingGate></ProtectedLayout></AuthCheck>} />
-        {/* Funding suite: the fund directory above and the Raise pages. Off for a workspace without the suite: FundingGate sends the person to Today. */}
-        <Route path="/raise" element={<AuthCheck><ProtectedLayout><FundingGate><Suspense fallback={<PageLoader />}><RaisePage /></Suspense></FundingGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/raise/profile" element={<AuthCheck><ProtectedLayout><FundingGate><Suspense fallback={<PageLoader />}><RaiseProfilePage /></Suspense></FundingGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/raise/matches" element={<AuthCheck><ProtectedLayout><FundingGate><Suspense fallback={<PageLoader />}><RaiseMatchesPage /></Suspense></FundingGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/raise/pipeline" element={<AuthCheck><ProtectedLayout><FundingGate><Suspense fallback={<PageLoader />}><RaisePipelinePage /></Suspense></FundingGate></ProtectedLayout></AuthCheck>} />
-        {/* Recruit suite. Off for a workspace without the flag: RecruitGate sends the person to Today. */}
-        <Route path="/recruit" element={<AuthCheck><ProtectedLayout><RecruitGate><Suspense fallback={<PageLoader />}><RecruitJobsPage /></Suspense></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/jobs/new" element={<AuthCheck><ProtectedLayout><RecruitGate><Suspense fallback={<PageLoader />}><RecruitJobNewPage /></Suspense></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/jobs/:id" element={<AuthCheck><ProtectedLayout><RecruitGate><Suspense fallback={<PageLoader />}><RecruitJobPage /></Suspense></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/clients" element={<AuthCheck><ProtectedLayout><RecruitGate><AgencyGate><Suspense fallback={<PageLoader />}><RecruitClientsPage /></Suspense></AgencyGate></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/clients/:id" element={<AuthCheck><ProtectedLayout><RecruitGate><AgencyGate><Suspense fallback={<PageLoader />}><RecruitClientPage /></Suspense></AgencyGate></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/pool" element={<AuthCheck><ProtectedLayout><RecruitGate><AgencyGate><Suspense fallback={<PageLoader />}><RecruitPoolPage /></Suspense></AgencyGate></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/placements" element={<AuthCheck><ProtectedLayout><RecruitGate><AgencyGate><Suspense fallback={<PageLoader />}><RecruitPlacementsPage /></Suspense></AgencyGate></RecruitGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/recruit/find-clients" element={<AuthCheck><ProtectedLayout><RecruitGate><AgencyGate><Suspense fallback={<PageLoader />}><RecruitFindClientsPage /></Suspense></AgencyGate></RecruitGate></ProtectedLayout></AuthCheck>} />
-        {/* Career suite. Off for a workspace without the flag: CareerGate sends the person to Today. */}
-        <Route path="/career" element={<AuthCheck><ProtectedLayout><CareerGate><Suspense fallback={<PageLoader />}><CareerHomePage /></Suspense></CareerGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/career/jobs" element={<AuthCheck><ProtectedLayout><CareerGate><Suspense fallback={<PageLoader />}><CareerJobsPage /></Suspense></CareerGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/career/tracker" element={<AuthCheck><ProtectedLayout><CareerGate><Suspense fallback={<PageLoader />}><CareerTrackerPage /></Suspense></CareerGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/career/applications/:id" element={<AuthCheck><ProtectedLayout><CareerGate><Suspense fallback={<PageLoader />}><CareerApplicationPage /></Suspense></CareerGate></ProtectedLayout></AuthCheck>} />
-        <Route path="/career/profile" element={<AuthCheck><ProtectedLayout><CareerGate><Suspense fallback={<PageLoader />}><CareerProfilePage /></Suspense></CareerGate></ProtectedLayout></AuthCheck>} />
         <Route path="/funnels/new" element={<AuthCheck><ProtectedLayout><Suspense fallback={<PageLoader />}><FunnelEditorPage /></Suspense></ProtectedLayout></AuthCheck>} />
         <Route path="/funnels/:id" element={<AuthCheck><ProtectedLayout><Suspense fallback={<PageLoader />}><FunnelDetailPage /></Suspense></ProtectedLayout></AuthCheck>} />
         <Route path="/funnels/:id/edit" element={<AuthCheck><ProtectedLayout><Suspense fallback={<PageLoader />}><FunnelEditorPage /></Suspense></ProtectedLayout></AuthCheck>} />
@@ -365,7 +308,7 @@ function AppRoutes() {
         </Route>
         <Route path="/crm/people/:id" element={<AuthCheck><ProtectedLayout><CrmPersonPage /></ProtectedLayout></AuthCheck>} />
         <Route path="/crm/companies/:id" element={<AuthCheck><ProtectedLayout><CrmCompanyPage /></ProtectedLayout></AuthCheck>} />
-        {/* Xupy full page (it replaced the Content Agent page; the old URL still works) */}
+        {/* Pluto full page (it replaced the Content Agent page; the old URL still works) */}
         <Route path="/copilot" element={<AuthCheck><ProtectedLayout><CopilotPage /></ProtectedLayout></AuthCheck>} />
         <Route path="/content-automation/agent" element={<RedirectKeepingSearch to="/copilot" />} />
         <Route path="/post-templates" element={<AuthCheck><ProtectedLayout><PostTemplatesPage /></ProtectedLayout></AuthCheck>} />

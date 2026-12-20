@@ -62,11 +62,11 @@ function Harness({ initial = msgs(), onSave = vi.fn(), campaignId = "camp-1" }: 
     </MemoryRouter>
   );
 }
-const aiCard = () => screen.getByRole("radio", { name: /xupy follow-ups/i });
+const aiCard = () => screen.getByRole("radio", { name: /pluto follow-ups/i });
 const selfCard = () => screen.getByRole("radio", { name: /write it myself/i });
 const save = () => screen.getByRole("button", { name: /save follow-ups/i });
 
-describe("follow-up modal: Xupy follow-ups", () => {
+describe("follow-up modal: Pluto follow-ups", () => {
   it("offers the two ways to write a message, with Write it myself selected for an existing message", async () => {
     render(<Harness />);
     expect(await screen.findByRole("radiogroup", { name: /how this message is written/i })).toBeTruthy();
@@ -87,7 +87,7 @@ describe("follow-up modal: Xupy follow-ups", () => {
 
   it("choosing the AI mode explains what it reads, lists the SOP docs with links, and calls the template the fallback", async () => {
     render(<Harness />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     expect(await screen.findByText(/what the ai reads/i)).toBeTruthy();
     expect(screen.getByText(/your sop documents marked for follow-ups/i)).toBeTruthy();
     expect(screen.getByText(/the lead.s linkedin profile/i)).toBeTruthy();
@@ -106,7 +106,7 @@ describe("follow-up modal: Xupy follow-ups", () => {
   it("warns, with a link to Docs, when no document is marked for Follow-ups", async () => {
     api.sopDocs.mockResolvedValue([]);
     render(<Harness />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     const warn = await screen.findByText(/no document is marked for follow-ups/i);
     const box = warn.closest("[role=alert]") as HTMLElement;
     expect(within(box).getByRole("link", { name: /open docs/i }).getAttribute("href")).toBe("/docs");
@@ -116,7 +116,7 @@ describe("follow-up modal: Xupy follow-ups", () => {
   it("saves mode, goal and the chosen docs, and the rail says which message is written by AI", async () => {
     const onSave = vi.fn();
     render(<Harness onSave={onSave} />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     await screen.findByTestId("sop-docs");
     fireEvent.change(screen.getByLabelText(/^goal/i), { target: { value: "Ask if they saw my note" } });
     fireEvent.click(screen.getByLabelText(/every document marked for follow-ups/i));
@@ -154,7 +154,7 @@ describe("follow-up modal: Xupy follow-ups", () => {
 describe("preview for a lead", () => {
   const open = async (props: Partial<Parameters<typeof Harness>[0]> = {}) => {
     render(<Harness {...props} />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     return screen.findByTestId("sop-preview");
   };
 
@@ -206,7 +206,7 @@ describe("preview for a lead", () => {
         <FollowUpMessagesModal open onOpenChange={vi.fn()} initialMessages={msgs()} onSave={vi.fn()} />
       </MemoryRouter>,
     );
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     expect(await screen.findByText(/save the campaign first/i)).toBeTruthy();
     expect(api.sampleLeads).not.toHaveBeenCalled();
   });
@@ -225,7 +225,7 @@ describe("review switch", () => {
   it("is off by default, says what on and off mean, and saves review_before_send only when switched on", async () => {
     const onSave = vi.fn();
     render(<Harness onSave={onSave} />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     const box = await screen.findByTestId("sop-review");
     const sw = within(box).getByRole("switch", { name: /review each message before it is sent/i });
     expect(sw.getAttribute("aria-checked")).toBe("false");
@@ -257,7 +257,7 @@ describe("review switch", () => {
 describe("preview notes", () => {
   const preview = async () => {
     render(<Harness />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     const box = await screen.findByTestId("sop-preview");
     fireEvent.click(await within(box).findByRole("button", { name: /jordan lee/i }));
     fireEvent.click(within(box).getByRole("button", { name: /preview for a lead/i }));
@@ -286,7 +286,7 @@ describe("email follow-up modal", () => {
       <EmailFollowUpMessagesModal open onOpenChange={vi.fn()} initialMessages={initial} onSave={onSave} account={{ account_name: "Priya Shah" }} campaign={{ id: "camp-1", email_account_id: null }} emailAccounts={[]} />
     </MemoryRouter>
   );
-  const emailAi = () => screen.getByRole("radio", { name: /xupy follow-ups/i });
+  const emailAi = () => screen.getByRole("radio", { name: /pluto follow-ups/i });
 
   it("offers the same two choices with email wording, and a fallback subject", async () => {
     render(<EmailHarness />);
@@ -303,7 +303,7 @@ describe("email follow-up modal", () => {
   it("saves mode, goal, docs and review exactly like LinkedIn, leaves other emails alone, and drops them on Write it myself", async () => {
     const onSave = vi.fn();
     render(<EmailHarness onSave={onSave} />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     await screen.findByTestId("sop-docs");
     fireEvent.change(screen.getByLabelText(/^goal/i), { target: { value: "Ask for a reply" } });
     fireEvent.click(screen.getByRole("switch", { name: /review each email/i }));
@@ -329,7 +329,7 @@ describe("email follow-up modal", () => {
   it("previews with channel email, the fallback subject, and shows the subject of the result", async () => {
     api.preview.mockResolvedValue({ ...PREVIEW_AI, subject: "A pipeline review for Northwind", fallback_subject: "Following up", text: "Hi Jordan,\n\nBody text" });
     render(<EmailHarness />);
-    fireEvent.click(await screen.findByRole("radio", { name: /xupy follow-ups/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /pluto follow-ups/i }));
     const box = await screen.findByTestId("sop-preview");
     fireEvent.click(await within(box).findByRole("button", { name: /jordan lee/i }));
     fireEvent.click(within(box).getByRole("button", { name: /preview for a lead/i }));

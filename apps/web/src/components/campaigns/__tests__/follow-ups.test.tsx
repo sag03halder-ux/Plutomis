@@ -288,7 +288,7 @@ describe("LinkedIn follow-up modal", () => {
     it("a template of a type that cannot carry files brings none", async () => {
       const user = userEvent.setup();
       const onSave = vi.fn();
-      api.filterTemplates.mockResolvedValue([{ id: "t3", name: "Note with file", message: "Hi", type: "connection_request", attachments: [{ kind: "pitch_deck" }] }]);
+      api.filterTemplates.mockResolvedValue([{ id: "t3", name: "Note with file", message: "Hi", type: "connection_request", attachments: [{ kind: "file", file_id: "id-note0001" }] }]);
       render(<LinkedInHarness onSave={onSave} />);
       await screen.findByText("Initial Follow-up");
       const select = await templateSelect();
@@ -297,27 +297,6 @@ describe("LinkedIn follow-up modal", () => {
       await user.click(await screen.findByRole("option", { name: "Note with file" }));
       fireEvent.click(saveBtn());
       expect(onSave.mock.calls[0][0][0]).not.toHaveProperty("file_attachments");
-    });
-
-    it("offers the pitch deck as 'Pitch deck (current)' only when the workspace has one, and saves a reference that resolves at send time", async () => {
-      const onSave = vi.fn();
-      api.attachConfig.mockResolvedValue({ limits: { max_files: 3, extensions: ["pdf", "pptx"], email_total_mb: 15, linkedin_total_mb: 15 }, pitch_deck: { available: true, name: "Series A.pdf", mime: "application/pdf", size_bytes: 3 * 1024 * 1024 } });
-      render(<LinkedInHarness onSave={onSave} />);
-      await screen.findByText("Initial Follow-up");
-      const btn = await screen.findByRole("button", { name: /^Pitch deck \(current\)$/ });
-      fireEvent.click(btn);
-      expect(await screen.findByText(/Sends the deck that is current when the message goes out/)).toBeTruthy();
-      expect((screen.getByRole("button", { name: /^Pitch deck \(current\)$/ }) as HTMLButtonElement).disabled).toBe(true); // not twice
-      fireEvent.click(saveBtn());
-      expect(onSave.mock.calls[0][0][0].file_attachments).toEqual([{ kind: "pitch_deck", name: "Series A.pdf", mime: "application/pdf", size_bytes: 3 * 1024 * 1024 }]);
-    });
-
-    it("a 16 MB deck is refused on LinkedIn (limit 15 MB) with the reason", async () => {
-      api.attachConfig.mockResolvedValue({ limits: { max_files: 3, extensions: ["pdf"], email_total_mb: 15, linkedin_total_mb: 15 }, pitch_deck: { available: true, name: "Big.pdf", mime: "application/pdf", size_bytes: 16 * 1024 * 1024 } });
-      render(<LinkedInHarness />);
-      await screen.findByText("Initial Follow-up");
-      fireEvent.click(await screen.findByRole("button", { name: /^Pitch deck \(current\)$/ }));
-      await waitFor(() => expect(bodyText()).toMatch(/can carry 15 MB in total/));
     });
 
     it("the From Files menu lists allowed files and attaches the chosen one without a second upload", async () => {
@@ -518,7 +497,7 @@ describe("email follow-up modal", () => {
     it("loading an email template brings its subject, text and files", async () => {
       const user = userEvent.setup();
       const onSave = vi.fn();
-      api.listTemplates.mockResolvedValue({ data: [{ id: "t9", name: "Deck email", message: "Body", subject: "Our deck", type: "email", attachments: [{ kind: "pitch_deck" }] }], error: null });
+      api.listTemplates.mockResolvedValue({ data: [{ id: "t9", name: "Deck email", message: "Body", subject: "Our deck", type: "email", attachments: [{ kind: "file", file_id: "id-note0001" }] }], error: null });
       render(<EmailHarness onSave={onSave} />);
       await screen.findByText("Initial Follow-up");
       const select = await templateSelect();
@@ -526,7 +505,7 @@ describe("email follow-up modal", () => {
       await user.click(select);
       await user.click(await screen.findByRole("option", { name: "Deck email" }));
       fireEvent.click(emailSave());
-      expect(onSave.mock.calls[0][0][0]).toMatchObject({ message: "Body", subject: "Our deck", file_attachments: [{ kind: "pitch_deck" }] });
+      expect(onSave.mock.calls[0][0][0]).toMatchObject({ message: "Body", subject: "Our deck", file_attachments: [{ kind: "file", file_id: "id-note0001" }] });
     });
   });
 });

@@ -16,13 +16,12 @@ import { markAiCreated } from "../../copilot/ai-created.service.js";
 import { loadSettings } from "../../copilot/settings.service.js";
 import { realDb } from "../../business-profile/profile.service.js";
 import { GOAL_EDIT_TOOLS } from "../setup-flow.js";
-import { recruitToolAllowed } from "./tools-recruit.js";
 
 export const SUITE_TOOL_DEFS = TOOLS.map(toolDefinition);
 export const SUITE_TOOL_NAMES = new Set(TOOLS.map((t) => t.name));
 const BY_NAME = new Map(TOOLS.map((t) => [t.name, t] as const));
-/** The tool to run, or undefined when it does not exist here: a recruit tool exists only with the Recruit suite on for the workspace (RECRUITER_SUITE). */
-const gated = (name: string, ctx: Pick<SuiteCtx, "workspaceId">) => (recruitToolAllowed(name, ctx) ? BY_NAME.get(name) : undefined);
+/** The tool to run, or undefined when it does not exist here. */
+const gated = (name: string, _ctx: Pick<SuiteCtx, "workspaceId">) => BY_NAME.get(name);
 
 /** The tool list sent to the model for this person: viewers get no write tool. */
 export function filterToolDefsForRole<T extends { function: { name: string } }>(defs: T[], role: string | null | undefined): T[] {
@@ -76,7 +75,7 @@ export async function executeSuiteTool(name: string, rawArgs: unknown, ctx: Suit
 }
 
 /**
- * Runs one step of a Xupy plan the person approved: role check, argument validation, then `run` (no confirm card: approving the plan was the
+ * Runs one step of a Pluto plan the person approved: role check, argument validation, then `run` (no confirm card: approving the plan was the
  * confirmation) and the ledger row with Undo. A step whose tool would need a hard confirmation (a running campaign) checks `ctx.fromPlan` itself and refuses.
  */
 export async function runApprovedTool(name: string, rawArgs: unknown, ctx: SuiteCtx): Promise<{ ok: true; result: any; ui: any; actionId: string | null; entity: { type: string; id: string } | null; openUrl: string | null; summary: string; undoable: boolean } | { ok: false; error: string; code?: string }> {

@@ -32,12 +32,12 @@ describe("search on the hub", () => {
     expect(screen.getByRole("status").textContent).toMatch(/guides? match/);
   });
 
-  it("shows a designed empty state with a way out, and offers Xupy when it can", async () => {
+  it("shows a designed empty state with a way out, and offers Pluto when it can", async () => {
     const onAsk = vi.fn();
     render(<Harness onAsk={onAsk} />);
     await userEvent.type(screen.getByRole("searchbox"), "kubernetes");
     expect(await screen.findByText(/No guide mentions "kubernetes"/)).not.toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Ask Xupy" }));
+    await userEvent.click(screen.getByRole("button", { name: "Ask Pluto" }));
     expect(onAsk).toHaveBeenCalled();
     const clears = screen.getAllByRole("button", { name: "Clear the search" });
     await userEvent.click(clears[clears.length - 1]!);

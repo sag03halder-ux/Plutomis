@@ -95,7 +95,7 @@ Pairing: Plutomis (Settings, Meeting notes) shows a one-time code that works for
 
 ```bash
 cd v2/extension/meeting-notes
-npm run build                 # production: API https://backend.plutomis.com, app https://app.plutomis.com
+npm run build                 # production: API from PLUTOMIS_API_URL (default http://localhost:4000), app from PLUTOMIS_APP_URL (default http://localhost:3000)
 npm run build:review          # review stack (dev.plutomis.com)
 npm run build:dev             # http://localhost:4000
 GP_ENV=production GP_API_ORIGIN=https://api.example.com GP_APP_ORIGIN=https://app.example.com node scripts/build.mjs   # another address
@@ -165,7 +165,7 @@ cd extension/meeting-notes && PLAYWRIGHT=/path/to/node_modules/playwright SHOTS=
   - `offscreen`: An offscreen document is the only place MediaRecorder can run for a captured tab in Manifest V3 (the service worker has no audio APIs and the popup closes). It exists only while a recording runs.
   - `activeTab`: Gives access to the current tab only when the person clicks the extension, to read its address (to check it is the booked Meet or Zoom call) and to start tab capture on it. No other tab and no background access.
   - `storage`: Stores the device token that pairs this browser with the person's Plutomis workspace, and the temporary recording status shown in the popup.
-  - Host permission `https://backend.plutomis.com/*` (the Plutomis API, the only host): Uploads the audio chunks and reads the person's booked meetings. No other site is accessed.
+  - Host permission for your Plutomis API address (`PLUTOMIS_API_URL`, the only host): Uploads the audio chunks and reads the person's booked meetings. No other site is accessed.
   - Microphone (not a manifest permission; the browser asks once from the extension's page): Optional. Records the person's own voice as a separate "You" track so the transcript can tell the two sides apart. Off unless the person ticks it.
 - [ ] **In-product disclosure**: the popup shows the recording notice before the first recording and requires acceptance (stored with a version). Make sure the screenshots of the listing show it.
 - [ ] **Screenshots** 1280x800 or 640x400 (the popup states under `shots/`), and a 440x280 small promo tile.

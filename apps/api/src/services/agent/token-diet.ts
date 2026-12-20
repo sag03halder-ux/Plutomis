@@ -1,10 +1,10 @@
 /**
- * Xupy "token diet": ways to send the model fewer tokens per step without taking away anything it needs. All of it is OFF unless it is switched on,
+ * Pluto "token diet": ways to send the model fewer tokens per step without taking away anything it needs. All of it is OFF unless it is switched on,
  * so deploying this code changes nothing by itself: with every flag off the request sent to the model is exactly the one sent before.
  *
  * Who switches it on (resolveDietFlags, the only place that reads the environment):
  *   - AGENT_TOKEN_DIET=off (or 0, false, no, none) is a global kill switch: nothing below runs, whatever a workspace chose.
- *   - Otherwise a workspace that turned on "Efficient mode" (Settings > Xupy, copilot_settings.efficient_mode) gets the SAFE SET:
+ *   - Otherwise a workspace that turned on "Efficient mode" (Settings > Pluto, copilot_settings.efficient_mode) gets the SAFE SET:
  *     work-focus, history, lean-prompt, tool-defs.
  *   - AGENT_TOKEN_DIET=all (or on, 1, true, yes) or a comma list (work-focus,history) switches those features on for every workspace. Only here can
  *     build-routing be turned on: it stays env-only until it has been checked against the live model.

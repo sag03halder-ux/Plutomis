@@ -7,7 +7,7 @@ import { CopilotAvatar } from "../CopilotAvatar";
 const render = (props: Partial<React.ComponentProps<typeof CopilotCardView>> = {}) =>
   renderToStaticMarkup(
     <TooltipProvider>
-      <CopilotCardView name="Xupy" workspaceId="ws1" collapsed={false} badge={null} active={false} hint="Ctrl J" onOpen={() => undefined} {...props} />
+      <CopilotCardView name="Pluto" collapsed={false} badge={null} active={false} hint="Ctrl J" onOpen={() => undefined} {...props} />
     </TooltipProvider>,
   );
 
@@ -27,7 +27,7 @@ describe("CopilotSidebarCard", () => {
   it("shows a count when approvals wait, and says so in the name", () => {
     const out = render({ badge: "3" });
     expect(out).toContain('data-testid="copilot-card-badge"');
-    expect(out).toContain('aria-label="Open Xupy, 3 waiting for you"');
+    expect(out).toContain('aria-label="Open Pluto, 3 waiting for you"');
     expect(render()).not.toContain("copilot-card-badge");
     expect(cardBadge(0)).toBeNull();
     expect(cardBadge(7)).toBe("7");
@@ -39,24 +39,23 @@ describe("CopilotSidebarCard", () => {
     expect(out).toContain('data-collapsed="true"');
     expect(out).not.toContain(COPILOT_CARD_SUBTITLE);
     expect(out).toContain("size-10");
-    expect(out).toContain('aria-label="Open Xupy, 2 waiting for you"');
+    expect(out).toContain('aria-label="Open Pluto, 2 waiting for you"');
     expect(out).toContain("copilot-avatar");
   });
   it("marks the card active while the panel is open", () => {
     expect(render({ active: true })).toContain('aria-expanded="true"');
     expect(render({ active: false })).toContain('aria-expanded="false"');
   });
-  it("holds a plain circle until the blobatar chunk has loaded", () => {
-    expect(render()).toContain("copilot-avatar-placeholder");
+  it("draws Pluto at once: the face is in the first paint, nothing is loaded for it", () => {
+    expect(render()).toContain("pluto-ball");
   });
 });
 
 describe("CopilotAvatar and reduced motion", () => {
-  const avatar = () => renderToStaticMarkup(<CopilotAvatar workspaceId="ws1" name="Xupy" size={48} />);
-  it("is live by default and seeded from the workspace and name", () => {
+  const avatar = () => renderToStaticMarkup(<CopilotAvatar size={48} />);
+  it("is live by default", () => {
     const out = avatar();
     expect(out).toContain('data-motion="live"');
-    expect(out).toContain('data-seed="ws1:Xupy"');
   });
   it("sits in a square box (so the face is never squashed), clipped round", () => {
     const out = avatar();
@@ -70,6 +69,6 @@ describe("CopilotAvatar and reduced motion", () => {
     expect(avatar()).toContain('data-motion="reduced"');
   });
   it("older answers use a still face (only the newest one follows the pointer)", () => {
-    expect(renderToStaticMarkup(<CopilotAvatar workspaceId="ws1" name="Xupy" live={false} />)).toContain('data-motion="still"');
+    expect(renderToStaticMarkup(<CopilotAvatar live={false} />)).toContain('data-motion="still"');
   });
 });

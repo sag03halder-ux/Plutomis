@@ -1,5 +1,5 @@
 /**
- * formatSop (lib/sop-follow-up.ts): the SOP block of the "Xupy follow-ups" prompt. Caps that must hold: at most 5 documents,
+ * formatSop (lib/sop-follow-up.ts): the SOP block of the "Pluto follow-ups" prompt. Caps that must hold: at most 5 documents,
  * 4,000 characters of text per document, 10,000 characters for the whole block. Inside those caps no document may be silently dropped.
  */
 import { describe, expect, it } from "vitest";

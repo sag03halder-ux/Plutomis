@@ -38,7 +38,7 @@ export function MemoryPrivacy({
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-0.5">
             <Label htmlFor="members-share" className="text-sm">Members can add team memories</Label>
-            <p className="text-xs text-muted-foreground">Team memories shape Xupy&apos;s answers for everyone. When this is off, only owners and admins can add them; members still keep personal memories.</p>
+            <p className="text-xs text-muted-foreground">Team memories shape Pluto&apos;s answers for everyone. When this is off, only owners and admins can add them; members still keep personal memories.</p>
           </div>
           <Switch id="members-share" checked={sharedAllowed} disabled={togglePending} onCheckedChange={onToggleShared} />
         </div>

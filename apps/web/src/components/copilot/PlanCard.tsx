@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * A Xupy plan for a big ask: ordered steps with what each creates or changes, its risk, the limits that apply and what it will NOT do.
+ * A Pluto plan for a big ask: ordered steps with what each creates or changes, its risk, the limits that apply and what it will NOT do.
  * The person approves the whole plan or step by step (an import that pulls leads from LinkedIn must be ticked on its own), watches it run,
  * and can undo the whole batch. Nothing here sends, starts or deletes: plans only make drafts and edit definitions.
  */

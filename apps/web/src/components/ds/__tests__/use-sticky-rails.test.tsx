@@ -61,7 +61,7 @@ describe("useStickyRails", () => {
 });
 
 describe("the shell and the rails agree", () => {
-  it("the shell turns the mark into overflow: clip from lg up, and only on the normal page (not the Xupy focus page)", () => {
+  it("the shell turns the mark into overflow: clip from lg up, and only on the normal page (not the Pluto focus page)", () => {
     const app = readFileSync(resolve(__dirname, "../../../App.tsx"), "utf8");
     const mainTag = app.split("\n").find((l) => l.includes('<main id="main"')) ?? "";
     expect(mainTag).toContain("lg:data-[sticky-rails]:overflow-clip");

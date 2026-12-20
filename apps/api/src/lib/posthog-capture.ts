@@ -118,8 +118,8 @@ export function captureFeedAutomationUpdated(fastify: FastifyInstance, req: any,
 export function captureWorkspaceCreated(fastify: FastifyInstance, req: any, props: { workspace_id?: string }) {
     capture(fastify, uid(req), "workspace.created", props);
 }
-export function captureMemberInvited(fastify: FastifyInstance, req: any, props: { workspace_id?: string; email?: string }) {
-    // Email is fine — it's not sensitive in this context (already collected by signup).
+export function captureMemberInvited(fastify: FastifyInstance, req: any, props: { workspace_id?: string }) {
+    // Ids only: never send the invitee's email (a third party who has not signed up, and may never).
     capture(fastify, uid(req), "workspace.member_invited", props);
 }
 

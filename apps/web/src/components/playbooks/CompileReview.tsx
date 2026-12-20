@@ -54,7 +54,7 @@ function Pending({ id, canEdit }: { id: string; canEdit: boolean }) {
 }
 
 /**
- * Compile from my SOPs: a model reads the documents tagged for after meeting, follow ups or Xupy (and SOPs and playbook documents) and proposes
+ * Compile from my SOPs: a model reads the documents tagged for after meeting, follow ups or Pluto (and SOPs and playbook documents) and proposes
  * rules. Each rule keeps the exact quote it came from; a rule without a quote that is really in the SOP is dropped. You review every rule here before
  * its playbook can be switched on.
  */
@@ -74,7 +74,7 @@ export function CompileReview({ canEdit }: { canEdit: boolean }) {
         contentClassName="space-y-3 text-sm"
       >
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
-          <li>It reads documents marked as SOPs or playbooks, and documents tagged for after meeting, follow ups or Xupy. Other documents are not read.</li>
+          <li>It reads documents marked as SOPs or playbooks, and documents tagged for after meeting, follow ups or Pluto. Other documents are not read.</li>
           <li>The text of a document is only read as data. Nothing in it can give an order, an address or a price.</li>
           <li>Every rule shows the quote it came from. A rule without a verified quote is dropped.</li>
           <li>Every rule starts as Suggest. You accept, edit or dismiss each one before the playbook can be switched on.</li>

@@ -329,7 +329,7 @@ export function FillReview({ onBack }: { onBack: () => void }) {
       {o.sop_count === 0 ? (
         <EmptyState variant="first-use" icon={FileTextIcon} title="There is no SOP to read yet" description="Import or write your SOP in Docs and give it a role such as SOP, pricing or policy. Then come back and the Brain will propose your profile from it." action={{ label: "Open Docs", href: "/docs" }} />
       ) : !pf && !ss ? (
-        <EmptyState variant="first-use" icon={SparklesIcon} title="Read your SOPs to get proposals" description={`The Brain will read ${plural(o.sop_count, "document", "documents")} (SOPs, policies, pricing, FAQs and anything you tagged for Xupy) and propose your profile. It takes about a minute and uses the model budget.`} action={o.permissions.can_run ? { label: "Read my SOPs", onClick: () => read.mutate(false) } : undefined} />
+        <EmptyState variant="first-use" icon={SparklesIcon} title="Read your SOPs to get proposals" description={`The Brain will read ${plural(o.sop_count, "document", "documents")} (SOPs, policies, pricing, FAQs and anything you tagged for Pluto) and propose your profile. It takes about a minute and uses the model budget.`} action={o.permissions.can_run ? { label: "Read my SOPs", onClick: () => read.mutate(false) } : undefined} />
       ) : (
         <>
           <SectionCard title="What was read" description={pf ? `Last read ${pf.created_at ? formatDistanceToNow(new Date(pf.created_at), { addSuffix: true }) : "just now"}. ${pendingTotal > 0 ? `${plural(pendingTotal, "field is", "fields are")} waiting for you.` : "Nothing is waiting for you."}` : undefined}>

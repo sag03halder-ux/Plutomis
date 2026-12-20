@@ -30,18 +30,41 @@ export function signatureHeaderValue(secret: string, timestamp: number, body: st
     return `t=${timestamp},v1=${signBody(secret, timestamp, body)}`;
 }
 
+/**
+ * The ONE parser of a signature header, used by the check and by the replay ledger (so they cannot disagree about what `t` is). Strict: `t` is plain
+ * digits (no sign, no decimal point, no exponent), `v1` is 64 lowercase hex, and neither may appear twice (a second `t` or `v1` is how a captured
+ * request is re-labelled to look new). Other keys are ignored. Null when the header is not acceptable.
+ */
+export function parseSignatureHeader(header: string | undefined): { t: number; v1: string } | null {
+    if (!header || header.length > 400) return null;
+    let t: string | undefined;
+    let v1: string | undefined;
+    for (const part of header.split(",")) {
+        const i = part.indexOf("=");
+        if (i < 0) return null;
+        const key = part.slice(0, i).trim();
+        const value = part.slice(i + 1).trim();
+        if (key === "t") { if (t !== undefined) return null; t = value; }
+        else if (key === "v1") { if (v1 !== undefined) return null; v1 = value; }
+    }
+    if (t === undefined || v1 === undefined || !/^\d{1,12}$/.test(t) || !/^[0-9a-f]{64}$/.test(v1)) return null;
+    return { t: Number(t), v1 };
+}
+
+/** The verified timestamp of a signature header, or null when it is malformed, stale or wrong. */
+export function verifiedSignatureTime(secret: string, header: string | undefined, body: string, opts: { toleranceSeconds?: number; nowSeconds?: number } = {}): number | null {
+    const parsed = parseSignatureHeader(header);
+    if (!parsed) return null;
+    const now = opts.nowSeconds ?? Math.floor(Date.now() / 1000);
+    if (Math.abs(now - parsed.t) > (opts.toleranceSeconds ?? 300)) return null;
+    const expected = Buffer.from(signBody(secret, parsed.t, body), "hex");
+    const given = Buffer.from(parsed.v1, "hex");
+    return expected.length === given.length && timingSafeEqual(expected, given) ? parsed.t : null;
+}
+
 /** What a receiver does. Exposed here so the docs example and the tests use the same code. */
 export function verifySignature(secret: string, header: string | undefined, body: string, opts: { toleranceSeconds?: number; nowSeconds?: number } = {}): boolean {
-    if (!header) return false;
-    const parts = Object.fromEntries(header.split(",").map((p) => { const i = p.indexOf("="); return [p.slice(0, i).trim(), p.slice(i + 1).trim()]; }));
-    const t = Number(parts.t);
-    const v1 = String(parts.v1 ?? "");
-    if (!Number.isInteger(t) || !/^[0-9a-f]{64}$/.test(v1)) return false;
-    const now = opts.nowSeconds ?? Math.floor(Date.now() / 1000);
-    if (Math.abs(now - t) > (opts.toleranceSeconds ?? 300)) return false;
-    const expected = Buffer.from(signBody(secret, t, body), "hex");
-    const given = Buffer.from(v1, "hex");
-    return expected.length === given.length && timingSafeEqual(expected, given);
+    return verifiedSignatureTime(secret, header, body, opts) !== null;
 }
 
 // ---------------------------------------------------------------------------------------------------- retries

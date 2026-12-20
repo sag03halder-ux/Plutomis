@@ -12,8 +12,6 @@ const api = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 // the Funding suite answer (suite access): on unless a test turns it off
-const fundingSuite = vi.hoisted(() => ({ enabled: true }));
-vi.mock("@/hooks/useFundingSuite", () => ({ useFundingSuite: () => ({ enabled: fundingSuite.enabled, loading: false }) }));
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { error: api.toastError, success: api.toastSuccess }) }));
 vi.mock("@/lib/api/campaigns-api", () => ({ campaignsApi: { create: api.create } }));
 vi.mock("@/lib/api/leads-api", () => ({ leadsApi: { listLeadSheets: vi.fn().mockResolvedValue({ data: [] }) } }));

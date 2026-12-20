@@ -1,5 +1,5 @@
 /**
- * Adds the learning loop to the proactive Xupy's briefing through its documented extension point (registerBriefingSource in services/proactive/briefing.service.ts),
+ * Adds the learning loop to the proactive Pluto's briefing through its documented extension point (registerBriefingSource in services/proactive/briefing.service.ts),
  * without touching the proactive code: when improvement proposals wait for a decision, an admin or owner's daily briefing gets one item with the count and a link to the
  * Learning tab. The briefing only ever points at the proposals; accepting one stays a person's click.
  */

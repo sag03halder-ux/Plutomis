@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Xupy conversation as a store that lives above the routes (CopilotProvider): the side panel, the full page and a page change all see the same
+ * Pluto conversation as a store that lives above the routes (CopilotProvider): the side panel, the full page and a page change all see the same
  * messages, so the conversation stays while the person navigates. Moved out of the old Content Agent page; history, memory chips, proposals and action
  * cards behave exactly as before.
  */
@@ -21,7 +21,7 @@ export type Item =
   | { kind: "tool"; id: string; name: string; ui: AgentUi | null; running: boolean; ok: boolean; error?: string }
   | { kind: "error"; id: string; message: string };
 
-/** A reason Xupy cannot answer right now, shown above the composer. */
+/** A reason Pluto cannot answer right now, shown above the composer. */
 export type Blocked = { code: "copilot_disabled" | "copilot_budget_exhausted" | "rate_limited" | "ai_credits_exhausted"; message: string } | null;
 
 /** "Campaign: Q4 Founders" lines, the text the person sees as their own message when they answer a question card. */

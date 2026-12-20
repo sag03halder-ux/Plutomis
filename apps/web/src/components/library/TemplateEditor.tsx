@@ -11,8 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Kbd } from "@/components/ui/kbd";
-import { applyFix, checkTemplate, insertAt, lengthWithDeckLink, TEMPLATE_TYPES, typeLabel, usesDeckLink } from "@/lib/template-variables";
-import { useHasDeck } from "@/components/raise/deck-hooks";
+import { applyFix, checkTemplate, insertAt, TEMPLATE_TYPES, typeLabel } from "@/lib/template-variables";
 import type { MessageTemplateApiResponse } from "@/lib/api/templates-api";
 import { ChecksPanel, CharCounter } from "./ChecksPanel";
 import { HistoryPanel } from "./HistoryPanel";
@@ -23,7 +22,7 @@ import { coverage } from "./library-model";
 import { AttachFiles } from "@/components/attachments/AttachFiles";
 import { contextOfTemplateType, type AttachmentRef } from "@/lib/message-attachments";
 
-export interface Draft { name: string; type: string; subject: string; message: string; /** files attached to the template (references to workspace Files, or the current pitch deck) */ attachments?: AttachmentRef[] }
+export interface Draft { name: string; type: string; subject: string; message: string; /** files attached to the template (references to workspace Files) */ attachments?: AttachmentRef[] }
 
 export const draftOf = (t: MessageTemplateApiResponse | null): Draft => ({ name: t?.name ?? "", type: t?.type ?? "connection_request", subject: t?.subject ?? "", message: t?.message ?? "", attachments: t?.attachments ?? [] });
 const sameFiles = (a: AttachmentRef[] = [], b: AttachmentRef[] = []) => a.length === b.length && a.every((x, i) => x.kind === b[i]!.kind && x.file_id === b[i]!.file_id);
@@ -53,9 +52,7 @@ export function TemplateEditor({ template, draft, onChange, canWrite, saving, on
   const saved = useMemo(() => draftOf(template), [template]);
   const dirty = isDirty(saved, draft);
   const showSubject = draft.type === "inmail" || draft.type === "email";
-  // asks whether a deck exists only when the text uses the pitch deck link
-  const hasDeck = useHasDeck(usesDeckLink(draft.message) || usesDeckLink(draft.subject));
-  const checks = useMemo(() => checkTemplate({ message: draft.message, subject: draft.subject, type: draft.type, hasDeck }), [draft.message, draft.subject, draft.type, hasDeck]);
+  const checks = useMemo(() => checkTemplate({ message: draft.message, subject: draft.subject, type: draft.type }), [draft.message, draft.subject, draft.type]);
   const sample = useSampleLeads("");
   const sender = useSender();
   const cov = useMemo(() => coverage(draft.message, (sample.data ?? []).map((l) => l.sample), sender), [draft.message, sample.data, sender]);
@@ -163,7 +160,7 @@ export function TemplateEditor({ template, draft, onChange, canWrite, saving, on
           aria-describedby="lib-counter"
         />
         <div id="lib-counter" className="flex flex-wrap items-center justify-between gap-2">
-          <CharCounter length={lengthWithDeckLink(draft.message)} type={draft.type} />
+          <CharCounter length={draft.message.length} type={draft.type} />
           <span className="hidden text-xs text-muted-foreground sm:block"><Kbd>Ctrl</Kbd> <Kbd>S</Kbd> saves</span>
         </div>
       </div>

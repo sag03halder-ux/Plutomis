@@ -1,5 +1,5 @@
 /**
- * APP_URL may be a comma list ("https://app.plutomis.com,https://app.plutomis.com"): the FIRST address is the one the server writes into
+ * APP_URL may be a comma list ("https://app.example.com,https://www.example.com"): the FIRST address is the one the server writes into
  * links (emails, redirects, return URLs), and every listed address is an allowed browser origin (lib/cors-origin.ts, services/calendar/config.ts).
  * Until 2026-12-04 several places read the whole variable as one address, which a list would have turned into a broken link
  * (LinkedIn connect redirects, invitation emails, the connect-link page, calendar sign-in).

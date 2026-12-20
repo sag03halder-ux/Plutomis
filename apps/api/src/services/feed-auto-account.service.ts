@@ -2,12 +2,13 @@ import crypto from "crypto";
 import { query, queryOne, execute } from "@plutomis/db";
 import { getUnipileConfig } from "../lib/unipile.js";
 import { isWithinWorkingHours } from "../lib/working-hours.js";
-import { effectiveDaily, effectiveFeedDailyLimit, getDailyMetric, todayUtc, } from "../lib/daily-metrics.js";
+import { effectiveFeedDailyLimit, getDailyMetric, todayUtc, } from "../lib/daily-metrics.js";
 import { incrementCampaignMetric } from "./increment-campaign-metric.service.js";
 import { generateInsightfulComment } from "./ai/generate-insightful-comment.service.js";
 import { commentAuthorOf, postFeedComment } from "../lib/comment-author-name.js";
 import { saveStyleExamples } from "../lib/style-examples.js";
 import { claimPost, releasePostClaim, workspaceCommentedKeys } from "../lib/feed-post-claims.js";
+import { commentCapOf, reserveEngagementSlot, releaseEngagementSlot } from "../lib/linkedin-budget.js";
 import { reserveCredits, surfaceExhaustedOnce, withUsageScope } from "./ai-credits/meter.js";
 import { loadContentDocRules } from "./docs-brain/content-rules.js";
 import { profileExistsOnLeadSheet } from "./lib/lead-dedup.js";
@@ -171,10 +172,9 @@ async function runFeedAutoAccountActionInner(db, data, log) {
         };
     }
     // Account-level daily engagement cap (V1 parity: lines 165-191, 349-368)
-    // Aggregates messages_sent + feed_comments against the daily budget from the weekly message limit
-    const accountCap = effectiveDaily(linkedInAccount, "message", log);
-    const engagementToday = getDailyMetric(linkedInAccount.daily_metrics, "messages_sent") +
-        getDailyMetric(linkedInAccount.daily_metrics, "feed_comments");
+    // Comments a day per account (all feed rows of the account together): its own cap, lib/linkedin-budget.ts (14 by default), no longer the weekly message limit shared with messages
+    const accountCap = commentCapOf(linkedInAccount);
+    const engagementToday = getDailyMetric(linkedInAccount.daily_metrics, "feed_comments");
     if (engagementToday >= accountCap) {
         log?.info({ settings_id: settings.id, engagementToday, accountCap }, "[ACTION_FEED_AUTO] Account-level daily engagement cap reached");
         return {
@@ -353,8 +353,27 @@ async function runFeedAutoAccountActionInner(db, data, log) {
         log?.info({ settings_id: settings.id }, "[ACTION_FEED_AUTO] Every matching post was just taken by another account of the workspace");
         return { success: true, skipped: true, reason: "no_matching_posts", account_id: linkedInAccountId, account_name: linkedInAccount.account_name ?? undefined, settings_id: settings.id };
     }
-    const release = () => releasePostClaim(workspaceId, String(settings.id), claimKey);
+    const releaseClaim = () => releasePostClaim(workspaceId, String(settings.id), claimKey);
+    // The account's daily budget is shared with the other feed rows of the account: the unit is RESERVED here by one conditional
+    // UPDATE, so two runs that both read "room left" above cannot both comment. Every path below that does not post gives the unit back.
+    const slot = await reserveEngagementSlot(String(linkedInAccount.id), accountCap);
+    if (!slot) {
+        await releaseClaim();
+        log?.info({ settings_id: settings.id, accountCap }, "[ACTION_FEED_AUTO] Account-level daily engagement cap reached (budget taken by another run)");
+        return { success: true, skipped: true, reason: "account_daily_limit_reached", account_id: linkedInAccountId, account_name: linkedInAccount.account_name ?? undefined, settings_id: settings.id };
+    }
+    let slotHeld = true;
+    const release = async () => {
+        await releaseClaim();
+        if (slotHeld) { slotHeld = false; await releaseEngagementSlot(String(linkedInAccount.id)); }
+    };
     const bestEngagement = Number(bestPost.likes || 0) + Number(bestPost.comments || 0) + Number(bestPost.shares || 0);
+    // the post's own typed reference first (no I/O): the comment below goes to the resolved one
+    const numericPostId = String(bestPost.post_id || postIdFromUrn(bestPost.social_id) || "");
+    let socialId = firstPostUrn(bestPost.ugc_post_urn, bestPost.social_id, bestPost.urn) || numericPostId;
+    let commentText = "";
+    let reactionPosted = false;
+    try {
     // Generate AI comment
     // Docs tagged for comment engagement add rules to the prompt (migration 66)
     const commentRules = settings.workspace_id ? await loadContentDocRules(String(settings.workspace_id), "comment_engagement") : { text: "" };
@@ -389,8 +408,6 @@ async function runFeedAutoAccountActionInner(db, data, log) {
     }
     // Resolve social_id (round-trip via Unipile when only numeric post_id is available). When the lookup fails, the post's own typed
     // reference ("urn:li:activity:123", Unipile's social_id shape) is used, never a bare number cut from a compound urn.
-    const numericPostId = String(bestPost.post_id || postIdFromUrn(bestPost.social_id) || "");
-    let socialId = firstPostUrn(bestPost.ugc_post_urn, bestPost.social_id, bestPost.urn) || numericPostId;
     try {
         const retrieveUrl = `${apiUrl}/api/v1/posts/${encodeURIComponent(numericPostId)}?account_id=${encodeURIComponent(unipileAccountId)}`;
         const retrieveResponse = await fetch(retrieveUrl, {
@@ -413,9 +430,10 @@ async function runFeedAutoAccountActionInner(db, data, log) {
         tagAuthor: Number(settings.tag_author ?? 0) === 1 || settings.tag_author === true, log,
     });
     const commentPosted = sent.posted;
+    if (commentPosted) slotHeld = false; // the unit stays used
     const commentError = sent.error;
     // what was posted, as people read it (the mention shown as the author's name)
-    const commentText = sent.text;
+    commentText = sent.text;
     if (commentPosted) log?.info({ post_id: socialId, comment_preview: commentText.substring(0, 50), tagged: sent.tagged }, "[ACTION_FEED_AUTO] Comment posted");
     else {
         log?.warn({ settings_id: settings.id, post_id: socialId, status: sent.status, error: commentError }, "[ACTION_FEED_AUTO] Comment not posted");
@@ -423,7 +441,7 @@ async function runFeedAutoAccountActionInner(db, data, log) {
         await release();
     }
     // Like the post via /api/v1/posts/reaction (best-effort — V1 parity: line 654-696)
-    let reactionPosted = false;
+    reactionPosted = false;
     try {
         const reactionResponse = await fetch(`${apiUrl}/api/v1/posts/reaction`, {
             method: "POST",
@@ -466,6 +484,11 @@ async function runFeedAutoAccountActionInner(db, data, log) {
             settings_id: settings.id,
         };
     }
+    } catch (heldErr) {
+        // anything unexpected before the comment is known to be posted gives the budget unit and the claim back
+        if (slotHeld) await release();
+        throw heldErr;
+    }
     // Update interaction tracking
     const newInteractionCount = currentInteractions + 1;
     const updatedCommentedPosts = parseJsonStringArray(settings.commented_posts);
@@ -491,10 +514,12 @@ async function runFeedAutoAccountActionInner(db, data, log) {
     // Update account daily_metrics.feed_comments via the unified single-source helper.
     // feed_comments is account-only — campaign_id may be null for non-campaign feed actions.
     try {
+        // the account's own counter was taken by the reservation above: only the campaign's rows are written here
         await incrementCampaignMetric(db, {
             campaign_id: settings.campaign_id ?? undefined,
             metric_name: "feed_comments",
             account_id: linkedInAccount.id,
+            skip_account: true,
         }, log);
     }
     catch (metricsErr) {

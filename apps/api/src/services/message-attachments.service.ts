@@ -13,8 +13,6 @@ import { execute, query, queryOne } from "@plutomis/db";
 import { cleanFileName, detectFileType, extensionOf } from "../lib/file-types.js";
 import { r2GetObject, type R2Config } from "../lib/r2-sign.js";
 import { getFile, type FileRow } from "./files.service.js";
-import { currentDeck } from "./funding-raise/deck.service.js";
-import { fundingSuiteEnabled } from "./funding-raise/flag.js";
 import { notify } from "./notify.service.js";
 import {
     ATTACHMENT_MIMES,
@@ -41,15 +39,9 @@ export async function resolveRefs(workspaceId: string, refs: AttachmentRef[], ch
     const items: ResolvedItem[] = [];
     for (const ref of refs) {
         let file: FileRow | null = null;
-        if (ref.kind === "pitch_deck") {
-            // the deck belongs to the Raise suite: a workspace the suite is off for has none to attach
-            const deck = fundingSuiteEnabled(workspaceId) ? await currentDeck(workspaceId) : null;
-            if (!deck) return fail("attachment_deck_missing");
-            file = deck.file;
-        } else {
-            file = await getFile(workspaceId, String(ref.file_id));
-            if (!file) return fail("attachment_missing", ref.name ? String(ref.name).slice(0, 80) : undefined);
-        }
+        if (ref.kind === "pitch_deck") return fail("attachment_deck_missing"); // there is no pitch deck in this edition
+        file = await getFile(workspaceId, String(ref.file_id));
+        if (!file) return fail("attachment_missing", ref.name ? String(ref.name).slice(0, 80) : undefined);
         const ext = extensionOf(file.name);
         if (!extensionAllowed(ext) || (ATTACHMENT_MIMES[ext] ?? "") !== String(file.mime)) return fail("attachment_type_refused", file.name.slice(0, 80));
         items.push({ ref, file });
@@ -258,32 +250,24 @@ const countRefs = (list: unknown, match: (r: any) => boolean) => {
 };
 
 /**
- * Where a file of the workspace is attached: message templates, campaign steps (LinkedIn and email lists), emails waiting in the inbox outbox. When the file is the
- * current pitch deck, also how many messages attach "the current deck" (they use whatever deck is current, so deleting the deck holds them). Read only, every query
- * scoped by workspace_id. The caller has already checked that the file is in the workspace.
+ * Where a file of the workspace is attached: message templates, campaign steps (LinkedIn and email lists), emails waiting in the inbox outbox. Read only, every query
+ * scoped by workspace_id. The caller has already checked that the file is in the workspace. (`is_pitch_deck` and `deck_messages` stay in the answer, always false and 0.)
  */
 export async function fileUsage(workspaceId: string, fileId: string): Promise<FileUsage> {
-    const deckRow = await queryOne<any>("SELECT file_id FROM raise_decks WHERE workspace_id = ? LIMIT 1", [workspaceId]).catch(() => null);
-    const isDeck = !!deckRow && String(deckRow.file_id) === fileId;
-    const mine = (r: any) => r?.kind === "file" && r.file_id === fileId;
-    const deck = (r: any) => r?.kind === "pitch_deck";
-    const hit = (r: any) => mine(r) || (isDeck && deck(r));
+    const hit = (r: any) => r?.kind === "file" && r.file_id === fileId;
     // a plain LIKE narrows the rows; the JSON is then read to count the steps exactly
-    const needles = isDeck ? [`%${fileId}%`, "%pitch_deck%"] : [`%${fileId}%`];
+    const needles = [`%${fileId}%`];
     const like = (col: string) => `(${needles.map(() => `${col} LIKE ?`).join(" OR ")})`;
     const tpl = await query<any>(`SELECT attachments_json FROM message_templates WHERE workspace_id = ? AND ${like("attachments_json")}`, [workspaceId, ...needles]);
     const templates = tpl.filter((t: any) => { try { const v = JSON.parse(t.attachments_json); return Array.isArray(v) && v.some(hit); } catch { return false; } }).length;
     const camps = await query<any>(`SELECT follow_up_messages, email_follow_up_messages FROM campaigns WHERE workspace_id = ? AND (${like("follow_up_messages")} OR ${like("email_follow_up_messages")})`, [workspaceId, ...needles, ...needles]);
     let steps = 0;
-    let deckMessages = 0;
     for (const c of camps) {
         steps += countRefs(c.follow_up_messages, hit) + countRefs(c.email_follow_up_messages, hit);
-        if (isDeck) deckMessages += countRefs(c.follow_up_messages, deck) + countRefs(c.email_follow_up_messages, deck);
     }
-    if (isDeck) deckMessages += tpl.filter((t: any) => { try { const v = JSON.parse(t.attachments_json); return Array.isArray(v) && v.some(deck); } catch { return false; } }).length;
     const outbox = await query<any>(`SELECT attachments_json FROM email_outbox WHERE workspace_id = ? AND status = 'queued' AND ${like("attachments_json")}`, [workspaceId, ...needles]);
     const queued = outbox.filter((o: any) => { try { const v = JSON.parse(o.attachments_json); return Array.isArray(v) && v.some(hit); } catch { return false; } }).length;
-    return { templates, campaign_steps: steps, queued_emails: queued, is_pitch_deck: isDeck, deck_messages: deckMessages };
+    return { templates, campaign_steps: steps, queued_emails: queued, is_pitch_deck: false, deck_messages: 0 };
 }
 
 /** Reads the `file_attachments` of one step of a stored follow-up list (a JSON string or an array). */

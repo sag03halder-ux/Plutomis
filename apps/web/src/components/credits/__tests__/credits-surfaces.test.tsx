@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Where the customer sees an AI limit: Xupy headers, Settings > Xupy, the Bot (Assist) panel, Learning and Brain check.
+// Where the customer sees an AI limit: Pluto headers, Settings > Pluto, the Bot (Assist) panel, Learning and Brain check.
 // With credits enforced the balance leads and the old daily model limits read as safety limits. With credits NOT enforced the old display is exactly as before.
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -43,7 +43,7 @@ vi.mock("@/components/brain-check/FillReview", () => ({ FillReview: () => null }
 vi.mock("@/components/brain-check/FindingCard", () => ({ FindingCard: () => null }));
 vi.mock("@/components/brain-check/FixDialog", () => ({ FixDialog: () => null }));
 
-import { XupyUsage } from "@/components/copilot/XupyUsage";
+import { PlutoUsage } from "@/components/copilot/PlutoUsage";
 import CopilotSettings from "@/components/settings/CopilotSettings";
 import { AssistPanel } from "@/components/bot/AssistPanel";
 import LearningTab from "@/components/learning/LearningTab";
@@ -63,7 +63,7 @@ beforeAll(() => {
 beforeEach(() => {
   vi.clearAllMocks();
   h.credits.summary.mockResolvedValue(summaryFixture());
-  h.copilotView = { settings: { name: "Xupy", enabled: true, daily_call_budget: 300, modes: {}, ai_marking: true, efficient_mode: false, revision: 3, exists: true }, usage: usage(41), can_edit: true, role: "owner", domains: [], limits: { name_max: 24, budget: { min: 20, max: 5000, default: 300 } } };
+  h.copilotView = { settings: { name: "Pluto", enabled: true, daily_call_budget: 300, modes: {}, ai_marking: true, efficient_mode: false, revision: 3, exists: true }, usage: usage(41), can_edit: true, role: "owner", domains: [], limits: { name_max: 24, budget: { min: 20, max: 5000, default: 300 } } };
   h.autonomy = { scope: "workspace", campaign_id: null, engine_ready: true, configured: "assist", running: "assist", hold_reasons: [], gate: { passed: true, required: [], missing: [], campaign_id: null }, budget: { state: "ok", usage: { calls: 41, tokensIn: 36000, tokensOut: 8000, turns: 41 }, limits: { dailyCalls: 300, dailyTokens: 600000 }, used_share: 0.14, resets_at: "2026-11-07T00:00:00Z", notified: false }, caps: { auto_sends: { workspace: { used: 1, limit: 100 }, campaign: null }, new_conversations: { workspace: { used: 1, limit: 60 }, campaign: null } }, sampling: { percent: 20, pending: 0, bad_in_window: null, bad_limit: 3, window_days: 7 }, assist_pause: null, anomaly: null, paused_campaigns: [], settings: { sample_percent: 20, bad_marks_to_pause: 3, daily_call_budget: null, daily_token_budget: null, spike_auto_sends_per_hour: null, stop_rate_percent: null, audit_failure_percent: null, updated_by: null, updated_at: null } };
   const perms = { role: "owner", can_run: true, can_apply: true, can_configure: true, can_dismiss: true, can_scan: true, can_accept: true };
   h.learning = { settings: { weekly_enabled: true, min_occurrences: 3, experiment_min_sample: 30, last_scan_at: null, last_weekly_at: null }, signals: { total: 0, qualifying: 0, by_kind: {}, dismissed: 0 }, proposals: { proposed: 0, accepted: 0, dismissed: 0, stale: 0 }, budget: { state: "ok", limits: { day_max_calls: 50, day_max_tokens: 500000 }, used: { calls: 9, tokens: 1 }, resets_at: "2026-11-07T00:00:00Z" }, last_scan_at: null, permissions: perms };
@@ -74,23 +74,23 @@ const wrap = (ui: React.ReactNode) => render(<QueryClientProvider client={new Qu
 const credits = (s: unknown) => h.credits.summary.mockResolvedValue(s);
 const settled = () => waitFor(() => expect(h.credits.summary).toHaveBeenCalled()).then(() => new Promise((r) => setTimeout(r, 30)));
 
-describe("Xupy headers (XupyUsage)", () => {
+describe("Pluto headers (PlutoUsage)", () => {
   it("credits NOT enforced: exactly the old counter, page and panel (flag-safe)", async () => {
     credits(OFF);
-    const a = wrap(<XupyUsage usage={usage(41)} variant="page" />);
+    const a = wrap(<PlutoUsage usage={usage(41)} variant="page" />);
     await settled();
     expect(a.container.innerHTML).toBe('<span class="hidden shrink-0 text-[11px] md:inline text-muted-foreground" title="Model calls used today by this workspace">41/300 today</span>');
     a.unmount();
-    const b = wrap(<XupyUsage usage={usage(262)} variant="page" />);
+    const b = wrap(<PlutoUsage usage={usage(262)} variant="page" />);
     await settled();
     expect(b.container.querySelector("span")).toHaveClass("text-amber-700");
     expect(b.container).toHaveTextContent("262/300 today");
     b.unmount();
-    const c = wrap(<XupyUsage usage={usage(41)} variant="panel" />);
+    const c = wrap(<PlutoUsage usage={usage(41)} variant="panel" />);
     await settled();
     expect(c.container.innerHTML).toBe('<span class="hidden text-[11px] text-muted-foreground xl:inline" title="Model calls used today by this workspace">41/300 today</span>');
     c.unmount();
-    const d = wrap(<XupyUsage usage={usage(262)} variant="panel" />);
+    const d = wrap(<PlutoUsage usage={usage(262)} variant="panel" />);
     await settled();
     expect(d.container.querySelector("span")).toHaveClass("text-amber-700");
     expect(d.container).toHaveTextContent("262/300 today");
@@ -98,23 +98,23 @@ describe("Xupy headers (XupyUsage)", () => {
 
   it("while credits are still loading the old counter shows (no flash of nothing)", () => {
     h.credits.summary.mockReturnValue(new Promise(() => {}));
-    const a = wrap(<XupyUsage usage={usage(41)} variant="page" />);
+    const a = wrap(<PlutoUsage usage={usage(41)} variant="page" />);
     expect(a.container).toHaveTextContent("41/300 today");
   });
 
   it("credits enforced: the credits are the headline and the 'N/300 today' counter is gone", async () => {
-    wrap(<XupyUsage usage={usage(41)} variant="page" />);
+    wrap(<PlutoUsage usage={usage(41)} variant="page" />);
     expect(await screen.findByTestId("credits-chip")).toHaveTextContent("4,210 credits left");
     expect(document.body.textContent).not.toMatch(/today/);
     expect(screen.queryByTestId("copilot-safety-limit")).toBeNull();
   });
 
   it("credits enforced: the daily limit shows only as a quiet warning when nearly used or used up", async () => {
-    const a = wrap(<XupyUsage usage={usage(262)} variant="page" />);
+    const a = wrap(<PlutoUsage usage={usage(262)} variant="page" />);
     expect(await screen.findByTestId("copilot-safety-limit")).toHaveTextContent("Daily safety limit almost reached");
     expect(screen.getByTestId("credits-chip")).toHaveTextContent("4,210 credits left");
     a.unmount();
-    wrap(<XupyUsage usage={usage(300)} variant="panel" />);
+    wrap(<PlutoUsage usage={usage(300)} variant="panel" />);
     const w = await screen.findByTestId("copilot-safety-limit");
     expect(w).toHaveTextContent("Daily safety limit reached"); // panel: a warning sign, the words for screen readers and the tooltip
     expect(w).toHaveClass("text-destructive");
@@ -124,24 +124,24 @@ describe("Xupy headers (XupyUsage)", () => {
 
   it("credits enforced and unlimited or exhausted: the chip says so; the safety warning still shows alone when the daily limit is hit", async () => {
     credits(UNLIMITED);
-    const a = wrap(<XupyUsage usage={usage(300)} variant="page" />);
+    const a = wrap(<PlutoUsage usage={usage(300)} variant="page" />);
     expect(await screen.findByTestId("credits-chip")).toHaveTextContent("Unlimited credits");
     expect(screen.getByTestId("copilot-safety-limit")).toHaveTextContent("reached");
     a.unmount();
     credits(EXHAUSTED);
-    wrap(<XupyUsage usage={usage(41)} variant="page" />);
+    wrap(<PlutoUsage usage={usage(41)} variant="page" />);
     expect(await screen.findByTestId("credits-chip")).toHaveTextContent("No credits left");
   });
 });
 
-describe("Settings > Xupy", () => {
+describe("Settings > Pluto", () => {
   it("credits NOT enforced: unchanged (daily model call budget, no credits card)", async () => {
     credits(OFF);
     wrap(<CopilotSettings />);
     expect(await screen.findByText("Daily model call budget")).toBeInTheDocument();
     await settled();
     expect(screen.queryByTestId("credits-block")).toBeNull();
-    expect(screen.getByText(/Every answer step Xupy takes is one model call. When the workspace has used its budget Xupy stops until 00:00 UTC./)).toBeInTheDocument();
+    expect(screen.getByText(/Every answer step Pluto takes is one model call. When the workspace has used its budget Pluto stops until 00:00 UTC./)).toBeInTheDocument();
     expect(screen.getByText("41 of 300 calls used today")).toBeInTheDocument();
   });
 

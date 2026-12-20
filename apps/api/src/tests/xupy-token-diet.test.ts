@@ -1,6 +1,3 @@
-import { applyRecruitFlag } from "../services/agent/suite/tools-recruit.js";
-import { applyAgencyFlag } from "../services/agent/suite/tools-recruit-agency.js";
-import { applyCareerFlag } from "../services/agent/suite/tools-career.js";
 import { describe, expect, it, vi } from "vitest";
 import { TOOL_DEFS } from "../services/agent/tools.js";
 import { filterToolDefsForRole, SUITE_TOOLS } from "../services/agent/suite/index.js";
@@ -386,9 +383,8 @@ describe("runAgentTurn with the diet on", () => {
   it("work focus: a smaller tool list, a shorter system prompt (no skills block), and the same answer path", async () => {
     const off = await turnWith({ message: "show my tasks" });
     const on = await turnWith({ message: "show my tasks", diet: SAFE });
-    // the setup flow, the Recruit suite with its agency mode and the Career suite are off in this test: their tools are not offered (applyFlowFlag, applyRecruitFlag,
-    // applyAgencyFlag, applyCareerFlag), so "all" is the flags-off list
-    expect(off.calls[0].tools).toHaveLength(applyCareerFlag(await applyAgencyFlag(applyRecruitFlag(applyFlowFlag(all, false), "ws1"), "ws1"), all, false).length);
+    // the setup flow is off in this test: its tools are not offered (applyFlowFlag), so "all" is the flags-off list
+    expect(off.calls[0].tools).toHaveLength(applyFlowFlag(all, false).length);
     expect(on.calls[0].tools.length).toBeLessThan(off.calls[0].tools.length * 0.55);
     expect(names(on.calls[0].tools)).toContain("list_tasks");
     expect(on.calls[0].messages[0].content).not.toContain("load_skill");

@@ -8,10 +8,10 @@ export const teachItAboutYourCompany: Guide = {
   minutes: 3,
   icon: "brain",
   blocks: [
-    { type: "paragraph", text: "The AI parts of Plutomis (Xupy, the reply bot, the booking bot and the content tools) can only be as good as what they know about you. You teach them in two places: your Business profile, and your documents in Docs. Together they are your company brain." },
+    { type: "paragraph", text: "The AI parts of Plutomis (Pluto, the reply bot, the booking bot and the content tools) can only be as good as what they know about you. You teach them in two places: your Business profile, and your documents in Docs. Together they are your company brain." },
     { type: "diagram", id: "brain-map", caption: "What you write feeds the AI helpers. You choose which helper reads which document." },
     { type: "heading", id: "profile", text: "1. Your Business profile" },
-    { type: "paragraph", text: "Open [Settings](/settings?tab=business-profile) and choose Business profile. You say it once, and content automation, the reply bot, the booking bot and Xupy all read the same description." },
+    { type: "paragraph", text: "Open [Settings](/settings?tab=business-profile) and choose Business profile. You say it once, and content automation, the reply bot, the booking bot and Pluto all read the same description." },
     { type: "list", items: [
       "**Company**: what you do and sell, your offer, proof points and competitors. Do not put prices you do not want quoted.",
       "**Audience segments**: for each kind of buyer, the job titles, industries, company sizes, regions, pains, exclusions and the angle to lead with.",
@@ -26,7 +26,7 @@ export const teachItAboutYourCompany: Guide = {
     { type: "steps", items: [
       { title: "Press Import SOP", body: "You can upload a PDF, a Word file, Markdown or a text file up to 20 MB, paste text, or give a link to a public web page or PDF. Pages behind a login cannot be imported." },
       { title: "Check the preview", body: "You see what will become a doc. Nothing is saved until you confirm. An optional AI tidy fixes headings and sections and does not change your words." },
-      { title: "Choose which AI may read it", body: "Pick the jobs: outreach replies, booking, content creation, comment engagement, lead finding, follow-ups, after a meeting, meeting notes, campaign builder or Xupy. New imports start with Xupy only, so nothing reaches a lead by accident." },
+      { title: "Choose which AI may read it", body: "Pick the jobs: outreach replies, booking, content creation, comment engagement, lead finding, follow-ups, after a meeting, meeting notes, campaign builder or Pluto. New imports start with Pluto only, so nothing reaches a lead by accident." },
       { title: "Decide what may be said to leads", body: "A doc is internal by default. It guides the AI but is never quoted to a lead. Marking it shareable lets the reply and booking AI quote it. Only admins and owners can do that." },
     ] },
     { type: "tryIt", label: "Open Docs", to: "/docs", note: "Importing creates a doc you can edit. It does not message anyone." },
@@ -35,7 +35,7 @@ export const teachItAboutYourCompany: Guide = {
     { type: "paragraph", text: "Brain check, under Business profile, compares your messages, campaigns, bot, content setup and calendar with your Business profile and SOPs. It lists what disagrees and proposes a fix. Nothing changes until you confirm. It gives an SOP health score from 0 to 100. The basic checks run in seconds and cost nothing. Extra checks that use the AI model use AI credits where credits are on, and they also have a daily safety limit." },
     { type: "tryIt", label: "Run a Brain check", to: "/settings?tab=business-profile&view=brain-check", note: "A check only reads your setup and lists findings." },
     { type: "heading", id: "memory", text: "Memory" },
-    { type: "paragraph", text: "[Memory](/memory) holds short notes Xupy remembers for your team and for you. It uses them when they fit the task and says which one it used. Erasing deletes a memory for good, which is different from archiving it." },
+    { type: "paragraph", text: "[Memory](/memory) holds short notes Pluto remembers for your team and for you. It uses them when they fit the task and says which one it used. Erasing deletes a memory for good, which is different from archiving it." },
     { type: "callout", tone: "careful", title: "Do not paste secrets", text: "Do not put passwords, keys or private customer data into the Business profile, Docs or Memory. They are meant to be read by AI helpers." },
     { type: "checklist", title: "Before you move on", items: [
       "My Business profile has my company, my audience and my red lines.",

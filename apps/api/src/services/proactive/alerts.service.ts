@@ -1,7 +1,7 @@
 /**
- * Alerts and opportunities of the proactive Xupy (migration 71). Deterministic rules over data already in the app, with minimum sample sizes
+ * Alerts and opportunities of the proactive Pluto (migration 71). Deterministic rules over data already in the app, with minimum sample sizes
  * (lib/proactive-alerts.ts): counts only under 5 people, directional under 20, firm from 20. An alert never acts: it links to the screen that fixes it
- * (or offers a request to Xupy, which makes drafts) and rings the bell at most once per fingerprint per cooldown.
+ * (or offers a request to Pluto, which makes drafts) and rings the bell at most once per fingerprint per cooldown.
  *
  *   live rules    SQL over leads, bookings, accounts, the Brain check: cheap, evaluated for the person who asks (role aware: a member never sees a hidden
  *                 person's reply, only their own meetings and accounts, no Brain check)

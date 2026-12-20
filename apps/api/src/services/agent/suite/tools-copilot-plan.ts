@@ -1,5 +1,5 @@
 /**
- * propose_plan: how Xupy answers a big ask ("set up outreach for heads of recruiting in Germany"). It stores a structured DRAFT plan (migration 69,
+ * propose_plan: how Pluto answers a big ask ("set up outreach for heads of recruiting in Germany"). It stores a structured DRAFT plan (migration 69,
  * copilot_plans) and shows it as a plan card; NOTHING runs. The person approves the whole plan or step by step (and acknowledges any step that pulls
  * leads from LinkedIn), and the steps then run in order through the creation and edit tools, one ledger card with Undo each. The model has no tool to
  * approve, run, cancel or undo a plan: those are routes that take the person's session.

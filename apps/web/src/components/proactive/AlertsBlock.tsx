@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Alerts and opportunities in Xupy panel: a reply or acceptance rate that dropped, replies waiting too long, interested leads with no meeting, a clearly
+ * Alerts and opportunities in Pluto panel: a reply or acceptance rate that dropped, replies waiting too long, interested leads with no meeting, a clearly
  * better campaign, and so on. Rates come with the number of people behind them: under 5 there is no alert, under 20 it says "directional". An alert never acts:
- * it links to the screen that fixes it, or lets you ask Xupy to look into it (which only makes drafts and plans).
+ * it links to the screen that fixes it, or lets you ask Pluto to look into it (which only makes drafts and plans).
  */
 
 import { Link } from "react-router-dom";
@@ -20,7 +20,7 @@ const TONE: Record<string, Tone> = { danger: "danger", warning: "warning", info:
 export function AlertsBlock({ onNavigate }: { onNavigate?: () => void }) {
   const q = useAlertsQuery();
   const copilot = useCopilotOptional();
-  const name = copilot?.name ?? "Xupy";
+  const name = copilot?.name ?? "Pluto";
   const alerts = q.data?.alerts ?? [];
   return (
     <SectionCard

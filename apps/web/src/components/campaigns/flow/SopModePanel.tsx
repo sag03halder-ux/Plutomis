@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "Xupy follow-ups" for one follow-up message (server: migration 103, services/follow-ups). Sits above the message editor in the
+ * "Pluto follow-ups" for one follow-up message (server: migration 103, services/follow-ups). Sits above the message editor in the
  * follow-up modal: the choice between writing the text yourself and letting the AI write it for every lead, what the AI reads, which SOP
  * documents it will use, the Goal (required), and a preview for one lead that sends nothing.
  *
@@ -126,7 +126,7 @@ export function SopModePanel({
         <ModeCard selected={!ai} onSelect={() => onMode("template")} icon={<PenLine className="size-4" aria-hidden />} title="Write it myself">
           {email ? "Every lead gets the subject and text below, with their name and company filled in." : "Every lead gets the text below, with their name and company filled in."}
         </ModeCard>
-        <ModeCard selected={ai} onSelect={() => onMode("ai_sop")} icon={<Sparkles className="size-4" aria-hidden />} title="Xupy follow-ups">
+        <ModeCard selected={ai} onSelect={() => onMode("ai_sop")} icon={<Sparkles className="size-4" aria-hidden />} title="Pluto follow-ups">
           {email ? "A different email for each lead, written by following your SOP." : "A different message for each lead, written by following your SOP."}
         </ModeCard>
       </div>

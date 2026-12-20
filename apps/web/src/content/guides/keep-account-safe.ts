@@ -11,7 +11,7 @@ export const keepAccountSafe: Guide = {
     { type: "paragraph", text: "Your LinkedIn account is valuable, and LinkedIn decides what it allows. Plutomis cannot promise that an account will never be restricted. What it can do is keep you inside limits, spread activity out and stop when something looks wrong." },
     { type: "heading", id: "built-in", text: "What Plutomis does for you" },
     { type: "list", items: [
-      "**Weekly limits per account** for connection requests, messages and InMails, each between 10 and 200. The server refuses values outside that range, for a person and for Xupy alike.",
+      "**Weekly limits per account** for connection requests, messages and InMails, each between 10 and 200. The server refuses values outside that range, for a person and for Pluto alike.",
       "**A daily number** worked out from the weekly one: weekly divided by seven, rounded down. Daily counts reset at midnight UTC.",
       "**Working days and hours** on every campaign. Campaigns only act inside them.",
       "**Small steps, not bursts.** Work runs every few minutes and stops for the day when the daily number is reached.",
@@ -41,7 +41,7 @@ export const keepAccountSafe: Guide = {
     { type: "callout", tone: "careful", title: "Do not push through a warning", text: "Reconnecting again and again, or raising limits to catch up, makes things worse. If LinkedIn restricts the account, stop and follow LinkedIn's steps." },
     { type: "faq", items: [
       { q: "Where do I see how much an account has sent?", a: "The account settings show its limits. The Today page has a Capacity today card." },
-      { q: "Will Xupy raise my limits?", a: "No. Changing limits is something only you can do, and the maximum cannot be raised from the app." },
+      { q: "Will Pluto raise my limits?", a: "No. Changing limits is something only you can do, and the maximum cannot be raised from the app." },
     ] },
     { type: "checklist", title: "Before you move on", items: [
       "My weekly limits are below the maximum.",

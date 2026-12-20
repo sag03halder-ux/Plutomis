@@ -2,9 +2,9 @@
 
 /**
  * The setup score: what a workspace needs before outreach runs well, each step with a plain reason and what is true right now, the next best step first.
- * "Do it with Xupy" either starts a Xupy request (it makes drafts and plans, never runs anything) or opens the right screen when only a person can do
+ * "Do it with Pluto" either starts a Pluto request (it makes drafts and plans, never runs anything) or opens the right screen when only a person can do
  * it (connecting accounts, inviting people). "Skip for now" hides a step for a week and never raises the score. On Today the card shows for workspaces under
- * the threshold and can be closed; in Xupy panel the full checklist is always there.
+ * the threshold and can be closed; in Pluto panel the full checklist is always there.
  */
 
 import { useState } from "react";
@@ -97,7 +97,7 @@ export function SetupScoreBlock({ variant, onNavigate }: { variant: "card" | "pa
   const q = useSetupQuery();
   const [all, setAll] = useState(variant === "panel");
   const { skip, local, close, doIt, copilot } = useSetupActions();
-  const copilotName = copilot?.name ?? "Xupy";
+  const copilotName = copilot?.name ?? "Pluto";
   const copilotOff = !!copilot?.disabled;
   const s = q.data;
 

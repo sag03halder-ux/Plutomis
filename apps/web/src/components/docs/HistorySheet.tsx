@@ -130,7 +130,7 @@ export function HistorySheet({ docId, open, onOpenChange, canEdit, flush, curren
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {formatDistanceToNow(new Date(v.created_at), { addSuffix: true })}
-                        {v.created_by_name ? ` by ${v.created_by_name}` : v.created_by_type === "agent" ? " by Xupy" : ""}
+                        {v.created_by_name ? ` by ${v.created_by_name}` : v.created_by_type === "agent" ? " by Pluto" : ""}
                       </span>
                     </button>
                     {selected === v.id && (

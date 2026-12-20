@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Xupy conversation, used by the side panel and the full page. Everything it shows comes from the store in CopilotProvider, so both views
+ * Pluto conversation, used by the side panel and the full page. Everything it shows comes from the store in CopilotProvider, so both views
  * (and a page change) share one conversation. Tool results render as typed cards; the model never sends markup.
  */
 
@@ -19,7 +19,6 @@ import { InterviewWizard } from "./InterviewWizard";
 import { QuietGroup } from "./cards/SetupFlowCards";
 import { ToolItem, groupItems, type ToolEnv } from "./chat-items";
 import { CopilotAvatar } from "./CopilotAvatar";
-import { useWorkspace } from "@/contexts/WorkspaceContext";
 import { useAiCredits } from "@/hooks/useAiCredits";
 import { CreditsChip } from "@/components/credits/CreditsChip";
 import { groupConversationsByDay, filterConversations } from "@/lib/copilot-layout";
@@ -39,9 +38,7 @@ function Avatar() {
 
 /** The assistant's face next to its messages on the full page: the newest one is alive (eyes follow the pointer, thinking while it works), older ones sit still. */
 function PageAvatar({ live, thinking }: { live: boolean; thinking: boolean }) {
-  const { name } = useCopilot();
-  const { workspaceId } = useWorkspace();
-  return <CopilotAvatar workspaceId={workspaceId} name={name} size={28} live={live} thinking={thinking} className="mt-0.5" />;
+  return <CopilotAvatar size={28} live={live} thinking={thinking} className="mt-0.5" />;
 }
 
 /**
@@ -50,7 +47,6 @@ function PageAvatar({ live, thinking }: { live: boolean; thinking: boolean }) {
  */
 export function CopilotView({ variant, onNavigate, top }: { variant: "panel" | "page"; onNavigate?: () => void; top?: React.ReactNode }) {
   const { name, chat, tab, setTab, approvals, settings, getContext, briefingUnread, contextCarried, dropCarriedContext } = useCopilot();
-  const { workspaceId } = useWorkspace();
   const isPage = variant === "page";
   const { items, busy, input, setInput, send, stop, newChat, blocked, conversations, conversationId, openConversation, removeConversation, proposals, onApply, onDismiss, actions, answers, answerQuestion } = chat;
   const toolEnv: ToolEnv = { busy, onAsk: send, proposals, onApply, onDismiss, actions, answers, onAnswer: answerQuestion, onPrefill: setInput };
@@ -139,7 +135,7 @@ export function CopilotView({ variant, onNavigate, top }: { variant: "panel" | "
               ? `${name} is paused until your credits reset${credits?.resets_at ? ` on ${new Date(credits.resets_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : ""}. ${credits?.can_buy ? "You can add more credits now." : "An owner or admin can add more credits."}`
               : `${usage ? `${usage.used} of ${usage.budget} calls used. ` : ""}${creditsOn ? "You still have credits, but this daily limit is a safety cap. " : ""}It resets at 00:00 UTC${usage ? ` (${new Date(usage.resets_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} your time)` : ""}, or an owner or admin can raise the ${creditsOn ? "limit" : "budget"}.`}
         </p>
-        <Link to={noCredits ? "/settings?tab=usage" : "/settings?tab=copilot"} onClick={onNavigate} className="mt-1 inline-block font-medium text-primary hover:underline" data-testid={noCredits ? "copilot-buy-credits" : undefined}>{noCredits ? (credits?.can_buy ? "Add credits" : "See usage") : "Open Xupy settings"}</Link>
+        <Link to={noCredits ? "/settings?tab=usage" : "/settings?tab=copilot"} onClick={onNavigate} className="mt-1 inline-block font-medium text-primary hover:underline" data-testid={noCredits ? "copilot-buy-credits" : undefined}>{noCredits ? (credits?.can_buy ? "Add credits" : "See usage") : "Open Pluto settings"}</Link>
       </div>
     </div>
   );
@@ -206,7 +202,7 @@ export function CopilotView({ variant, onNavigate, top }: { variant: "panel" | "
 
 
   /* The full page: the layout of the old Content agent chat (centered 3xl column, round suggestion chips, sticky rounded composer), now with the
-     Xupy's face next to its answers. It shares every handler above with the panel, so there is one chat implementation. */
+     Pluto's face next to its answers. It shares every handler above with the panel, so there is one chat implementation. */
   const lastAssistant = (() => { for (let i = items.length - 1; i >= 0; i--) if (items[i]!.kind === "assistant") return items[i]!.id; return null; })();
   const thinking = busy;
   const avatarGap = "sm:pl-10";
@@ -217,7 +213,7 @@ export function CopilotView({ variant, onNavigate, top }: { variant: "panel" | "
         {hasTop && top}
         {empty ? (hasTop ? null : (
           <div className="flex flex-col items-center pt-10 text-center sm:pt-16">
-            <CopilotAvatar workspaceId={workspaceId} name={name} size={88} thinking={thinking} />
+            <CopilotAvatar size={88} thinking={thinking} />
             <h2 className="mt-4 text-xl font-semibold tracking-tight">What should {name} do?</h2>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">{name} sets things up as drafts and looks after them: lead sheets, campaigns, templates, SOPs, your profile. Ask about your trends, tasks, deals, meetings or funnel. It never sends, starts or deletes anything. You press Start.</p>
             <div className="mt-6 flex max-w-xl flex-wrap justify-center gap-2">

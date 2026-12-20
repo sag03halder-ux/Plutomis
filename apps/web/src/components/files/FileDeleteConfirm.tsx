@@ -7,8 +7,8 @@ import { usageWarning } from "@/lib/message-attachments";
 import { ConfirmDelete } from "./FileDialogs";
 
 /**
- * The confirmation before a file is deleted. It also asks where the file is attached to outgoing messages (templates, campaign steps, queued emails, the pitch
- * deck) and says so. This is only a warning: the delete is never blocked, and when the usage cannot be read the plain confirmation is shown.
+ * The confirmation before a file is deleted. It also asks where the file is attached to outgoing messages (templates, campaign steps, queued emails)
+ * and says so. This is only a warning: the delete is never blocked, and when the usage cannot be read the plain confirmation is shown.
  */
 export function FileDeleteConfirm({ file, onCancel, onConfirm }: { file: WorkspaceFile | null; onCancel: () => void; onConfirm: (file: WorkspaceFile) => void }) {
   const { workspaceId } = useWorkspace();

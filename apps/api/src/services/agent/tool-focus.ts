@@ -1,5 +1,5 @@
 /**
- * Which tools the model is offered on a turn. Xupy has ~96 tools (about 21k tokens of definitions). With all of them in view a small model
+ * Which tools the model is offered on a turn. Pluto has ~96 tools (about 21k tokens of definitions). With all of them in view a small model
  * wandered: asked for a campaign it loaded a post-writing skill and listed post formulas, and asked to "set up my workspace" it only proposed the
  * Trends and Posts settings. So a request about building outreach (sheets, campaigns, templates, bots, the profile) is offered the build tools plus a
  * few always-useful reads, and a request about posts and trends is offered the content tools. When the request is not clearly one of these, or
@@ -27,8 +27,6 @@ const BUILD = new Set([
     // the campaign setup flow (XUPY_SETUP_FLOW)
     "discover_setup", "ask_choice", "list_lead_sheets", "list_templates", "list_follow_up_sops", "get_campaign_definition", "list_follow_ups", "use_ai_for_follow_up", "edit_follow_up_goal", "use_fixed_follow_up",
     "edit_follow_up_text", "edit_follow_up_timing", "attach_lead_sheet", "detach_lead_sheet", "edit_campaign_hours", "duplicate_campaign",
-    // Plutomis Recruit (dropped again for a workspace without RECRUITER_SUITE, see suite/tools-recruit.ts)
-    "list_recruit_jobs", "draft_recruit_job", "explain_candidate_fit", "suggest_candidate_search", "candidate_outreach_facts",
 ]);
 
 /** Day-to-day work with what already exists: tasks, CRM, inbox, calendar, meeting notes, docs, files and the numbers of a campaign. Read-mostly, never setup. */
@@ -40,8 +38,6 @@ const WORK = new Set([
     "search_meeting_notes", "get_meeting_note", "list_note_actions", "propose_followups",
     "list_campaigns", "get_campaign_stats", "get_funnel", "list_bot_waiting", "get_bot_draft",
     "create_doc", "append_to_doc", "suggest_doc_edit", "list_files", "read_file",
-    // Recruit agency mode: day-to-day agency work (dropped again for a workspace that is not in agency mode, see suite/tools-recruit-agency.ts)
-    "list_recruit_clients", "draft_recruit_client", "submission_note_facts", "find_hiring_companies", "placements_summary",
 ]);
 
 const CONTENT = new Set([

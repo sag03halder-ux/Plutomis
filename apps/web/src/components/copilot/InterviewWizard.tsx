@@ -88,7 +88,7 @@ function Finished({ iv, onAgain, onDelete, deleting }: { iv: Interview; onAgain:
         <div><p className="text-sm font-medium">Proposals are ready for your review</p><p className="text-sm text-muted-foreground">Nothing was applied. Each proposal below cites your own answers, and you decide what happens to it.</p></div>
       </div>
       <ul className="divide-y rounded-lg border px-4 py-3" aria-label="Proposals">
-        {p?.sop_doc && <ProposalRow title="A draft SOP" href={p.sop_doc.href} label="Open the doc">Written from your answers, word for word. Only Xupy can read it until you choose more in the doc's AI use panel.</ProposalRow>}
+        {p?.sop_doc && <ProposalRow title="A draft SOP" href={p.sop_doc.href} label="Open the doc">Written from your answers, word for word. Only Pluto can read it until you choose more in the doc's AI use panel.</ProposalRow>}
         {p?.profile_fill && (skipped(p.profile_fill) ? <ProposalRow title="Business Profile fields">{p.profile_fill.skipped}</ProposalRow> : <ProposalRow title={`${p.profile_fill.fields} Business Profile fields`} href={p.profile_fill.href}>Company, audience, how you sell and red lines. Accept, edit or dismiss each one.</ProposalRow>)}
         {p?.plan && (skipped(p.plan) ? <ProposalRow title="A starter campaign plan">{p.plan.skipped}</ProposalRow> : <ProposalRow title="A starter campaign plan" href={p.plan.href} label="Open the plan">{p.plan.steps} steps that make drafts only: a lead sheet, a campaign, the reply bot draft and a funnel. The wording is a first draft from your answers. You press Start.</ProposalRow>)}
         {p?.brain_check && (skipped(p.brain_check) ? <ProposalRow title="Brain check">{p.brain_check.skipped}</ProposalRow> : <ProposalRow title="Brain check" href={p.brain_check.href} label="See findings">{p.brain_check.open_findings} open finding{p.brain_check.open_findings === 1 ? "" : "s"}{p.brain_check.score !== null ? `, SOP health ${p.brain_check.score}` : ""}.</ProposalRow>)}
@@ -202,7 +202,7 @@ export function InterviewWizard({ onClose }: { onClose?: () => void }) {
   if (view === "review") {
     return (
       <div className="space-y-4 p-4" data-testid="interview-review">
-        <div><h2 className="text-base font-semibold">Review your answers</h2><p className="text-sm text-muted-foreground">This is everything Xupy will use. It will write a draft SOP from it and propose profile fields, a starter plan and a Brain check. Nothing is applied.</p></div>
+        <div><h2 className="text-base font-semibold">Review your answers</h2><p className="text-sm text-muted-foreground">This is everything Pluto will use. It will write a draft SOP from it and propose profile fields, a starter plan and a Brain check. Nothing is applied.</p></div>
         {missing.length > 0 && <p role="alert" className="flex items-start gap-2 rounded-md bg-warning-bg px-3 py-2 text-sm text-warning-fg"><AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />Still needed: {missing.map((m) => m.label).join("; ")}.</p>}
         <div className="space-y-3">
           {steps.map((s, i) => {

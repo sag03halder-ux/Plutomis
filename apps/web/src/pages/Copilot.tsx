@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Xupy as a full page. It is the chat of the old Content agent page (history on the left, one centered column, sticky composer) now with the
- * Xupy behind it: same conversation as the side panel (one store in CopilotProvider, one chat component), Xupy's face in the header and
+ * Pluto as a full page. It is the chat of the old Content agent page (history on the left, one centered column, sticky composer) now with the
+ * Pluto behind it: same conversation as the side panel (one store in CopilotProvider, one chat component), Pluto's face in the header and
  * next to its answers, and a Focus mode that hides the app sidebar and top bar so only the chat is on screen.
  */
 
@@ -17,7 +17,7 @@ import { PlanCard } from "@/components/copilot/PlanCard";
 import { CopilotHistory, CopilotView } from "@/components/copilot/CopilotView";
 import { CopilotSideTabs } from "@/components/copilot/CopilotSideTabs";
 import { CopilotAvatar } from "@/components/copilot/CopilotAvatar";
-import { XupyUsage } from "@/components/copilot/XupyUsage";
+import { PlutoUsage } from "@/components/copilot/PlutoUsage";
 import { useCopilot } from "@/components/copilot/CopilotProvider";
 import { usePageTitle } from "@/components/ds/page-title";
 import { Button } from "@/components/ui/button";
@@ -99,9 +99,9 @@ export default function CopilotPage() {
             </SheetContent>
           </Sheet>
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            <CopilotAvatar workspaceId={workspaceId} name={name} size={36} thinking={chat.busy} />
+            <CopilotAvatar size={36} thinking={chat.busy} />
             <h1 className="min-w-0 truncate text-base font-semibold tracking-tight">{name}</h1>
-            <XupyUsage usage={usage} variant="page" />
+            <PlutoUsage usage={usage} variant="page" />
           </div>
           <Button variant="ghost" size="icon" className="size-8 shrink-0 lg:hidden" onClick={chat.newChat} aria-label="New chat"><MessageSquarePlus /></Button>
           <div className="flex shrink-0 items-center gap-0.5">
@@ -135,7 +135,7 @@ export default function CopilotPage() {
   );
 }
 
-/** What the page reads from Xupy store, with the daily usage worked out. */
+/** What the page reads from Pluto store, with the daily usage worked out. */
 function usePageModel() {
   const c = useCopilot();
   return { ...c, usage: c.settings?.usage };

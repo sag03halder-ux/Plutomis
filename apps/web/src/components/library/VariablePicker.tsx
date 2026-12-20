@@ -5,7 +5,6 @@ import { Braces } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { PICKER_VARIABLES } from "@/lib/template-variables";
-import { useFundingSuite } from "@/hooks/useFundingSuite";
 
 interface Props {
   onInsert: (token: string) => void;
@@ -17,10 +16,8 @@ const QUICK = ["{{first_name}}", "{{company}}", "{{headline}}", "{{location}}"];
 /** Quick chips for the four variables used most, and a menu with every variable the sender replaces. Click inserts at the caret. */
 export function VariablePicker({ onInsert, disabled }: Props) {
   const [open, setOpen] = useState(false);
-  // the pitch deck link is part of the Funding suite: without it the Deck group is not offered
-  const { enabled: funding } = useFundingSuite();
-  const groups = funding ? (["Person", "Sender", "Deck"] as const) : (["Person", "Sender"] as const);
-  const heading = { Person: "About the person", Sender: "About you", Deck: "Pitch deck" } as const;
+  const groups = ["Person", "Sender"] as const;
+  const heading = { Person: "About the person", Sender: "About you" } as const;
   return (
     <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Insert a variable">
       {QUICK.map((token) => {

@@ -2,7 +2,7 @@
 
 /**
  * THE keyword list of the workspace, editable from Trends and Auto comments (and Content settings). It is one list: Auto comments reply on posts that mention
- * it, Trend monitors watch for it, Xupy reads it. Saving here changes it for all of them, so the card says so and says who uses it.
+ * it, Trend monitors watch for it, Pluto reads it. Saving here changes it for all of them, so the card says so and says who uses it.
  * Own save button (not part of a page's draft): keywords are not a setting of one account or one monitor.
  */
 

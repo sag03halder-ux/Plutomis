@@ -43,7 +43,7 @@ export function ExperimentsPanel({ overview }: { overview: Overview }) {
           <AlertDescription className="flex flex-wrap items-center gap-3">Nothing was changed. <Button variant="outline" size="sm" onClick={() => q.refetch()}>Try again</Button></AlertDescription>
         </Alert>
       ) : rows.length === 0 ? (
-        <EmptyState variant="first-use" icon={FlaskConicalIcon} title="No experiments yet" description="Pick a message template, write a second wording and see which gets more replies or acceptances. Xupy can suggest one too." action={can.can_dismiss ? { label: "New experiment", onClick: () => setCreating(true) } : undefined} />
+        <EmptyState variant="first-use" icon={FlaskConicalIcon} title="No experiments yet" description="Pick a message template, write a second wording and see which gets more replies or acceptances. Pluto can suggest one too." action={can.can_dismiss ? { label: "New experiment", onClick: () => setCreating(true) } : undefined} />
       ) : (
         <ul className="space-y-3">
           {rows.map((e) => (

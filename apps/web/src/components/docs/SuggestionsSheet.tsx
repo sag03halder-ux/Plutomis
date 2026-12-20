@@ -89,7 +89,7 @@ export function SuggestionsSheet({ docId, open, onOpenChange, canEdit, flush, on
       <SheetContent className="flex w-full flex-col gap-0 p-0 sm:max-w-xl">
         <SheetHeader className="space-y-1 border-b p-5 text-left">
           <SheetTitle>Suggestions</SheetTitle>
-          <SheetDescription>Changes Xupy or a teammate proposed. Nothing changes in the doc until you accept it.</SheetDescription>
+          <SheetDescription>Changes Pluto or a teammate proposed. Nothing changes in the doc until you accept it.</SheetDescription>
         </SheetHeader>
         <ScrollArea className="min-h-0 flex-1">
           <div className="space-y-3 p-4">
@@ -102,7 +102,7 @@ export function SuggestionsSheet({ docId, open, onOpenChange, canEdit, flush, on
                 <EmptyHeader>
                   <EmptyMedia variant="icon"><SparklesIcon /></EmptyMedia>
                   <EmptyTitle>No suggestions</EmptyTitle>
-                  <EmptyDescription>When Xupy proposes a change to this doc, it shows up here for you to review.</EmptyDescription>
+                  <EmptyDescription>When Pluto proposes a change to this doc, it shows up here for you to review.</EmptyDescription>
                 </EmptyHeader>
               </Empty>
             ) : (
@@ -122,7 +122,7 @@ export function SuggestionsSheet({ docId, open, onOpenChange, canEdit, flush, on
                       {stale && <Badge variant="secondary">Out of date</Badge>}
                     </header>
                     {stale ? (
-                      <p className="text-sm text-muted-foreground">The doc changed after this was written, so it can no longer be applied. Dismiss it, or ask Xupy to look at the doc again.</p>
+                      <p className="text-sm text-muted-foreground">The doc changed after this was written, so it can no longer be applied. Dismiss it, or ask Pluto to look at the doc again.</p>
                     ) : (
                       <Diff before={s.original_md ?? ""} after={s.proposed_md} />
                     )}

@@ -1,6 +1,6 @@
 /**
  * The approval inbox (migration 69 adds nothing: it reads what exists). One list of everything that waits for a person:
- *   plans                 Xupy plans the person has not approved or finished (their own)
+ *   plans                 Pluto plans the person has not approved or finished (their own)
  *   confirmations         confirm cards the agent staged (their own, not expired): changes to the profile, the reply bot, meeting types, deletes ...
  *   memories              memory chips waiting for a yes (their own)  - internal, may be approved in bulk
  *   meeting_actions       next actions proposed from meeting notes, on the notes the person may see - tasks, CRM notes and memories are internal

@@ -178,7 +178,7 @@ function PropertyDialog({ objectType, def, onClose, onSaved }: { objectType: Crm
             </div>
           )}
           <label className="flex items-center justify-between gap-3 rounded-lg border p-3">
-            <span className="text-sm"><span className="block font-medium">Let Xupy fill this in</span><span className="text-xs text-muted-foreground">Xupy may write values here when you ask it to.</span></span>
+            <span className="text-sm"><span className="block font-medium">Let Pluto fill this in</span><span className="text-xs text-muted-foreground">Pluto may write values here when you ask it to.</span></span>
             <Switch checked={agent} onCheckedChange={setAgent} />
           </label>
           <p className="text-xs text-muted-foreground">Properties cannot hold sensitive personal details such as health, religion, politics, family, sexual orientation or ethnicity.</p>

@@ -31,9 +31,10 @@ export const invalid = (field: string, message: string) => new BookingError(400,
 export const forbidden = (message: string) => new BookingError(403, "forbidden", message);
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Database time. Bookings keep UTC in DATETIME(3). Parameters are written as UTC strings and rows are read back by
-// re-interpreting the driver's local-time Date as the UTC wall time it came from, so the result does not depend on the
-// time zone of the Node process (production runs in UTC, where both are the identity).
+// Database time. Bookings keep UTC in DATETIME(3). Parameters are written as UTC strings. The pool in packages/db sets
+// timezone "Z", so the driver already returns a DATETIME as the exact UTC instant: read it with getTime(), never with the
+// local getters, or the result moves by the Node process's UTC offset (an hour in Berlin, and both 02:30 of an autumn
+// clock change collapse into one). Nothing here may depend on the time zone of the Node process.
 // ---------------------------------------------------------------------------------------------------------------------
 
 export function toDb(value: number | Date): string {
@@ -43,13 +44,17 @@ export function toDb(value: number | Date): string {
 
 export function fromDb(value: unknown): number {
     if (value === null || value === undefined) return NaN;
-    if (value instanceof Date) {
-        return Date.UTC(value.getFullYear(), value.getMonth(), value.getDate(), value.getHours(), value.getMinutes(), value.getSeconds(), value.getMilliseconds());
-    }
+    if (value instanceof Date) return value.getTime();
     const s = String(value);
     const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?/.exec(s);
     if (!m) return Date.parse(s);
     return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6]), Number((m[7] ?? "0").padEnd(3, "0")));
+}
+
+/** A DATE column as the calendar date it holds ("YYYY-MM-DD"). With the pool's timezone "Z" the driver returns UTC midnight. */
+export function dateFromDb(value: unknown): string {
+    if (value instanceof Date) return value.toISOString().slice(0, 10);
+    return String(value).slice(0, 10);
 }
 
 export const isoOrNull = (value: unknown): string | null => {

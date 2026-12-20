@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from "vitest";
 import Fastify from "fastify";
 
-// Xupy's chat route with AI credits: each step of a turn is one charge (chat rate for a question, build rate for a setup, continuing after the first),
+// Pluto's chat route with AI credits: each step of a turn is one charge (chat rate for a question, build rate for a setup, continuing after the first),
 // a step with no credits left stops the turn with the clear message and the `credits` flag, and a failed model call gives the last charge back.
 // Same harness as agent-route.test.ts (a real Fastify server and a real stream); the database, the model and the credits meter are faked.
 
@@ -74,7 +74,7 @@ beforeEach(() => {
 const post = (body: any) => fetch(base + "/api/v1/agent/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 const events = (body: string) => body.split("\n\n").filter((b) => b.includes("event:")).map((b) => [/event: (.*)/.exec(b)![1], JSON.parse(/data: (.*)/.exec(b)![1])] as [string, any]);
 
-describe("Xupy chat with AI credits", () => {
+describe("Pluto chat with AI credits", () => {
   it("a question is charged at the chat rate, once per model step, and the steps share one group", async () => {
     h.script = [[toolCall("t1", "get_workspace_overview", "{}")], [text("All good.")]];
     const ev = events(await (await post({ workspace_id: WS, message: "How is my day going?" })).text());

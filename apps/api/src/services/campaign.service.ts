@@ -38,7 +38,7 @@ export class CampaignService {
         this._db = _db;
     }
     async createCampaign(workspaceId, payload) {
-        // the same rules for every writer (the Campaigns API and Xupy): daily limit range, follow-up delays, working hours, name length
+        // the same rules for every writer (the Campaigns API and Pluto): daily limit range, follow-up delays, working hours, name length
         assertCampaignPayload(payload, { creating: true });
         await assertOwnEmailAccount(workspaceId, payload);
         // attached files: live files of this workspace, allowed types, count and size (no file on a connection note)

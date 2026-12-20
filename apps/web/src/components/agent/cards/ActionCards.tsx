@@ -101,7 +101,7 @@ export function ConfirmCard({ data, state, busy, onConfirm, onDecline }: { data:
   const [goal, setGoal] = useState(data.editable_goal ?? "");
   const editGoal = pending && data.editable_goal != null;
   const goalMissing = editGoal && goal.trim().length === 0;
-  const closed: Record<string, string> = { done: "Done", declined: "Not done. You said no.", expired: "Expired. Ask Xupy again.", failed: "This could not be done.", undone: "Done, then undone" };
+  const closed: Record<string, string> = { done: "Done", declined: "Not done. You said no.", expired: "Expired. Ask Pluto again.", failed: "This could not be done.", undone: "Done, then undone" };
   return (
     <Card className={cn(data.destructive && pending && "border-destructive/40")}>
       <Head tool={data.tool} title={pending || running ? data.title : data.title.replace(/[?]$/, "")} />

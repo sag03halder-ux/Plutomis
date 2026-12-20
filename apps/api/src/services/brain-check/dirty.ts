@@ -16,7 +16,7 @@ export async function markBrainDirty(workspaceId: string, docId?: string): Promi
         lastMark.set(key, now);
         if (lastMark.size > 2000) lastMark.clear();
         if (docId) {
-            // only documents the Brain reads: with an SOP role, or tagged for Xupy
+            // only documents the Brain reads: with an SOP role, or tagged for Pluto
             const hit = await queryOne(
                 `SELECT 1 AS x FROM docs d WHERE d.id = ? AND d.workspace_id = ? AND (d.doc_role IS NOT NULL OR EXISTS (SELECT 1 FROM doc_ai_jobs j WHERE j.workspace_id = d.workspace_id AND j.doc_id = d.id AND j.job = 'copilot')) LIMIT 1`,
                 [docId, workspaceId],

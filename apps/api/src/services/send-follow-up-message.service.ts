@@ -158,8 +158,6 @@ import { registerOutbound, confirmOutbound, abortOutbound } from "./bot/outbound
 import { recordLeadStage } from "./funnel/stage-events.js";
 import { isSopStep } from "../lib/sop-follow-up.js";
 import { leadContext, senderContext } from "../lib/sender-context.js";
-import { hasUnresolvedDeckLink, isDeckLinkUnavailable } from "../lib/deck-link.js";
-import { deckLinkResolver } from "./funding-raise/deck-link.service.js";
 import { markFollowUpSent, resolveFollowUpText } from "./follow-ups/sop-follow-up.service.js";
 import { describeSendProblem, hasAttachments } from "../lib/message-attachments.js";
 import { clearHold, HOLD_HOURS_CHECK, HOLD_HOURS_PROVIDER, holdStep, loadAttachmentsForSend, stepAttachments, tellHoldSummary } from "./message-attachments.service.js";
@@ -280,21 +278,14 @@ export async function sendFollowUpMessage(_db, input, log, storage) {
                 log,
                 lead: leadContext(lead),
                 account,
-                deckLink: deckLinkResolver(lead.workspace_id, lead.id, log),
             });
             log.info(`[FOLLOW_UP] Personalized message: "${finalMessage}"`);
         }
         catch (personalizeError) {
-            // {{deck_link}} with no deck (or no link for this lead): nothing is sent, the claim is freed so the step stays due, and the raw variable is never the fallback
-            if (isDeckLinkUnavailable(personalizeError)) {
-                log.warn({ lead_id, reason: personalizeError.reason }, "[FOLLOW_UP] Held: the pitch deck link is not available");
-                await releaseClaim();
-                return { success: false, skipped: true, held: true, error: personalizeError.message, lead_id };
-            }
             log.warn({ err: personalizeError }, "[FOLLOW_UP] Error personalizing message, using original");
         }
     }
-    // "Xupy follow-ups": a step the person switched to that mode is written for this lead now, after the claim above, so a retry or a
+    // "Pluto follow-ups": a step the person switched to that mode is written for this lead now, after the claim above, so a retry or a
     // second tick never gets here twice. The text is either one that passed every gate or the step's own template (`finalMessage` so far); a text
     // that could not be stored is never sent as an AI text. Only the follow-up job sets sop_mode, a manual send keeps exactly the text it was given.
     let sopRowId = null;
@@ -327,12 +318,6 @@ export async function sendFollowUpMessage(_db, input, log, storage) {
         catch (sopError) {
             log.warn?.({ err: sopError }, "[FOLLOW_UP] SOP follow-up failed, sending the template");
         }
-    }
-    // the last line of defence (a text that never went through the personaliser, or a failure above): the pitch deck variable is never sent as written
-    if (hasUnresolvedDeckLink(finalMessage)) {
-        log.warn({ lead_id }, "[FOLLOW_UP] Held: the text still has the pitch deck link variable");
-        await releaseClaim();
-        return { success: false, skipped: true, held: true, error: "The message still has the pitch deck link variable, so it was not sent.", lead_id };
     }
     let messageResult = null;
     let newChatId = null;

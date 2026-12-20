@@ -70,7 +70,7 @@ const JOB_RULES: [RegExp, AiJob][] = [
     [/\b(after (a |the )?(meeting|call)|recap|next steps)/i, "after_meeting"],
 ];
 
-/** Suggested role, and the jobs the text hints at (shown as ideas; the default stays Xupy only). Pure. */
+/** Suggested role, and the jobs the text hints at (shown as ideas; the default stays Pluto only). Pure. */
 export function suggestRoleAndJobs(title: string, markdown: string): { suggested_role: DocRole; default_jobs: AiJob[]; hinted_jobs: AiJob[] } {
     const head = `${title}\n${markdown.split("\n").filter((l) => /^#{1,3}\s/.test(l)).slice(0, 12).join("\n")}`;
     const role = ROLE_RULES.find(([re]) => re.test(title))?.[1] ?? ROLE_RULES.find(([re]) => re.test(head))?.[1] ?? IMPORT_DEFAULT_ROLE;

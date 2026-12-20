@@ -363,30 +363,5 @@
   "label": "idempotent legacy",
   "input": "{{lead company}}",
   "expected": "{{Lead Company}}"
- },
- {
-  "label": "deck link single brace",
-  "input": "Deck: {deck_link}",
-  "expected": "Deck: {{deck_link}}"
- },
- {
-  "label": "deck link spaced and cased",
-  "input": "Deck: {{ Deck Link }}",
-  "expected": "Deck: {{deck_link}}"
- },
- {
-  "label": "deck link upper snake",
-  "input": "Deck: {{DECK_LINK}}",
-  "expected": "Deck: {{deck_link}}"
- },
- {
-  "label": "deck link pitch deck words",
-  "input": "Deck: {{pitch deck link}} or {pitchDeck}",
-  "expected": "Deck: {{deck_link}} or {{deck_link}}"
- },
- {
-  "label": "deck link idempotent",
-  "input": "{{deck_link}}",
-  "expected": "{{deck_link}}"
  }
 ]

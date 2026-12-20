@@ -1,12 +1,12 @@
 /**
- * Xupy's creation and edit tools (migration 69): lead sheets, campaign drafts, templates, and proposals for the reply bot and the booking setup.
+ * Pluto's creation and edit tools (migration 69): lead sheets, campaign drafts, templates, and proposals for the reply bot and the booking setup.
  *
  * What they have in common:
  *   - every write goes through the SAME service and validator the screens use (insertLeadSheet, CampaignService with assertCampaignPayload, the
  *     Message Library service and its checks, putWorkspaceConfig, createMeetingType), so every limits registry value, range and role rule applies unchanged;
  *   - everything created is a DRAFT: a campaign is created with status draft (there is no status argument and no start tool), a lead sheet only holds its
  *     configuration (it never starts an import), a template is just text;
- *   - what is created is marked AI-created and can be undone from its ledger card; editing something Xupy did not create asks first;
+ *   - what is created is marked AI-created and can be undone from its ledger card; editing something Pluto did not create asks first;
  *   - ids come from the workspace (a foreign and a missing id are the same "not found"), sender accounts must be the caller's own, and text from records
  *     comes back inside an untrusted_data block.
  */
@@ -38,7 +38,7 @@ import { dailyLeadsEnabled } from "../../../queues/cron-daily-leads.job.js";
 import { ICP_OPTION } from "../answers.js";
 import { clip, dbOf, ToolNotFound, ToolRefused, untrusted, type PlanPreview, type SuiteCtx, type SuiteTool } from "./kit.js";
 
-const changedSince = () => new ToolRefused("That changed after Xupy's edit, so it was not undone. Change it by hand if you want it back.", "changed_since");
+const changedSince = () => new ToolRefused("That changed after Pluto's edit, so it was not undone. Change it by hand if you want it back.", "changed_since");
 export const campaigns = new CampaignService(null);
 const isRef = (v: unknown) => typeof v === "string" && STEP_REF_RE.test(v);
 export const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -57,18 +57,18 @@ export const parse = (v: unknown, fallback: any = null) => {
 // ======================================================================================================================================
 
 /**
- * The lead lists Xupy may create (owner's rule, 2026-11-15): from a LinkedIn POST link (post_engagers), from a LinkedIn people SEARCH link
+ * The lead lists Pluto may create (owner's rule, 2026-11-15): from a LinkedIn POST link (post_engagers), from a LinkedIn people SEARCH link
  * (linkedin_url_search), by syncing the account's existing connections, incoming invitations or sent connection requests, and the Daily ICP leads sheet
  * when the person asks for an ICP list. A CSV list, a classic search with filters and Sales Navigator are SELF_SERVE_SOURCES below.
  */
 export const SHEET_SOURCES = ["post_engagers", "linkedin_url_search", "existing_connections", "incoming_invitations", "sent_connection_requests", "icp_daily"] as const;
 /**
  * Lists the person makes THEMSELVES on the Lists page, for better results (owner's rule, 2026-11-15): a CSV upload, a classic LinkedIn search and a Sales
- * Navigator search, where they pick LinkedIn's own filters and see the people before importing. Xupy never creates them; if it tries, the tool says so.
+ * Navigator search, where they pick LinkedIn's own filters and see the people before importing. Pluto never creates them; if it tries, the tool says so.
  */
 export const SELF_SERVE_SOURCES = { custom_list: "a CSV upload", linkedin_search: "a LinkedIn search with filters", sales_navigator: "a Sales Navigator search" } as const;
 export const SELF_SERVE_MESSAGE = (what: string) =>
-    `Xupy does not make ${what}: the person makes it themselves on the Lists page for better results (they pick LinkedIn's own filters and see the people before importing). Tell them that, in one or two sentences, and give them the link /lists?new=true (New list). Do not create another kind of list instead unless they ask for one.`;
+    `Pluto does not make ${what}: the person makes it themselves on the Lists page for better results (they pick LinkedIn's own filters and see the people before importing). Tell them that, in one or two sentences, and give them the link /lists?new=true (New list). Do not create another kind of list instead unless they ask for one.`;
 /** Sync sources: they read the sender account's own LinkedIn network, so they take no link, keyword or import size. */
 export const SYNC_SOURCES = ["existing_connections", "incoming_invitations", "sent_connection_requests"] as const;
 const isSyncSource = (t: string) => (SYNC_SOURCES as readonly string[]).includes(t);
@@ -125,7 +125,7 @@ function checkSheetShape(a: z.infer<typeof CREATE_SHEET>, target: number) {
 
 /**
  * With the campaign setup flow on (XUPY_SETUP_FLOW): a lead sheet or campaign with the name of one that already exists is not created a second time.
- * The person named an existing record, or one clearly matches: Xupy uses it (attach_lead_sheet, update_campaign ...) instead of creating a copy.
+ * The person named an existing record, or one clearly matches: Pluto uses it (attach_lead_sheet, update_campaign ...) instead of creating a copy.
  */
 async function assertNameFree(ctx: SuiteCtx, table: "lead_sheets" | "campaigns", name: string) {
     if (!setupFlowEnabled()) return;
@@ -210,7 +210,7 @@ async function sheetPreview(a: z.infer<typeof CREATE_SHEET>, ctx: SuiteCtx): Pro
 
 export const createLeadSheetTool: SuiteTool<z.infer<typeof CREATE_SHEET>> = {
     name: "create_lead_sheet", title: "Lead sheet created", tier: "T1", effect: "draft", minRole: "member", domain: "leads",
-    description: "Create a lead list for one of the caller's own LinkedIn accounts, from ONE of: a LinkedIn post link (people who engaged with the post), a LinkedIn people search link, the account's existing connections, its incoming invitations, its sent connection requests, or (only when the person asks for an ICP list) the Daily ICP leads sheet. A CSV upload, a classic LinkedIn search with filters and Sales Navigator are NOT made by Xupy: tell the person to make those themselves on the Lists page (/lists?new=true) for better results. If the person did not give a link or say which source, ask first. It only SAVES the list: it never starts an import and never contacts anyone; a person presses Import (or Sync) on the list page. An import that would pull leads from LinkedIn is shown with its size and the sender's daily import limit.",
+    description: "Create a lead list for one of the caller's own LinkedIn accounts, from ONE of: a LinkedIn post link (people who engaged with the post), a LinkedIn people search link, the account's existing connections, its incoming invitations, its sent connection requests, or (only when the person asks for an ICP list) the Daily ICP leads sheet. A CSV upload, a classic LinkedIn search with filters and Sales Navigator are NOT made by Pluto: tell the person to make those themselves on the Lists page (/lists?new=true) for better results. If the person did not give a link or say which source, ask first. It only SAVES the list: it never starts an import and never contacts anyone; a person presses Import (or Sync) on the list page. An import that would pull leads from LinkedIn is shown with its size and the sender's daily import limit.",
     schema: CREATE_SHEET,
     // a Daily ICP leads sheet starts finding people by itself every day, so it always waits for a person, whatever the autonomy setting says
     confirm: (a, ctx) => (a.source_type === "icp_daily" ? Promise.resolve("A Daily ICP leads sheet starts finding people on its own every day, so it always waits for you to confirm it.") : askFirstReason(ctx, "leads")),
@@ -284,7 +284,7 @@ function sheetPatch(a: z.infer<typeof UPDATE_SHEET>, row: any) {
 
 export const updateLeadSheetTool: SuiteTool<z.infer<typeof UPDATE_SHEET>> = {
     name: "update_lead_sheet", title: "Lead sheet updated", tier: "T1", effect: "internal_write", minRole: "member", domain: "leads",
-    description: "Change a lead sheet's name, keywords, import size or search link. It never starts an import. A sheet Xupy did not create asks the person first; an import that is running blocks the change.",
+    description: "Change a lead sheet's name, keywords, import size or search link. It never starts an import. A sheet Pluto did not create asks the person first; an import that is running blocks the change.",
     schema: UPDATE_SHEET,
     confirm: (a, ctx) => (isRef(a.lead_sheet_id) ? null : askFirstReason(ctx, "leads", { type: "lead_sheet", id: a.lead_sheet_id })),
     pendingTitle: "Change a lead sheet: waiting for you",
@@ -326,7 +326,7 @@ const FOLLOW_UP_BASE = z.object({
     message: z.string().max(8000).transform(normaliseVariables).describe("The follow-up text; variables like {{first_name}} are checked like in the Message Library" + FOLLOW_UP_FALLBACK_NOTE),
     delay_days: z.number().int().min(0).max(FOLLOW_UP_MAX_DELAY_DAYS).describe("Days after the previous step"),
     delay_hours: z.number().int().min(0).max(23).optional(),
-    mode: z.literal("ai_sop").optional().describe('Set to "ai_sop" for Xupy follow-ups: a different message for each lead, written by following the SOP documents marked for follow-ups. Needs ai_goal and a fallback message. Leave it out for a fixed text'),
+    mode: z.literal("ai_sop").optional().describe('Set to "ai_sop" for Pluto follow-ups: a different message for each lead, written by following the SOP documents marked for follow-ups. Needs ai_goal and a fallback message. Leave it out for a fixed text'),
     ai_goal: z.string().max(AI_GOAL_MAX).optional().describe(`REQUIRED when mode is ai_sop: what THIS follow-up should achieve, specific to its step number and the campaign purpose (at most ${AI_GOAL_MAX} characters). Each step has its own goal`),
     sop_doc_ids: z.array(plainId).max(SOP_DOC_IDS_MAX).optional().describe("Only for mode ai_sop: narrow the SOP to these document ids from list_follow_up_sops. Leave out to use every document marked for follow-ups"),
     review_before_send: z.boolean().optional().describe("Only for mode ai_sop: true makes each written message wait for a person in Follow-ups to review instead of being sent"),
@@ -335,7 +335,7 @@ const aiStepRefine = (f: z.infer<typeof FOLLOW_UP_BASE>, ctx: z.RefinementCtx) =
     const ai = f.mode !== undefined || f.ai_goal !== undefined || f.sop_doc_ids !== undefined || f.review_before_send !== undefined;
     if (!ai) return;
     if (!setupFlowEnabled()) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Xupy follow-ups are not switched on for this app yet, so use a fixed text.", path: ["mode"] });
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Pluto follow-ups are not switched on for this app yet, so use a fixed text.", path: ["mode"] });
         return;
     }
     if (f.mode !== "ai_sop") ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'ai_goal, sop_doc_ids and review_before_send only apply when mode is "ai_sop".', path: ["mode"] });
@@ -420,7 +420,7 @@ export async function audienceAndSenders(ctx: SuiteCtx, sheetId: string | undefi
     return { accounts, sheet };
 }
 
-/** Checks for the "Xupy follow-ups" steps of a list of follow-ups: distinct goals, chosen SOP documents exist, and a warning when there is no SOP yet. */
+/** Checks for the "Pluto follow-ups" steps of a list of follow-ups: distinct goals, chosen SOP documents exist, and a warning when there is no SOP yet. */
 export async function aiFollowUpChecks(ctx: SuiteCtx, list: z.infer<typeof FOLLOW_UP>[]): Promise<string[]> {
     const ai = list.filter((f) => f.mode === "ai_sop");
     if (ai.length === 0) return [];
@@ -527,13 +527,13 @@ const touchesContent = (a: z.infer<typeof UPDATE_CAMPAIGN>) => a.connection_note
 const touchesAudience = (a: z.infer<typeof UPDATE_CAMPAIGN>) => a.lead_sheet_id !== undefined || a.linkedin_account_ids !== undefined;
 
 /**
- * Follow-ups are written only after the person chose HOW: "Write it myself" (fixed text) or "Written by AI from my SOP" (Xupy follow-ups). On 2026-11-16
- * Xupy wrote a whole email sequence as fixed text without asking (the question existed only in the campaign setup flow). Now any tool call that writes
+ * Follow-ups are written only after the person chose HOW: "Write it myself" (fixed text) or "Written by AI from my SOP" (Pluto follow-ups). On 2026-11-16
+ * Pluto wrote a whole email sequence as fixed text without asking (the question existed only in the campaign setup flow). Now any tool call that writes
  * follow-up steps in a chat is refused until the person answered the follow_up_mode question (ask_choice) or said it in their own words, and the steps
  * must match that answer. Approved cards (confirmed) and plan runs were checked when they were proposed; calls outside a chat (the setup interview, tests)
  * are not checked.
  */
-const SAYS_AI = /\b(written by ai|ai[- ]written|xupy follow[- ]?ups?|ai follow[- ]?ups?|from (my|the|our) sops?|ai from (my|the|our) sop)\b/i;
+const SAYS_AI = /\b(written by ai|ai[- ]written|(?:xupy|pluto) follow[- ]?ups?|ai follow[- ]?ups?|from (my|the|our) sops?|ai from (my|the|our) sop)\b/i;
 const SAYS_MYSELF = /\b(write it myself|fixed text|my own (text|words|wording)|same text|i('ll| will) write (them|it))\b/i;
 export async function assertFollowUpModeChosen(ctx: SuiteCtx, steps: { mode?: string }[] | undefined): Promise<void> {
     if (!steps?.length || !ctx.conversationId || ctx.confirmed || (ctx as any).fromPlan) return;
@@ -629,7 +629,7 @@ const runningEdit = (row: any, a: z.infer<typeof UPDATE_CAMPAIGN>) => String(row
 
 export const updateCampaignTool: SuiteTool<z.infer<typeof UPDATE_CAMPAIGN>> = {
     name: "update_campaign", title: "Campaign updated", tier: "T1", effect: "internal_write", minRole: "member", domain: "campaigns",
-    description: "Edit a campaign's name, connection note, LinkedIn follow-ups (follow_ups), EMAIL follow-ups (email_follow_ups, each with a subject; they never touch the LinkedIn ones), schedule, daily cap, audience or senders, inside the allowed ranges. When the person asks for email follow-ups, use email_follow_ups ONLY: follow_ups would replace the LinkedIn sequence. It cannot change the status: it never starts, pauses, resumes or stops a campaign. A campaign Xupy did not create asks first. Changing the messages of a RUNNING campaign always shows a Confirm card, and the audience and senders of a running campaign cannot be changed at all.",
+    description: "Edit a campaign's name, connection note, LinkedIn follow-ups (follow_ups), EMAIL follow-ups (email_follow_ups, each with a subject; they never touch the LinkedIn ones), schedule, daily cap, audience or senders, inside the allowed ranges. When the person asks for email follow-ups, use email_follow_ups ONLY: follow_ups would replace the LinkedIn sequence. It cannot change the status: it never starts, pauses, resumes or stops a campaign. A campaign Pluto did not create asks first. Changing the messages of a RUNNING campaign always shows a Confirm card, and the audience and senders of a running campaign cannot be changed at all.",
     schema: UPDATE_CAMPAIGN,
     async confirm(a, ctx) {
         if (isRef(a.campaign_id)) return null;
@@ -741,7 +741,7 @@ async function loadTemplate(ctx: SuiteCtx, id: string) {
 
 export const updateTemplateTool: SuiteTool<z.infer<typeof UPDATE_TEMPLATE>> = {
     name: "update_template", title: "Template updated", tier: "T1", effect: "internal_write", minRole: "member", domain: "templates",
-    description: "Change a message template's name, subject or text. The old text is kept in its version history, and the new text goes through the same checks as the Message Library editor. It cannot make a template the default. A template Xupy did not create asks first.",
+    description: "Change a message template's name, subject or text. The old text is kept in its version history, and the new text goes through the same checks as the Message Library editor. It cannot make a template the default. A template Pluto did not create asks first.",
     schema: UPDATE_TEMPLATE,
     confirm: (a, ctx) => (isRef(a.template_id) ? null : askFirstReason(ctx, "templates", { type: "template", id: a.template_id })),
     pendingTitle: "Change a template: waiting for you",

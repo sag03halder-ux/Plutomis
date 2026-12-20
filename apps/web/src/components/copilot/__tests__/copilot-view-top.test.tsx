@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Xupy's full page with a plan opened from the approval inbox (?plan=...): the plan sits inside the chat's own scroll area, so it is not
+// Pluto's full page with a plan opened from the approval inbox (?plan=...): the plan sits inside the chat's own scroll area, so it is not
 // squeezed into a capped box over an empty chat, and the empty chat welcome does not take the space under it.
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -26,17 +26,17 @@ beforeAll(() => {
   Element.prototype.scrollIntoView ??= () => {};
 });
 beforeEach(() => {
-  h.copilot = { name: "Xupy", chat: chat(), tab: "chat", setTab: vi.fn(), approvals: null, settings: { settings: { name: "Xupy", enabled: true }, usage: null }, getContext: () => ({ page: "other" }), briefingUnread: false, contextCarried: false, dropCarriedContext: vi.fn() };
+  h.copilot = { name: "Pluto", chat: chat(), tab: "chat", setTab: vi.fn(), approvals: null, settings: { settings: { name: "Pluto", enabled: true }, usage: null }, getContext: () => ({ page: "other" }), briefingUnread: false, contextCarried: false, dropCarriedContext: vi.fn() };
 });
 afterEach(cleanup);
 const mount = (top?: React.ReactNode) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><CopilotView variant="page" top={top} /></MemoryRouter></QueryClientProvider>);
 
-describe("Xupy page with an opened plan", () => {
+describe("Pluto page with an opened plan", () => {
   it("shows the plan inside the chat's scroll area and no empty chat welcome under it", () => {
     mount(<div data-testid="opened-plan">Plan</div>);
     const plan = screen.getByTestId("opened-plan");
     expect(screen.getByTestId("copilot-messages")).toContainElement(plan);
-    expect(screen.queryByText("What should Xupy do?")).toBeNull();
+    expect(screen.queryByText("What should Pluto do?")).toBeNull();
   });
 
   it("keeps the chat under the plan when there is one", () => {
@@ -49,6 +49,6 @@ describe("Xupy page with an opened plan", () => {
 
   it("without a plan the empty chat still shows its welcome", () => {
     mount();
-    expect(screen.getByText("What should Xupy do?")).toBeInTheDocument();
+    expect(screen.getByText("What should Pluto do?")).toBeInTheDocument();
   });
 });

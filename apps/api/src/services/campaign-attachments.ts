@@ -1,5 +1,5 @@
 /**
- * The attachments of a campaign's steps, checked at SAVE time by CampaignService (so the Campaigns API and Xupy get the same rules and the same 400
+ * The attachments of a campaign's steps, checked at SAVE time by CampaignService (so the Campaigns API and Pluto get the same rules and the same 400
  * with `violations[]`).
  *
  *   - a LinkedIn follow-up and an email follow-up keep their references in the step field `file_attachments` (see lib/message-attachments.ts);

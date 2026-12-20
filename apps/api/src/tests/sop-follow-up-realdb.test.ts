@@ -1,5 +1,5 @@
 /**
- * "Xupy follow-ups" follow-ups on a real database (migration 103), through the REAL send service, the real SOP reader (docs marked for the
+ * "Pluto follow-ups" follow-ups on a real database (migration 103), through the REAL send service, the real SOP reader (docs marked for the
  * follow_ups job), the real gates and the real audit table. Only the model and Unipile are faked.
  *
  * Skipped unless SOP_FOLLOWUP_TEST_DATABASE_URL points at a throwaway MariaDB 10.11 with the schema and migrations applied (baseline 28, then

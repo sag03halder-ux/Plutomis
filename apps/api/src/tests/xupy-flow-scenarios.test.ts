@@ -1,5 +1,5 @@
 /**
- * Named scenarios for the Xupy campaign setup flow. A SCRIPTED model (the turns a model could produce, including bad ones) drives the REAL agent loop
+ * Named scenarios for the Pluto campaign setup flow. A SCRIPTED model (the turns a model could produce, including bad ones) drives the REAL agent loop
  * (runAgentTurn: tool list, setup gate, loop guard, empty results, the end of a turn at a question card, the step limit), while the tools are answered by a
  * small simulated workspace (the `executor` of the loop), so the assertions are about what the loop and the contract guarantee:
  *   which tools were offered, which calls reached the workspace, what the model was told, what the person saw.
@@ -74,7 +74,7 @@ const MANY: State = {
     campaigns: [{ id: "c1", name: "Recruiters DE", status: "draft", leads: 0 }, { id: "c2", name: "Founders EU", status: "active", leads: 40 }, { id: "c3", name: "CFOs UK", status: "paused", leads: 12 }],
     sheets: [{ id: "s1", name: "Heads of Recruiting DE", leads: 120 }, { id: "s2", name: "Founders EU", leads: 40 }], accounts: [{ id: "a1", name: "Maya" }, { id: "a2", name: "Noah" }],
 };
-const ANSWER = 'My answers:\n- Campaign: "Recruiters DE" (id c1)\n- Lead sheet: "Heads of Recruiting DE" (id s1)\n- Follow-ups: Xupy follow-ups';
+const ANSWER = 'My answers:\n- Campaign: "Recruiters DE" (id c1)\n- Lead sheet: "Heads of Recruiting DE" (id s1)\n- Follow-ups: Pluto follow-ups';
 
 describe("scenario: 'set up the campaign' on a workspace with nothing in it (0 campaigns, 0 lead sheets)", () => {
     it("discovers first, then asks one question card, and the turn ends there: nothing was created", async () => {

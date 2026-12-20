@@ -5,11 +5,11 @@ export const KIND_LABEL: Record<MemoryKind, string> = { fact: "Fact", preference
 export const KIND_HINT: Record<MemoryKind, string> = {
   fact: "Something true about your business, like hours or pricing.",
   preference: "How you like things done, like tone or length.",
-  playbook: "A way of working Xupy should follow.",
+  playbook: "A way of working Pluto should follow.",
   person_note: "What to remember about a person or company.",
 };
 export const SCOPE_LABEL: Record<MemoryScope, string> = { workspace: "Team", user: "Just me" };
-export const SOURCE_LABEL: Record<Memory["source"], string> = { agent: "Suggested by Xupy", user: "Written by a person", import: "Imported" };
+export const SOURCE_LABEL: Record<Memory["source"], string> = { agent: "Suggested by Pluto", user: "Written by a person", import: "Imported" };
 
 export type MemoryTab = "all" | "team" | "mine" | "archived";
 export const TABS: { value: MemoryTab; label: string }[] = [
@@ -36,8 +36,8 @@ export function visibleOn(tab: MemoryTab, items: Memory[]): Memory[] {
 }
 
 export function whoCanSee(m: Pick<Memory, "scope" | "visibility">): string {
-  if (m.scope === "workspace") return "Everyone on the team sees it and Xupy uses it for everyone";
-  return m.visibility === "team" ? "Visible to the team; Xupy only uses it for you" : "Only you see it and Xupy only uses it for you";
+  if (m.scope === "workspace") return "Everyone on the team sees it and Pluto uses it for everyone";
+  return m.visibility === "team" ? "Visible to the team; Pluto only uses it for you" : "Only you see it and Pluto only uses it for you";
 }
 
 export function lastUsed(m: Pick<Memory, "last_used_at" | "use_count">, now = Date.now()): string {

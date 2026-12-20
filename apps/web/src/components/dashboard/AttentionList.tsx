@@ -81,7 +81,7 @@ export function AttentionList({ data, loading, error, onRetry }: { data?: Attent
 
   const items = data?.items ?? [];
   const { shown, hidden } = visibleAttention(items, expanded);
-  // plans, changes Xupy prepared, next actions from meetings and bot drafts wait in one inbox
+  // plans, changes Pluto prepared, next actions from meetings and bot drafts wait in one inbox
   const inbox = useCopilotOptional()?.approvals;
 
   return (

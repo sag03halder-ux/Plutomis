@@ -14,7 +14,7 @@ export type AttachmentContext = "email" | "linkedin_message" | "connection_note"
 const FILES_MAX_BYTES = LIMITS["files.max_upload_mb"].max * 1024 * 1024;
 
 export interface AttachmentRef {
-  kind: "file" | "pitch_deck";
+  kind: "file";
   file_id?: string;
   name?: string;
   mime?: string;
@@ -52,7 +52,7 @@ export function formatBytes(n: number): string {
 }
 
 export const extensionOf = (name: string) => /\.([A-Za-z0-9]{1,10})$/.exec(name.trim())?.[1]?.toLowerCase() ?? "";
-export const refKey = (r: AttachmentRef) => (r.kind === "pitch_deck" ? "deck" : `f:${r.file_id}`);
+export const refKey = (r: AttachmentRef) => `f:${r.file_id}`;
 export const totalBytes = (refs: AttachmentRef[]) => refs.reduce((sum, r) => sum + (Number(r.size_bytes) || 0), 0);
 
 /** What the types line says, for example "PDF, PPTX, DOCX, XLSX, PNG, JPG". */
@@ -78,20 +78,6 @@ export function refuseAddition(existing: AttachmentRef[], file: { name: string; 
   return null;
 }
 
-export const DECK_TOO_BIG_FOR_EMAIL = "The pitch deck is too big to attach to an email. Send a link to it instead.";
-/** A deck can be up to 20 MB, an email carries 15 MB: over the email total the deck cannot be attached to an email. */
-export const deckTooBigForEmail = (deckSize: number, channel: AttachmentChannel, limits: AttachmentLimits = DEFAULT_LIMITS) => channel === "email" && deckSize > channelMb("email", limits) * 1024 * 1024;
-
-/** Adds a pitch deck only when it fits (its type is checked on the server: a deck is a PDF or a PPTX). The deck's size comes from the server's config. */
-export function refuseDeck(existing: AttachmentRef[], deckSize: number, channel: AttachmentChannel, limits: AttachmentLimits = DEFAULT_LIMITS): string | null {
-  if (existing.some((r) => r.kind === "pitch_deck")) return "The pitch deck is already attached.";
-  if (existing.length >= limits.max_files) return `You can attach up to ${limits.max_files} files to one message.`;
-  if (deckTooBigForEmail(deckSize, channel, limits)) return DECK_TOO_BIG_FOR_EMAIL;
-  const total = totalBytes(existing) + deckSize;
-  if (total > channelMb(channel, limits) * 1024 * 1024) return `With the pitch deck the files add up to ${formatBytes(total)}. ${channel === "email" ? "An email" : "A LinkedIn message"} can carry ${channelMb(channel, limits)} MB in total.`;
-  return null;
-}
-
 /** A template's attachments as a step can take them: kept only up to the count, never for a type that cannot carry files. */
 export function attachmentsFromTemplate(templateType: string | null | undefined, refs: AttachmentRef[] | null | undefined, limits: AttachmentLimits = DEFAULT_LIMITS): AttachmentRef[] {
   if (templateType === "connection_request" || templateType === "inmail") return [];
@@ -107,7 +93,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  * The warning shown when a file is deleted: where it is attached, in plain words. Null when nothing uses it. Deleting is never blocked; the messages that
  * use the file are held (not sent without it) until another file is attached.
  */
-export function usageWarning(u: { templates: number; campaign_steps: number; queued_emails: number; is_pitch_deck: boolean; deck_messages: number } | null | undefined): string | null {
+export function usageWarning(u: { templates: number; campaign_steps: number; queued_emails: number } | null | undefined): string | null {
   if (!u) return null;
   const parts: string[] = [];
   const templates = u.templates;
@@ -116,5 +102,5 @@ export function usageWarning(u: { templates: number; campaign_steps: number; que
   if (u.queued_emails > 0) parts.push(plural(u.queued_emails, "email waiting to be sent", "emails waiting to be sent"));
   if (parts.length === 0) return null;
   const list = parts.length === 1 ? parts[0]! : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-  return `Used by ${list}. Those messages will be held until you attach another file.${u.is_pitch_deck ? " This is your pitch deck." : ""}`;
+  return `Used by ${list}. Those messages will be held until you attach another file.`;
 }

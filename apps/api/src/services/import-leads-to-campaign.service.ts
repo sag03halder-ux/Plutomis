@@ -138,6 +138,7 @@ export async function importLeadsToCampaign(_db, input, log) {
     const { items: newProfiles, skipped: duplicatesSkipped } = filterByLeadSheetProfileDedup(profiles, existingProfileIds, (p) => getProfileIdFromProfile(p));
     const newLeads = newProfiles.map((profile) => extractLeadData(profile, campaign_id ?? null, resolvedLeadSheetId ?? "", workspaceId ?? ""));
     let importedCount = 0;
+    let newTotal = null;
     const batchSize = 50;
     const appwriteLeads = [];
     if (newLeads.length > 0) {
@@ -206,15 +207,21 @@ export async function importLeadsToCampaign(_db, input, log) {
                 }
             }
         }
+        // RELATIVE update: two imports into one campaign at once each add their own count to what the database holds NOW. (A total computed from the row read before the
+        // inserts is a lost update: 25 concurrent enrolments left total_leads at 7.) The new total is read back, so the Appwrite copy gets the real one.
         const startingCount = isLeadSheet
             ? Number(targetEntity.lead_count) || 0
             : Number(targetEntity.total_leads) || 0;
-        const newTotal = startingCount + importedCount;
+        newTotal = startingCount + importedCount;
         if (isLeadSheet && lead_sheet_id) {
-            await execute("UPDATE lead_sheets SET lead_count = ?, updated_at = ? WHERE id = ?", [newTotal, new Date(), lead_sheet_id]);
+            await execute("UPDATE lead_sheets SET lead_count = COALESCE(lead_count, 0) + ?, updated_at = ? WHERE id = ?", [importedCount, new Date(), lead_sheet_id]);
+            const now = await queryOne("SELECT lead_count AS n FROM lead_sheets WHERE id = ?", [lead_sheet_id]);
+            if (now) newTotal = Number(now.n) || 0;
         }
         else if (campaign_id) {
-            await execute("UPDATE campaigns SET total_leads = ?, updated_at = ? WHERE id = ?", [newTotal, new Date(), campaign_id]);
+            await execute("UPDATE campaigns SET total_leads = COALESCE(total_leads, 0) + ?, updated_at = ? WHERE id = ?", [importedCount, new Date(), campaign_id]);
+            const now = await queryOne("SELECT total_leads AS n FROM campaigns WHERE id = ?", [campaign_id]);
+            if (now) newTotal = Number(now.n) || 0;
         }
         // Sync to Appwrite (dual-write)
         if (appwriteLeads.length > 0 && resolvedLeadSheetId) {
@@ -227,9 +234,9 @@ export async function importLeadsToCampaign(_db, input, log) {
             await syncCampaignToAppwrite({ campaign_id, total_leads: newTotal }, log);
         }
     }
-    const totalEntityLeads = isLeadSheet
+    const totalEntityLeads = newTotal ?? (isLeadSheet
         ? (Number(targetEntity.lead_count) || 0) + importedCount
-        : (Number(targetEntity.total_leads) || 0) + importedCount;
+        : (Number(targetEntity.total_leads) || 0) + importedCount);
     return {
         success: true,
         imported: importedCount,

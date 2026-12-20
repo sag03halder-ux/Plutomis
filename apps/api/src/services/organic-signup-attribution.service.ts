@@ -2,7 +2,7 @@ import { execute } from "@plutomis/db";
 
 const dayInSeconds = 86400;
 
-/** The app's production addresses that may send an organic signup (the website hands sign-ups to app.plutomis.com; app.plutomis.com still serves old links). */
+/** The app addresses (APP_URL) that may send an organic signup. */
 const ORIGINS = new Set((process.env.APP_URL || "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean));
 export const isOrganicAttributionOrigin = (origin: unknown) => typeof origin === "string" && ORIGINS.has(origin);
 const pathShape = /^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?$/;

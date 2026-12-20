@@ -24,7 +24,6 @@ import { runCronCleanupMetricsJob, CRON_CLEANUP_METRICS_JOB, } from "./cron-clea
 import { runCronCleanupCampaignsJob, CRON_CLEANUP_CAMPAIGNS_JOB, } from "./cron-cleanup-campaigns.job.js";
 import { runCronRecalculateScoresJob, CRON_RECALCULATE_SCORES_JOB, } from "./cron-recalculate-scores.job.js";
 import { runCronDailyLeadsJob, CRON_DAILY_LEADS_JOB } from "./cron-daily-leads.job.js";
-import { runCronCareerAlertsJob, CRON_CAREER_ALERTS_JOB } from "./cron-career-alerts.job.js";
 import { runCronJobTitlesJob, CRON_JOB_TITLES_JOB } from "./cron-job-titles.job.js";
 import { runCronCleanupNotificationsJob, CRON_CLEANUP_NOTIFICATIONS_JOB, } from "./cron-cleanup-notifications.job.js";
 import { runCronCleanupOAuthTokensJob, CRON_CLEANUP_OAUTH_TOKENS_JOB } from "./cron-cleanup-oauth-tokens.job.js";
@@ -110,13 +109,10 @@ export function startQueueWorkers(fastify) {
                 { fastify },
             ),
             [CRON_DAILY_LEADS_JOB]: () => runCronDailyLeadsJob(fastify.db, fastify.log),
-            // Career suite (migration 130): new-job alerts; a no-op unless CAREERS_SUITE is on
-            [CRON_CAREER_ALERTS_JOB]: () => runCronCareerAlertsJob(fastify.db, fastify.log),
             [CRON_JOB_TITLES_JOB]: () => runCronJobTitlesJob(fastify.db, fastify.log),
             [CRON_VIEW_CONNECTED_PROFILES_JOB]: () => runCronViewConnectedProfilesJob(fastify.db, null, fastify.log),
             [CRON_INITIALIZE_LEADS_JOB]: () => runCronInitializeLeadsJob(fastify.db, null, fastify.log),
             [CRON_COMMENT_POSTS_JOB]: () => runCronCommentPostsJob(fastify.db, fastify.queues.actionComment, fastify.log),
-            [CRON_PROCESS_AI_REPLIES_JOB]: () => runCronProcessAIRepliesJob(fastify.db, null, fastify.log),
             [CRON_ACCEPT_INVITATIONS_JOB]: () => runCronAcceptInvitationsJob(fastify.db, null, fastify.log),
             [CRON_FEED_AUTOMATION_JOB]: () => runCronFeedAutomationJob(fastify.db, fastify.queues.actionFeedAuto, fastify.log),
             [CRON_HANDLE_EMAIL_LEADS_JOB]: () => runCronHandleEmailLeadsJob(fastify.db, null, fastify.log, fastify.queues.emailSend),

@@ -37,7 +37,7 @@ export const ROLE_HINT: Record<DocRole, string> = {
 
 export const JOB_LABEL: Record<AiJob, string> = {
   outreach_replies: "Outreach replies", booking: "Booking", content_creation: "Content creation", comment_engagement: "Comment engagement",
-  lead_finding: "Lead finding", follow_ups: "Follow-ups", after_meeting: "After a meeting", meeting_notes: "Meeting notes", campaign_builder: "Campaign builder", copilot: "Xupy",
+  lead_finding: "Lead finding", follow_ups: "Follow-ups", after_meeting: "After a meeting", meeting_notes: "Meeting notes", campaign_builder: "Campaign builder", copilot: "Pluto",
 };
 
 export const JOB_HINT: Record<AiJob, string> = {

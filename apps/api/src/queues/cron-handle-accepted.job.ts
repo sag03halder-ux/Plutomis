@@ -9,8 +9,6 @@ import { ACTION_SEND_FOLLOW_UP } from "./action-constants.js";
 import { applyCronDelay } from "../lib/cron-delay.js";
 import { isSopStep } from "../lib/sop-follow-up.js";
 import { leadContext, senderContext } from "../lib/sender-context.js";
-import { isDeckLinkUnavailable } from "../lib/deck-link.js";
-import { deckLinkResolver } from "../services/funding-raise/deck-link.service.js";
 import { expireStaleReviews, leadsWaitingForRetry, NOT_HELD_SQL } from "../services/follow-ups/review.service.js";
 import { hasAttachments } from "../lib/message-attachments.js";
 import { activeHolds, holdStep, HoldSummaries, precheckAttachments } from "../services/message-attachments.service.js";
@@ -182,38 +180,13 @@ export async function runCronHandleAcceptedJob(db, actionQueue, log, options) {
             continue;
         ready.sort((a, b) => b.overdueMs - a.overdueMs);
         // lead and sender built from the real columns: handing over the raw row (and no account) made {{company}} and every {{Sender ...}} token empty.
-        // A step that uses {{deck_link}} for a workspace with no deck (or when the lead's link cannot be made) is HELD: nothing is enqueued for that lead, its step
-        // stays due (the next tick tries again, as it does for a SOP step that is waiting) and the next lead of this account is looked at instead.
-        let pick: any = null;
-        let message = "";
-        let pickResolver: any = null;
-        for (const candidate of ready as any[]) {
-            // a dry run makes no link (it would write a row): a stand-in keeps the text readable
-            const deckLink: any = dryRun ? async () => "http://localhost/deck/dry-run" : deckLinkResolver(candidate.campaign.workspace_id, candidate.lead.id, log);
-            try {
-                message = await personalizeLeadMessage({
-                    template: candidate.nextFollowUp.message || "",
-                    lead: leadContext(candidate.lead),
-                    account: senderContext(account),
-                    deckLink,
-                    log,
-                });
-                pick = candidate;
-                pickResolver = deckLink;
-                break;
-            }
-            catch (err: any) {
-                if (!isDeckLinkUnavailable(err))
-                    throw err;
-                log?.warn({ lead_id: candidate.lead.id, campaign_id: candidate.campaign.id, reason: err.reason }, "[CRON_HANDLE_ACCEPTED] Follow-up held: the pitch deck link is not available");
-                (results.details as any[]).push({ lead_id: candidate.lead.id, campaign_id: candidate.campaign.id, followup_index: candidate.nextIndex + 1, action: "held_deck_link", reason: err.reason });
-            }
-        }
-        if (!pick)
-            continue;
-        // the workspace is at its active link cap: this lead got the one shared workspace link (info logged by the resolver)
-        if (pickResolver?.shared)
-            (results.details as any[]).push({ lead_id: pick.lead.id, campaign_id: pick.campaign.id, followup_index: pick.nextIndex + 1, action: "deck_link_shared" });
+        const pick: any = ready[0];
+        const message = await personalizeLeadMessage({
+            template: pick.nextFollowUp.message || "",
+            lead: leadContext(pick.lead),
+            account: senderContext(account),
+            log,
+        });
         if (dryRun) {
             results.details.push({
                 lead_id: pick.lead.id,
@@ -232,7 +205,7 @@ export async function runCronHandleAcceptedJob(db, actionQueue, log, options) {
                 message_index: pick.nextIndex,
                 campaign_id: pick.campaign.id,
                 workspace_id: pick.campaign.workspace_id,
-                // "Xupy follow-ups": the sender writes this lead's text at send time; `message` stays the step's own template (the fallback)
+                // "Pluto follow-ups": the sender writes this lead's text at send time; `message` stays the step's own template (the fallback)
                 ...(isSopStep(pick.nextFollowUp) ? { sop_mode: true } : {}),
             }, {
                 jobId: `follow-up-${pick.lead.id}-${pick.nextIndex}-${Date.now()}`,

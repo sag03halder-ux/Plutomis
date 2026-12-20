@@ -1,16 +1,13 @@
 "use client";
 
 /**
- * Xupy's face: a blobatar seeded from the workspace and Xupy's name, so it is the same every time for a workspace. The library loads
- * in its own chunk; until it arrives a plain circle of the same size holds the place, so nothing flashes empty or shifts. With "reduce motion" on,
- * the face is still and does not follow the pointer.
+ * Pluto's face in the app: the website's Pluto (PlutoBall, lib/pluto) on the website's blue sky, the same for every workspace. It is an inline SVG,
+ * so it is there on the first paint. With "reduce motion" on, the face is still and does not follow the pointer.
  */
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { copilotAvatarSeed } from "@/lib/copilot-avatar";
-
-const CopilotBlobatar = lazy(() => import("./CopilotBlobatar"));
+import { PlutoBall } from "./PlutoBall";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -28,18 +25,11 @@ export function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-export function AvatarPlaceholder({ size, className }: { size: number; className?: string }) {
-  return <span aria-hidden data-testid="copilot-avatar-placeholder" className={cn("block shrink-0 rounded-full bg-[#95e1ff]", className)} style={{ width: size, height: size }} />;
-}
-
-export function CopilotAvatar({ workspaceId, name, size = 48, thinking = false, live = true, className }: { workspaceId: string | null | undefined; name: string; size?: number; thinking?: boolean; live?: boolean; className?: string }) {
+export function CopilotAvatar({ size = 48, thinking = false, live = true, className }: { size?: number; thinking?: boolean; live?: boolean; className?: string }) {
   const reduced = usePrefersReducedMotion();
-  const seed = copilotAvatarSeed(workspaceId, name);
   return (
-    <span data-testid="copilot-avatar" data-motion={reduced ? "reduced" : live ? "live" : "still"} data-seed={seed} data-thinking={thinking && !reduced ? "true" : undefined} className={cn("relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-full", className)} style={{ width: size, height: size }}>
-      <Suspense fallback={<AvatarPlaceholder size={size} />}>
-        <CopilotBlobatar seed={seed} size={size} still={reduced || !live} thinking={thinking} />
-      </Suspense>
+    <span data-testid="copilot-avatar" data-motion={reduced ? "reduced" : live ? "live" : "still"} data-thinking={thinking && !reduced ? "true" : undefined} className={cn("pluto-sky relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-full", className)} style={{ width: size, height: size }}>
+      <PlutoBall className="size-full" still={reduced || !live} thinking={thinking} />
     </span>
   );
 }

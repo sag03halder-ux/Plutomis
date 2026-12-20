@@ -16,8 +16,8 @@ export const AGENT_BUILD_MODEL = process.env.AGENT_BUILD_OPENAI_MODEL || "gpt-5.
 export const AGENT_BUILD_MAX_TOKENS = 8000;
 
 /**
- * Xupy talks to any OpenAI-compatible chat API. By default it is OpenAI (OPENAI_API_KEY, OPENAI_BASE_URL). To use another provider for the
- * Xupy only, set AGENT_API_KEY and AGENT_BASE_URL (for Mistral: https://api.mistral.ai/v1) together with AGENT_OPENAI_MODEL and
+ * Pluto talks to any OpenAI-compatible chat API. By default it is OpenAI (OPENAI_API_KEY, OPENAI_BASE_URL). To use another provider for the
+ * Pluto only, set AGENT_API_KEY and AGENT_BASE_URL (for Mistral: https://api.mistral.ai/v1) together with AGENT_OPENAI_MODEL and
  * AGENT_BUILD_OPENAI_MODEL; every other feature keeps its own settings.
  */
 export function agentEndpoint() {

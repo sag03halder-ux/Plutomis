@@ -1,7 +1,7 @@
 /**
- * Helpers shared by Xupy's creation, edit and analysis tools (tools-copilot-*.ts).
+ * Helpers shared by Pluto's creation, edit and analysis tools (tools-copilot-*.ts).
  *   - the plan step reference "@step:N" (a later step uses what an earlier step created)
- *   - the mode of a domain (ask first or suggest) and "was this created by Xupy"
+ *   - the mode of a domain (ask first or suggest) and "was this created by Pluto"
  *   - the sender accounts a person may use (their own, active, in this workspace)
  *   - the effect of a LinkedIn import on the sender's daily import limit
  */
@@ -18,7 +18,7 @@ export const plainId = z.string().min(1).max(64).regex(/^[A-Za-z0-9_-]{1,64}$/, 
 
 export const db = (ctx: SuiteCtx) => dbOf(ctx) as unknown as Db;
 
-/** Why an edit must wait for a Confirm card, or null when Xupy may do it now (it is undoable from the ledger card). */
+/** Why an edit must wait for a Confirm card, or null when Pluto may do it now (it is undoable from the ledger card). */
 export async function askFirstReason(ctx: SuiteCtx, domain: CopilotDomain, target?: { type: string; id: string }): Promise<string | null> {
     const s = await loadSettings(db(ctx), ctx.workspaceId);
     if (s.modes[domain] === "ask") return `${s.name} is set to ask first for ${COPILOT_DOMAIN_LABELS[domain].toLowerCase()}.`;
@@ -45,7 +45,7 @@ export const accountRef = z.string().trim().min(1).max(120);
 /**
  * Resolves each reference to one of the caller's own connected accounts in this workspace. A reference may be the app's account id, the
  * LinkedIn account id (what the connection screen shows) or the account's name (case does not matter; it must be unique). The people
- * typing to Xupy do not know internal ids, and Xupy had no way to list them, so asking for an id was a dead end.
+ * typing to Pluto do not know internal ids, and Pluto had no way to list them, so asking for an id was a dead end.
  */
 export async function ownedAccounts(ctx: SuiteCtx, refs: string[]): Promise<SenderAccount[]> {
     const unique = [...new Set(refs.map((r) => String(r).trim()))].filter(Boolean);
@@ -69,7 +69,7 @@ export async function ownedAccounts(ctx: SuiteCtx, refs: string[]): Promise<Send
     return resolved.map((r) => ({ id: r.id, account_name: r.account_name, is_premium: !!r.is_premium, status: r.status ?? null, daily_import_limit: r.daily_import_limit == null ? null : Number(r.daily_import_limit), leads_imported_today: r.leads_imported_today == null ? null : Number(r.leads_imported_today) }));
 }
 
-/** What an import of `target` leads from LinkedIn means for the sender: shown in the plan and on the card, never started by Xupy. */
+/** What an import of `target` leads from LinkedIn means for the sender: shown in the plan and on the card, never started by Pluto. */
 export function importEffect(accounts: SenderAccount[], target: number): { line: string; days: number | null } {
     const limits = accounts.map((a) => a.daily_import_limit).filter((n): n is number => typeof n === "number" && n > 0);
     const perDay = limits.reduce((a, b) => a + b, 0);

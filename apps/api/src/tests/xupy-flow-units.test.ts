@@ -1,5 +1,5 @@
 /**
- * Unit tests for the Xupy campaign setup flow (feature flag XUPY_SETUP_FLOW): the flag, the tool list with the flag off and on, the setup gate, the loop
+ * Unit tests for the Pluto campaign setup flow (feature flag XUPY_SETUP_FLOW): the flag, the tool list with the flag off and on, the setup gate, the loop
  * guard, the pure follow-up functions (AI mode, mandatory goal), the typed UI blocks, the validated answers and the shape of every new tool.
  * No database, no model.
  */
@@ -53,7 +53,7 @@ describe("the feature flag", () => {
         expect(buildSystemPrompt(new Date("2026-01-01"))).not.toContain("CAMPAIGN SETUP FLOW");
         const on = buildSystemPrompt(new Date("2026-01-01"), undefined, { setupFlow: true });
         expect(on).toContain("CAMPAIGN SETUP FLOW");
-        expect(on).toContain("XUPY FOLLOW-UPS");
+        expect(on).toContain("PLUTO FOLLOW-UPS");
         expect(on).not.toMatch(/\u2014/); // no em dash in anything the model is told to imitate
     });
     it("with the flag ON the whole list is offered and the follow-up schema has the AI keys with goal described as mandatory", () => {
@@ -285,7 +285,7 @@ describe("withAiMode, withGoal, withFixedText (pure)", () => {
         expect(viewStep(ai[1]!, 1)).toMatchObject({ position: 2, mode: "ai_sop", goal: "Offer a short call", delay_days: 3, review_before_send: true, needs_goal: false });
         expect(viewStep(ai[0]!, 0)).toMatchObject({ mode: "template", goal: null, needs_goal: false });
         expect(viewStep({ mode: "ai_sop", message: "x" }, 0).needs_goal).toBe(true);
-        expect(aiStepLines(ai)).toEqual([{ label: "Follow-up 2", value: "Xupy follow-ups. Goal: Offer a short call. Waits for your review before it is sent." }]);
+        expect(aiStepLines(ai)).toEqual([{ label: "Follow-up 2", value: "Pluto follow-ups. Goal: Offer a short call. Waits for your review before it is sent." }]);
     });
 });
 
