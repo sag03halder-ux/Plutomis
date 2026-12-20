@@ -1,6 +1,6 @@
 /**
- * Xupy's golden scenarios as a stored fixture list (migration 72). The same kind of cases as tests/copilot-eval.test.ts, but small and runnable from the AI
- * quality view by an admin, against a scripted model (fake, free) or the real model (within Xupy's daily call budget).
+ * Pluto's golden scenarios as a stored fixture list (migration 72). The same kind of cases as tests/copilot-eval.test.ts, but small and runnable from the AI
+ * quality view by an admin, against a scripted model (fake, free) or the real model (within Pluto's daily call budget).
  *
  * A run is SAFE by construction: each scenario makes ONE model call with the tools the person's role is offered, and the tool calls the model asks for are only
  * RECORDED, never executed. The checks look at what the model offered and asked for first, and at its words:

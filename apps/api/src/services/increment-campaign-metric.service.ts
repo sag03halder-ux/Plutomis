@@ -63,6 +63,8 @@ interface IncrementInput {
     date?: string;            // YYYY-MM-DD UTC; defaults to today
     increment_by?: number;    // default 1
     account_id?: string;      // optional — for the per-account write
+    /** the account's counter was already taken atomically by the caller (lib/linkedin-budget.ts): write the campaign's rows only */
+    skip_account?: boolean;
 }
 
 interface IncrementResult {
@@ -234,6 +236,8 @@ export async function incrementCampaignMetric(
         }
         liveCampaignTouched(input.campaign_id, input.metric_name); // Live Activity, opt in (no-op unless LIVE_ACTIVITIES_ENABLED)
     } // if (campaign_id)
+
+    if (input.skip_account) accountId = undefined; // taken already by the caller's reservation
 
     // ---------- write 3: linkedin_accounts.daily_metrics (per-account JSON counter) ----------
     // v1 lines 217-330. Only fires if accountId resolves.

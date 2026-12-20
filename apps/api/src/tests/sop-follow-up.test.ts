@@ -1,5 +1,5 @@
 /**
- * "Xupy follow-ups" follow-ups, the pure parts (lib/sop-follow-up.ts): the step settings, the prompt, the reading of the reply,
+ * "Pluto follow-ups" follow-ups, the pure parts (lib/sop-follow-up.ts): the step settings, the prompt, the reading of the reply,
  * fact grounding and every gate. The model is never called here: replies are written by hand.
  */
 import { describe, expect, it } from "vitest";

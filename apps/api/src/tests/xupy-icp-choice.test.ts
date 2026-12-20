@@ -1,7 +1,7 @@
 /**
- * "Build a new one from my ICP" on Xupy's lead sheet question is the Daily ICP leads sheet whenever that feature is on.
+ * "Build a new one from my ICP" on Pluto's lead sheet question is the Daily ICP leads sheet whenever that feature is on.
  *
- * 2026-11-15: a person asked Xupy to "build the ICP lead list", picked "Build a new one from my ICP", and Xupy built a one-time LinkedIn search sheet.
+ * 2026-11-15: a person asked Pluto to "build the ICP lead list", picked "Build a new one from my ICP", and Pluto built a one-time LinkedIn search sheet.
  * The option read "Nothing is imported until you press Import" (a LinkedIn search sheet's wording) and the answer reached the model as "build a new one
  * from my ICP", so the model guessed. Now: the option and the answer name Daily ICP leads, the prompt says what an ICP list is, and create_lead_sheet
  * refuses any other source type while that choice is the person's latest message.
@@ -18,7 +18,7 @@ let saved: string | undefined;
 beforeEach(() => { saved = process.env.DAILY_LEADS_ENABLED; });
 afterEach(() => { if (saved === undefined) delete process.env.DAILY_LEADS_ENABLED; else process.env.DAILY_LEADS_ENABLED = saved; });
 
-describe("the answer Xupy receives for 'from my ICP'", () => {
+describe("the answer Pluto receives for 'from my ICP'", () => {
     it("with Daily ICP leads on, it names the Daily ICP leads sheet and how to create it", async () => {
         process.env.DAILY_LEADS_ENABLED = "true";
         const out = await resolveAnswers(db as any, who, [{ topic: "lead_sheet", id: "__icp__" } as any]);
@@ -27,7 +27,7 @@ describe("the answer Xupy receives for 'from my ICP'", () => {
         expect(out.text).toContain("not a LinkedIn search sheet");
         expect(out.answers[0].label).toBe("Daily ICP leads from my ICP");
     });
-    it("with Daily ICP leads off, it says no ICP list can be built and what to ask for instead (Xupy makes no keyword search sheets)", async () => {
+    it("with Daily ICP leads off, it says no ICP list can be built and what to ask for instead (Pluto makes no keyword search sheets)", async () => {
         delete process.env.DAILY_LEADS_ENABLED;
         expect(icpChoiceLine().line).toBe("- Lead sheet: a new one from my ICP (Daily ICP leads is not switched on: ask for a post link, a search link, or my connections, invitations or sent requests)");
         expect(icpChoiceLine().label).toBe("Build a new one from my ICP");
@@ -85,7 +85,7 @@ describe("create_lead_sheet honours the 'from my ICP' choice", () => {
     });
 });
 
-describe("the lead lists Xupy may create (owner's rule, 2026-11-15)", () => {
+describe("the lead lists Pluto may create (owner's rule, 2026-11-15)", () => {
     it("are a post link, a search link (LinkedIn or Sales Navigator), the three sync sources and the Daily ICP sheet: never a keyword search or a CSV list", async () => {
         const { SHEET_SOURCES, SYNC_SOURCES, SELF_SERVE_SOURCES, SELF_SERVE_MESSAGE } = await import("../services/agent/suite/tools-copilot-build.js");
         expect([...SHEET_SOURCES].sort()).toEqual(["existing_connections", "icp_daily", "incoming_invitations", "linkedin_url_search", "post_engagers", "sent_connection_requests"]);

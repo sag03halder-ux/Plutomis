@@ -58,7 +58,7 @@ export const LIMITS = {
     default: 10,
   },
   // Per-campaign cap on sends per day, stored on the campaign (campaigns.daily_limit). The campaign service validates it for every writer,
-  // the Campaigns API and Xupy alike. The sender accounts keep their own, lower, daily and weekly limits above it.
+  // the Campaigns API and Pluto alike. The sender accounts keep their own, lower, daily and weekly limits above it.
   "campaign.daily_limit": {
     key: "campaign.daily_limit",
     unit: "sends per day for one campaign",

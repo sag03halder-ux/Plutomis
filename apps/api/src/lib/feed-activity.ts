@@ -2,7 +2,8 @@
  * Engagement (feed automation) activity: the vocabulary, how a job result becomes a log entry, and how the status strip is derived.
  * Pure functions, no database. Comments post automatically; there is no approval or pending state anywhere in this module.
  */
-import { effectiveDaily, effectiveFeedDailyLimit, getDailyMetric } from "./daily-metrics.js";
+import { effectiveFeedDailyLimit, getDailyMetric } from "./daily-metrics.js";
+import { commentCapOf } from "./linkedin-budget.js";
 import { isWithinWorkingHours } from "./working-hours.js";
 
 export const FEED_OUTCOMES = ["posted", "skipped", "failed"] as const;
@@ -136,8 +137,8 @@ export function deriveFeedStatus(settings: any, account: any | null, now: Date =
     let budgetRemaining: number | null = null;
     let accountCapReached = false;
     if (account) {
-        const cap = effectiveDaily(account, "message", { warn: () => {} });
-        const used = getDailyMetric(account.daily_metrics, "messages_sent") + getDailyMetric(account.daily_metrics, "feed_comments");
+        const cap = commentCapOf(account);
+        const used = getDailyMetric(account.daily_metrics, "feed_comments");
         budgetRemaining = Math.max(0, cap - used);
         accountCapReached = used >= cap;
     }

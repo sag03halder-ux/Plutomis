@@ -1,5 +1,5 @@
 /**
- * Real-database checks for the Xupy campaign flow tools (feature flag XUPY_SETUP_FLOW): the read tools, the question card, the AI-SOP follow-up tools
+ * Real-database checks for the Pluto campaign flow tools (feature flag XUPY_SETUP_FLOW): the read tools, the question card, the AI-SOP follow-up tools
  * with a mandatory goal, the focused edit tools, tenancy, roles and Undo, all through the real services and the real pipeline (confirm cards included).
  *
  * Skipped unless XFLOW_TEST_DATABASE_URL points at a throwaway MariaDB 10.11 with the schema and every migration applied (recipe in the PR description).
@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, it } from "vitest";
 
 const URL_ = process.env.XFLOW_TEST_DATABASE_URL;
 
-describe.skipIf(!URL_)("Xupy campaign flow on a real database", () => {
+describe.skipIf(!URL_)("Pluto campaign flow on a real database", () => {
 let execute: any, query: any, queryOne: any, closePool: any;
 let suite: any, answers: any;
 
@@ -60,7 +60,7 @@ beforeAll(async () => {
     sheetA = await sheet(WS1, "Heads of Recruiting DE", 120);
     sheetB = await sheet(WS1, "Founders EU", 40);
     sheetOther = await sheet(WS2, "Their private sheet", 9);
-    // a campaign made the way Xupy makes one, with two fixed follow-ups
+    // a campaign made the way Pluto makes one, with two fixed follow-ups
     const made = await run("create_campaign_draft", {
         name: "Recruiters DE", lead_sheet_id: sheetA, linkedin_account_ids: ["Maya Sender"], connection_note: "Hi {{first_name}}, I would like to connect.", schedule: SCHEDULE,
         follow_ups: [{ message: "Thanks for connecting, {{first_name}}.", delay_days: 1 }, { message: "A short follow-up for {{first_name}}.", delay_days: 3 }],
@@ -152,7 +152,7 @@ describe("ask_choice builds options from the person's own records", () => {
             assert.equal(q.options.at(-1).label, "Daily ICP leads from my ICP");
             assert.match(q.options.at(-1).detail, /every day at companies hiring/);
         }
-        // without it there is no ICP sheet to build (Xupy makes no keyword search sheets), so no "from my ICP" option is offered
+        // without it there is no ICP sheet to build (Pluto makes no keyword search sheets), so no "from my ICP" option is offered
         else assert.equal(q.options.some((o: any) => o.id === "__icp__"), false);
         assert.equal(JSON.stringify(out.ui).includes("Their private sheet"), false);
     });
@@ -174,7 +174,7 @@ describe("ask_choice builds options from the person's own records", () => {
         const ok = await answers.resolveAnswers({ query, queryOne }, who, [{ topic: "campaign", id: campA }, { topic: "lead_sheet", id: "__icp__" }, { topic: "sender", id: accMember }, { topic: "follow_up_mode", id: "ai_sop" }]);
         assert.match(ok.text, /^My answers:\n- Campaign: "Recruiters DE" \(id /);
         assert.match(ok.text, /- Lead sheet: (build a new Daily ICP leads sheet from my ICP|a new one from my ICP \(Daily ICP leads is not switched on)/);
-        assert.match(ok.text, /- Follow-ups: Written by AI from my SOP \(Xupy follow-ups/);
+        assert.match(ok.text, /- Follow-ups: Written by AI from my SOP \(Pluto follow-ups/);
         for (const bad of [{ topic: "campaign", id: campOther }, { topic: "lead_sheet", id: sheetOther }, { topic: "sender", id: accOther }, { topic: "sender", id: accTeammate }, { topic: "campaign", id: "made-up" }, { topic: "follow_up_mode", id: "other" }]) {
             await assert.rejects(() => answers.resolveAnswers({ query, queryOne }, who, [bad]), { code: "bad_choice" }, JSON.stringify(bad));
         }
@@ -200,8 +200,8 @@ describe("no duplicate creation (setup flow on)", () => {
     });
 });
 
-describe("Xupy follow-ups, with a mandatory goal", () => {
-    it("with no SOP document it refuses with no_sop and tells Xupy what to offer (and writes nothing)", async () => {
+describe("Pluto follow-ups, with a mandatory goal", () => {
+    it("with no SOP document it refuses with no_sop and tells Pluto what to offer (and writes nothing)", async () => {
         const before = await row(campA);
         const out = await run("use_ai_for_follow_up", { campaign_id: campA, position: 1, goal: "Thank them for connecting and ask what they work on" }, member);
         assert.equal(out.result.ok, false);
@@ -209,7 +209,7 @@ describe("Xupy follow-ups, with a mandatory goal", () => {
         assert.match(out.result.error, /import_sop_from_text/);
         assert.equal((await row(campA)).follow_up_messages, before.follow_up_messages);
     });
-    it("Xupy can save an SOP and mark it for follow-ups (the existing tools), and list_follow_up_sops then shows it", async () => {
+    it("Pluto can save an SOP and mark it for follow-ups (the existing tools), and list_follow_up_sops then shows it", async () => {
         const imp = await run("import_sop_from_text", { title: "Follow-up SOP", text: "Tone: warm, short. Never pitch in the first message. Always mention one thing from their profile. Offer a 15 minute call in the last message." }, member);
         assert.equal(imp.result.ok, true, JSON.stringify(imp.result));
         docId = imp.result.doc_id;
@@ -387,7 +387,7 @@ describe("focused edits", () => {
         assert.deepEqual([s[0].delay, s[0].delay_hours, s[0].message], [4, 6, "one {{first_name}}"]);
         for (const bad of [{ delay_days: 400 }, { delay_days: -1 }, { delay_days: 1, delay_hours: 24 }]) assert.equal((await run("edit_follow_up_timing", { campaign_id: id, position: 1, ...bad }, member)).result.ok, false, JSON.stringify(bad));
     });
-    it("a campaign Xupy did not create asks first (Confirm card), and a viewer gets no write tool", async () => {
+    it("a campaign Pluto did not create asks first (Confirm card), and a viewer gets no write tool", async () => {
         const id = crypto.randomUUID();
         await execute(`INSERT INTO campaigns (id, workspace_id, name, status, follow_up_messages, linkedin_account_ids, created_at, updated_at) VALUES (?, ?, 'By hand', 'draft', ?, '[]', NOW(3), NOW(3))`, [id, WS1, JSON.stringify([{ message: "hi {{first_name}}", delay: 1 }])]);
         const out = await run("edit_follow_up_timing", { campaign_id: id, position: 1, delay_days: 2 }, member);
@@ -447,7 +447,7 @@ describe("focused edits", () => {
         }
         assert.equal(Number((await row(id)).daily_limit), 20, "a refused change writes nothing");
     });
-    it("a bad range is refused BEFORE a Confirm card is shown, also for a campaign Xupy did not create", async () => {
+    it("a bad range is refused BEFORE a Confirm card is shown, also for a campaign Pluto did not create", async () => {
         const id = crypto.randomUUID();
         await execute(`INSERT INTO campaigns (id, workspace_id, name, status, follow_up_messages, linkedin_account_ids, created_at, updated_at) VALUES (?, ?, 'By hand 2', 'draft', '[]', '[]', NOW(3), NOW(3))`, [id, WS1]);
         const bad = await run("edit_campaign_hours", { campaign_id: id, schedule: SCHEDULE, daily_limit: 100000 }, member);

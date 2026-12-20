@@ -147,7 +147,7 @@ describe("POST /api/v1/posts/images and post attachments", () => {
     it("releases the claim when R2 refuses the upload", async () => {
         state.r2Status = 500;
         const res = await upload({ data_base64: PNG.toString("base64"), content_type: "image/png" });
-        expect(res.statusCode).toBe(502);
+        expect(res.statusCode).toBe(503);
         expect(state.objects).toEqual([]);
     });
     it("a post accepts images uploaded to its workspace and refuses another workspace's", async () => {

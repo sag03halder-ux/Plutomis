@@ -1,5 +1,5 @@
 /**
- * The proactive Xupy's pure rules (migration 71): briefing periods and cadence, ranking and caps, the model text check, alert rules with honest sample sizes and
+ * The proactive Pluto's pure rules (migration 71): briefing periods and cadence, ranking and caps, the model text check, alert rules with honest sample sizes and
  * the cooldown, the setup score (every item true and false), the interview (validation, the secret guard, proposals that cite the answers), and the capability guard
  * over the new tools and over every step kind of the launch plan.
  */

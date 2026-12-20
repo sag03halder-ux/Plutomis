@@ -1,5 +1,5 @@
 /**
- * /api/v1/copilot/... the proactive Xupy (migration 71). The workspace comes from x-workspace-id (verified by the guard); the role is the verified one.
+ * /api/v1/copilot/... the proactive Pluto (migration 71). The workspace comes from x-workspace-id (verified by the guard); the role is the verified one.
  * Errors are `{ success:false, error:{ code, message } }`; validation errors add `violations[]`. A briefing and an interview can only be read by the person
  * they are for: a foreign or missing id is the same 404. Nothing here sends a message, starts a campaign or changes a limit.
  *
@@ -79,7 +79,7 @@ const proactiveRoutes = async (fastify: any) => {
                 if (err.status === 400 && violations) return reply.code(400).send(violationBody(violations));
                 return reply.code(err.status).send({ success: false, error: { code: err.code, message: err.message } });
             }
-            if (migrationMissing(err)) return reply.code(503).send({ success: false, error: { code: "migration_missing", message: "The proactive Xupy needs database migration 71." } });
+            if (migrationMissing(err)) return reply.code(503).send({ success: false, error: { code: "migration_missing", message: "The proactive Pluto needs database migration 71." } });
             throw err;
         }
     };

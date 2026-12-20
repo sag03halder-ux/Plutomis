@@ -36,7 +36,7 @@ beforeEach(() => {
     });
     mocks.queryOne.mockReset().mockImplementation(async (sql: string, params: any[] = []) => {
         seen.push({ sql, params });
-        // the proactive Xupy's own alert queries (aliased tables) are tested in proactive-realdb.test.ts: here they find nothing
+        // the proactive Pluto's own alert queries (aliased tables) are tested in proactive-realdb.test.ts: here they find nothing
         if (/FROM (leads|bookings) [lb] /.test(sql) || sql.includes("FROM lead_stage_events")) return { n: 0, oldest: null };
         if (sql.includes("FROM bot_drafts")) return { n: 3, oldest: new Date("2026-10-30T10:00:00Z") };
         if (sql.includes("FROM leads")) return { n: 2, oldest: new Date("2026-10-31T10:00:00Z") };

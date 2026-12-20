@@ -1,9 +1,9 @@
 /**
- * "Xupy follow-ups" for Xupy (pure functions, no I/O): how a stored follow-up step is read, switched to AI mode with a goal, given a
+ * "Pluto follow-ups" for Pluto (pure functions, no I/O): how a stored follow-up step is read, switched to AI mode with a goal, given a
  * new goal, or switched back to a fixed text. The stored fields are the ones the campaign editor writes (see lib/sop-follow-up.ts):
  *   mode "ai_sop" | absent, ai_goal, sop_doc_ids, review_before_send, and `message` (+ `subject` for email) as the FALLBACK text of an AI step.
  *
- * The goal is MANDATORY for an AI step. Xupy writes a specific goal for every step; the person can edit it on the card before confirming.
+ * The goal is MANDATORY for an AI step. Pluto writes a specific goal for every step; the person can edit it on the card before confirming.
  * (The campaign API gets the same rule on the server in the follow-up editor work; these tools always send a goal, so both agree.)
  */
 import { AI_GOAL_MAX, SOP_DOC_IDS_MAX } from "../../../lib/sop-follow-up.js";
@@ -101,7 +101,7 @@ export function withAiMode(list: StoredStep[], position: number, a: AiModeInput,
 /** A new goal for a step that is already in AI mode. A fixed-text step is refused: switch it with use_ai_for_follow_up first. */
 export function withGoal(list: StoredStep[], position: number, goal: string): StoredStep[] {
     const index = indexOfPosition(list, position, false);
-    if (!isAiStep(list[index])) throw new StepProblem(`Follow-up ${position} is a fixed text, so it has no goal. Use use_ai_for_follow_up to make it a Xupy follow-up with a goal.`, "not_ai");
+    if (!isAiStep(list[index])) throw new StepProblem(`Follow-up ${position} is a fixed text, so it has no goal. Use use_ai_for_follow_up to make it a Pluto follow-up with a goal.`, "not_ai");
     const problem = goalProblem(goal, otherGoals(list, index));
     if (problem) throw new StepProblem(problem, "goal");
     const next = list.map((s) => ({ ...s }));
@@ -156,7 +156,7 @@ export function distinctGoalsProblem(list: { mode?: string; ai_goal?: string }[]
     return null;
 }
 
-/** Plain lines about the AI steps of a list, for a confirmation card or a plan step: "Follow-up 2 (after 3 days): Xupy follow-ups. Goal: ..." */
+/** Plain lines about the AI steps of a list, for a confirmation card or a plan step: "Follow-up 2 (after 3 days): Pluto follow-ups. Goal: ..." */
 export function aiStepLines(list: StoredStep[]): { label: string; value: string }[] {
-    return list.flatMap((s, i) => (isAiStep(s) ? [{ label: `Follow-up ${i + 1}`, value: `Xupy follow-ups. Goal: ${goalOf(s) || "(none)"}${s.review_before_send === true ? ". Waits for your review before it is sent." : ""}` }] : []));
+    return list.flatMap((s, i) => (isAiStep(s) ? [{ label: `Follow-up ${i + 1}`, value: `Pluto follow-ups. Goal: ${goalOf(s) || "(none)"}${s.review_before_send === true ? ". Waits for your review before it is sent." : ""}` }] : []));
 }

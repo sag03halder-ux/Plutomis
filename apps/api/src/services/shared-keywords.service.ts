@@ -1,6 +1,6 @@
 /**
  * THE keyword list of a workspace. Read by every engine and page that matches on keywords: Feed Automation (Engagement), the Trend monitors,
- * the Content Automation setup, the setup score, the Brain Check and Xupy.
+ * the Content Automation setup, the setup score, the Brain Check and Pluto.
  *
  * Source of truth: the Business Profile keywords (`business_keywords`), because the rest of the app already treats the profile as the
  * source of truth (services/business-profile/legacy-sync.ts, "PRECEDENCE") and it keeps the version history and the "who changed it".

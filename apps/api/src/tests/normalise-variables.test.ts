@@ -1,7 +1,7 @@
 /**
  * Variables in message text ({{first_name}}): AI written text arrives as {{ first_name }}, {firstName}, {{First Name}}, {{your_name}} and so on.
  * normaliseVariables turns every spelling it knows into the one form the editor draws as a pill and the sender fills in. This file proves the
- * rewrite (a shared case table, also run by the web app's own copy), that Xupy's tools and the sender use it, and what it must never touch.
+ * rewrite (a shared case table, also run by the web app's own copy), that Pluto's tools and the sender use it, and what it must never touch.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
@@ -66,7 +66,7 @@ describe("the sender fills in every spelling (send time)", () => {
     });
 });
 
-describe("Xupy's tools normalise AI written text before it is checked and stored", () => {
+describe("Pluto's tools normalise AI written text before it is checked and stored", () => {
     it("follow-up messages and the connection note of a new campaign draft", () => {
         const a: any = createCampaignDraftTool.schema.parse({
             name: "N", linkedin_account_ids: ["acc"], connection_note: "Hi {{ firstName }}", schedule: { days: ["monday"], from: "09:00", to: "17:00", timezone: "UTC" },

@@ -1,5 +1,5 @@
 /**
- * The proactive Xupy's tools (migration 71). Reads: get_briefing, get_setup_score, list_alerts. Drafts and proposals: begin_interview, save_interview_answer,
+ * The proactive Pluto's tools (migration 71). Reads: get_briefing, get_setup_score, list_alerts. Drafts and proposals: begin_interview, save_interview_answer,
  * finish_interview (proposals only: nothing is applied), plan_outreach_in_a_box (stores a DRAFT plan that a person approves). None of them sends, starts, steps or
  * schedules anything, and none changes a limit or a rule. Text that came from the workspace (campaign names, replies) comes back inside an untrusted_data block.
  */
@@ -131,7 +131,7 @@ export const saveInterviewAnswerTool: SuiteTool<z.infer<typeof ANSWER>> = {
 const FINISH = z.object({ interview_id: plainId }).strict();
 export const finishInterviewTool: SuiteTool<z.infer<typeof FINISH>> = {
     name: "finish_interview", title: "Proposals from your interview", tier: "T1", effect: "draft", minRole: "member", domain: "docs",
-    description: "Finish the setup interview and make PROPOSALS from the answers: a draft SOP doc (readable by Xupy only until the person chooses), Business Profile fields for the review screen (each citing the person's own answer), a starter plan waiting for approval, and a Brain check. Nothing is applied. Say the proposals are waiting for their review.",
+    description: "Finish the setup interview and make PROPOSALS from the answers: a draft SOP doc (readable by Pluto only until the person chooses), Business Profile fields for the review screen (each citing the person's own answer), a starter plan waiting for approval, and a Brain check. Nothing is applied. Say the proposals are waiting for their review.",
     schema: FINISH,
     confirm: (_a, ctx) => askFirstReason(ctx, "docs"),
     pendingTitle: "Proposals from your interview: waiting for you",

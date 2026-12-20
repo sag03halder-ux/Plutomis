@@ -81,7 +81,7 @@ export async function resolveAnswers(db: Db, who: { workspaceId: string; userId:
             lines.push(`- Sender account: "${label}" (id ${row.id})`);
         } else {
             if (c.id !== "template" && c.id !== "ai_sop") throw new ChoiceError("Pick Write it myself or Written by AI from my SOP.");
-            label = c.id === "ai_sop" ? "Written by AI from my SOP (Xupy follow-ups, mode ai_sop on every step)" : "Write it myself (fixed text, no mode on any step)";
+            label = c.id === "ai_sop" ? "Written by AI from my SOP (Pluto follow-ups, mode ai_sop on every step)" : "Write it myself (fixed text, no mode on any step)";
             lines.push(`- Follow-ups: ${label}`);
         }
         answers.push({ topic: c.topic, id: c.id, label });

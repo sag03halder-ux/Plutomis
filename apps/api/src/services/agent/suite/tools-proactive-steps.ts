@@ -76,7 +76,7 @@ export const addIcpSegmentTool: SuiteTool<z.infer<typeof ADD_SEGMENT>> = {
         for (const [k, v] of Object.entries(fields)) if (k !== "name" && v !== undefined) seg[k] = Array.isArray(v) ? normalizeList(v) : v;
         let out;
         try {
-            out = await applyProposedChanges(realDb, profileCtx(ctx), { segments: [seg as any], base_revision: before.revision || undefined, reason: reason ?? "Added by Xupy" } as any);
+            out = await applyProposedChanges(realDb, profileCtx(ctx), { segments: [seg as any], base_revision: before.revision || undefined, reason: reason ?? "Added by Pluto" } as any);
         } catch (err: any) {
             if (err instanceof ProfileError) {
                 if (err.status === 409) throw new ToolRefused("The business profile changed after this was proposed, so nothing was added. Ask again.", "stale");
@@ -140,7 +140,7 @@ export const saveCampaignFunnelTool: SuiteTool<z.infer<typeof SAVE_FUNNEL>> = {
         let saved;
         try {
             const definition = definitionSchema.parse({ steps: FUNNEL_STEPS.map((s) => ({ ...s })), scope: { campaign_id: a.campaign_id } });
-            saved = await createFunnel(crmCtx(ctx), { name: a.name, description: "Made by Xupy for one campaign", definition, visibility: "private" }, "Created by Xupy");
+            saved = await createFunnel(crmCtx(ctx), { name: a.name, description: "Made by Pluto for one campaign", definition, visibility: "private" }, "Created by Pluto");
         } catch (err: any) {
             if (err instanceof CrmError) throw new ToolRefused(err.message, err.code);
             if (err?.issues) throw new ToolRefused(err.issues.slice(0, 2).map((i: any) => i.message).join("; "), "invalid");
@@ -181,15 +181,15 @@ export const checkSetupAgainstSopsTool: SuiteTool<z.infer<typeof NONE>> = {
 };
 
 export const PROACTIVE_UNDO_HANDLERS: Record<string, (ctx: SuiteCtx, plan: Record<string, any>) => Promise<void>> = {
-    /** Takes back exactly the segment Xupy added, and only while nobody changed the profile after it. */
+    /** Takes back exactly the segment Pluto added, and only while nobody changed the profile after it. */
     async segment_remove(ctx, p) {
         const now = await loadProfile(realDb, ctx.workspaceId);
         if (!now.segments.some((x) => x.id === p.segment_id)) return;
-        if (Number(now.revision) !== Number(p.expect_revision)) throw new ToolRefused("The business profile changed after Xupy added the segment, so it was not removed. Remove it by hand if you want it gone.", "changed_since");
+        if (Number(now.revision) !== Number(p.expect_revision)) throw new ToolRefused("The business profile changed after Pluto added the segment, so it was not removed. Remove it by hand if you want it gone.", "changed_since");
         try {
-            await deleteSegment(realDb, profileCtx(ctx), p.segment_id, { revision: Number(p.expect_revision), note: "Undo: segment added by Xupy" });
+            await deleteSegment(realDb, profileCtx(ctx), p.segment_id, { revision: Number(p.expect_revision), note: "Undo: segment added by Pluto" });
         } catch (err: any) {
-            if (err instanceof ProfileError && err.status === 409) throw new ToolRefused("The business profile changed after Xupy added the segment, so it was not removed.", "changed_since");
+            if (err instanceof ProfileError && err.status === 409) throw new ToolRefused("The business profile changed after Pluto added the segment, so it was not removed.", "changed_since");
             throw err;
         }
     },
@@ -197,7 +197,7 @@ export const PROACTIVE_UNDO_HANDLERS: Record<string, (ctx: SuiteCtx, plan: Recor
         const c = crmCtx(ctx);
         const now = await getFunnel(c, p.funnel_id).catch(() => null);
         if (!now) return;
-        if (Number(now.version) !== Number(p.expect_version)) throw new ToolRefused("That funnel changed after Xupy saved it, so it was not removed. Archive it by hand if you want it gone.", "changed_since");
+        if (Number(now.version) !== Number(p.expect_version)) throw new ToolRefused("That funnel changed after Pluto saved it, so it was not removed. Archive it by hand if you want it gone.", "changed_since");
         await setArchived(c, p.funnel_id, true);
     },
 };

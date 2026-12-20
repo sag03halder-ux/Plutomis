@@ -75,7 +75,7 @@ export function liveMeetingChanged(row: MeetingRow, type: string, log?: Log, now
     }
 }
 
-// ---- Xupy plans -------------------------------------------------------------------------------------------------------------------
+// ---- Pluto plans -------------------------------------------------------------------------------------------------------------------
 
 type PlanDb = { queryOne: (sql: string, p?: any[]) => Promise<any>; query?: (sql: string, p?: any[]) => Promise<any> };
 

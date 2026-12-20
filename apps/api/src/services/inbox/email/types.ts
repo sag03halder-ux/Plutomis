@@ -34,6 +34,8 @@ export type NormalizedEmail = {
     /** set when the source knows the folder: "sent" marks an outbound message */
     folder?: "inbox" | "sent" | "other";
     attachments: NormalizedAttachment[];
+    /** an automatic answer (out of office, vacation, "auto:" subject, Auto-Submitted header): stored, but not a person's reply */
+    autoReply?: boolean;
 };
 
 /** A file to attach to an outgoing email: the bytes were read from the Files store at send time. */
@@ -55,6 +57,8 @@ export type OutgoingEmail = {
     replyToProviderId?: string | null;
     /** files read from the Files store at send time (SMTP: nodemailer attachments; Unipile: multipart `attachments` parts) */
     attachments?: OutgoingAttachment[];
+    /** extra headers (List-Unsubscribe, List-Unsubscribe-Post); Unipile: sent as `custom_headers` */
+    headers?: Record<string, string>;
 };
 
 export type FetchOptions = { since: Date; limit: number };

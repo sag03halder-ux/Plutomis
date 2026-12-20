@@ -1,10 +1,10 @@
 /**
- * Briefings of the proactive Xupy (migration 71): "Today I would do these 5 things" and, weekly, "the three things to change".
+ * Briefings of the proactive Pluto (migration 71): "Today I would do these 5 things" and, weekly, "the three things to change".
  *
  * The selection is DETERMINISTIC. Candidates come from data already in the app (the Needs you list, pending approvals, Brain check findings, the playbooks' suggested next steps, funnel improvements, replies waiting, meetings without outcome, accounts with problems, the next setup step, and the alerts),
  * seen through the person's own role: a member never gets a hidden person's reply, only their own meetings and accounts and no Brain check. They are ranked
  * (lib/proactive.ts) and capped (5 a day, 3 a week); each item has a deep link and the number that is the evidence. An optional model step may only REWORD the
- * summary, inside Xupy daily call budget; with the model off, unavailable or the budget used up, a plain template is used. No email, no message to a lead.
+ * summary, inside Pluto daily call budget; with the model off, unavailable or the budget used up, a plain template is used. No email, no message to a lead.
  *
  * One briefing per person and period: the unique key (workspace, user, kind, period) makes the cron idempotent, and opening Today asks for the same row.
  */

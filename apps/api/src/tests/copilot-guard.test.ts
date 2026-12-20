@@ -1,6 +1,6 @@
 /**
- * The capability guard of Xupy (plan docs/agentic/14, section 0): there is NO tool for sending, starting, pausing, stopping, posting, deleting,
- * connecting accounts, billing, limits or impersonation, and every write Xupy makes goes through the same validators the screens use.
+ * The capability guard of Pluto (plan docs/agentic/14, section 0): there is NO tool for sending, starting, pausing, stopping, posting, deleting,
+ * connecting accounts, billing, limits or impersonation, and every write Pluto makes goes through the same validators the screens use.
  */
 import { describe, expect, it, vi } from "vitest";
 
@@ -61,13 +61,13 @@ describe("the registry has no forbidden capability", () => {
     const campaignDefs = (TOOL_DEFS as any[]).filter((d) => ["create_campaign_draft", "update_campaign"].includes(d.function.name));
     for (const d of campaignDefs) expect(Object.keys(d.function.parameters.properties)).not.toContain("status");
   });
-  it("Xupy's write tools all name their domain (so the Ask first / Suggest setting applies) and none takes an identity key", () => {
+  it("Pluto's write tools all name their domain (so the Ask first / Suggest setting applies) and none takes an identity key", () => {
     const writes = ["create_lead_sheet", "update_lead_sheet", "create_campaign_draft", "update_campaign", "create_template", "update_template", "propose_bot_config", "propose_booking_setup", "create_doc", "append_to_doc"];
     for (const n of writes) expect(SUITE_TOOLS.find((t) => t.name === n)!.domain, n).toBeTruthy();
   });
 });
 
-describe("every Xupy write goes through the validator the screens use", () => {
+describe("every Pluto write goes through the validator the screens use", () => {
   const spec = LIMITS["campaign.daily_limit"];
   it("the registry holds the campaign daily limit range", () => {
     expect([spec.min, spec.max]).toEqual([1, 100]);
@@ -80,7 +80,7 @@ describe("every Xupy write goes through the validator the screens use", () => {
     for (const bad of [0, -1, 101, 1.5, "20", NaN]) expect(validateCampaignPayload({ name: "x", dailyLimit: bad }).length, String(bad)).toBe(1);
     for (const good of [1, 25, 100, null, undefined]) expect(validateCampaignPayload({ name: "x", dailyLimit: good }), String(good)).toEqual([]);
   });
-  it("CampaignService, the one service both the Campaigns API and Xupy call, refuses it before writing anything", async () => {
+  it("CampaignService, the one service both the Campaigns API and Pluto call, refuses it before writing anything", async () => {
     const svc = new CampaignService(null);
     await expect(svc.createCampaign("ws", { name: "x", dailyLimit: 500 })).rejects.toBeInstanceOf(CampaignValidationError);
     await expect(svc.updateCampaign("ws", "c1", { dailyLimit: 500 })).rejects.toMatchObject({ status: 400, violations: [expect.objectContaining({ key: "campaign.daily_limit" })] });

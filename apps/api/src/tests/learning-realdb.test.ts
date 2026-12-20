@@ -3,7 +3,7 @@
  * outcomes and coverage gaps (redacted, aggregated, thresholds), proposal generation with a fake model (injection text inside signals, replies that try to
  * output ids, prices and links, unknown handles, sub-threshold signals), accept and dismiss and stale flows through the existing services with the ledger and
  * Undo, the 30 day suppression, roles and tenancy, experiments (assignment, honest statistics, nothing sent, adoption as a proposal), the quality summary on
- * seeded data, Xupy scenarios, the HTTP routes with the real workspace guard, the agent tools, the Today row and the weekly sweep.
+ * seeded data, Pluto scenarios, the HTTP routes with the real workspace guard, the agent tools, the Today row and the weekly sweep.
  *
  * Run with TZ=UTC. Skipped unless LEARNING_TEST_DATABASE_URL points at a throwaway MariaDB 10.11 with the schema and migrations applied (baseline 27, file 28 by
  * hand, then 29 to 72). It writes rows into workspaces named ln-ws-a and ln-ws-b: never point it at a real database. The model is a fake: no network.
@@ -719,7 +719,7 @@ describe.skipIf(!URL_)("The learning loop on a real database", () => {
     });
 
     // ---------------------------------------------------------------------------------------------------------------
-    describe("Xupy scenarios run by an admin", () => {
+    describe("Pluto scenarios run by an admin", () => {
         it("the scripted run passes every scenario, is stored, and only admins can start it", async () => {
             await rejects(GOLD.runGolden(member, { mode: "fake" }), 403);
             const run = await GOLD.runGolden(admin, { mode: "fake" });

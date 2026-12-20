@@ -55,18 +55,14 @@ export async function updateEmailAccountSettings(_db, input, log) {
         }
     }
     if (input.from_name !== undefined) {
-        sets.push("from_name = ?");
-        vals.push(input.from_name);
+        // email_accounts has no from_name column (writing it made the whole update fail with a 500): the display name is `name`.
         // The list shows `name`, which "Display name" in the settings dialog is meant to change.
         if (input.from_name.trim()) {
             sets.push("name = ?");
             vals.push(input.from_name.trim());
         }
     }
-    if (input.from_email !== undefined) {
-        sets.push("from_email = ?");
-        vals.push(input.from_email);
-    }
+    // from_email has no column either (same 500): ignored.
     if (input.daily_limit !== undefined) {
         sets.push("daily_limit = ?");
         vals.push(input.daily_limit);

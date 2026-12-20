@@ -1,17 +1,17 @@
 /**
- * Constants and pure rules of Xupy (migration 69): the name, the modes per domain, the daily budget range and the page context it is given.
+ * Constants and pure rules of Pluto (migration 69): the name, the modes per domain, the daily budget range and the page context it is given.
  * Shared by the settings service, the chat route, the prompt and the tests. Nothing here touches the database.
  */
 import { ENTITY_TYPES } from "@plutomis/shared-constants";
 
-export const COPILOT_DEFAULT_NAME = "Xupy";
+export const COPILOT_DEFAULT_NAME = "Pluto";
 export const COPILOT_NAME_MAX = 24;
 /** letters, digits, spaces and a few separators: the name is placed in prompts and headers, so it never carries markup or control characters */
 export const COPILOT_NAME_RE = /^[\p{L}\p{N} _.'-]+$/u;
 
 export const COPILOT_BUDGET = { min: 20, max: 5000, default: 300 } as const;
 
-/** The domains Xupy edits in. Each has a mode: ask (every edit waits for a Confirm card) or suggest (default). */
+/** The domains Pluto edits in. Each has a mode: ask (every edit waits for a Confirm card) or suggest (default). */
 export const COPILOT_DOMAINS = ["leads", "campaigns", "templates", "docs", "bot_booking", "setup"] as const;
 export type CopilotDomain = (typeof COPILOT_DOMAINS)[number];
 export const COPILOT_MODES = ["ask", "suggest"] as const;
@@ -26,7 +26,7 @@ export type CopilotSettings = {
     daily_call_budget: number;
     modes: Record<CopilotDomain, CopilotMode>;
     ai_marking: boolean;
-    /** "Efficient mode" (migration 107): Xupy sends the model fewer tokens per step. Off by default; the server can still switch it off for everyone (AGENT_TOKEN_DIET=off). */
+    /** "Efficient mode" (migration 107): Pluto sends the model fewer tokens per step. Off by default; the server can still switch it off for everyone (AGENT_TOKEN_DIET=off). */
     efficient_mode: boolean;
     revision: number;
     exists: boolean;
@@ -59,7 +59,7 @@ export function parseModes(raw: unknown): Record<CopilotDomain, CopilotMode> {
 
 // ---- page context ---------------------------------------------------------------------------------------------------------------------
 
-/** The screens Xupy can be told it is on. A closed list: a page name is never free text. */
+/** The screens Pluto can be told it is on. A closed list: a page name is never free text. */
 export const PAGE_NAMES = [
     "dashboard", "campaigns", "campaign", "lead_sheets", "lead_sheet", "people", "lead", "templates", "docs", "doc", "bot", "booking", "calendar", "funnel", "tasks", "messages",
     "meeting_notes", "settings", "business_profile", "content_automation", "posts", "files", "copilot", "other",
@@ -71,7 +71,7 @@ export type PageContext = { page: PageName; entity_type?: string | null; entity_
 
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
-/** Cleans a context from the browser. Anything that is not on the closed lists is dropped (Xupy is simply not told). */
+/** Cleans a context from the browser. Anything that is not on the closed lists is dropped (Pluto is simply not told). */
 export function sanitizePageContext(input: any): PageContext | null {
     if (!input || typeof input !== "object") return null;
     const page = (PAGE_NAMES as readonly string[]).includes(input.page) ? (input.page as PageName) : "other";

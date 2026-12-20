@@ -1,5 +1,5 @@
 /**
- * Real-database checks for Xupy core (migration 69): settings, the kill switch and the daily budget, the creation and edit tools through the real
+ * Real-database checks for Pluto core (migration 69): settings, the kill switch and the daily budget, the creation and edit tools through the real
  * services (lead sheets, campaigns, templates), plans (approve, run, stop on failure, undo the whole plan), the AI-created marking, the approval inbox with the
  * hidden-people rule, the ICP finder, and tenancy.
  *
@@ -14,7 +14,7 @@ const PEOPLE_SEARCH = "https://www.linkedin.com/search/results/people/?keywords=
 const SALES_NAV_SEARCH = "https://www.linkedin.com/sales/search/people?query=(keywords%3Acto)";
 const POST_LINK = "https://www.linkedin.com/posts/someone_hiring-activity-7300000000000000000-abcd";
 
-describe.skipIf(!URL_)("Xupy on a real database", () => {
+describe.skipIf(!URL_)("Pluto on a real database", () => {
 let execute: any, query: any, queryOne: any, closePool: any;
 let suite: any, settingsSvc: any, plans: any, approvals: any, aiCreated: any, routes: any, icp: any, overview: any;
 
@@ -79,9 +79,9 @@ afterAll(async () => {
 });
 
 describe("settings, the kill switch and the daily budget", () => {
-    it("a workspace without a row has the defaults: name Xupy, on, 300 calls, every domain on suggest, marking on", async () => {
+    it("a workspace without a row has the defaults: name Pluto, on, 300 calls, every domain on suggest, marking on", async () => {
         const s = await settingsSvc.loadSettings(settingsSvc.realDb, WS1);
-        assert.deepEqual([s.name, s.enabled, s.daily_call_budget, s.ai_marking, s.exists], ["Xupy", true, 300, true, false]);
+        assert.deepEqual([s.name, s.enabled, s.daily_call_budget, s.ai_marking, s.exists], ["Pluto", true, 300, true, false]);
         for (const d of ["leads", "campaigns", "templates", "docs", "bot_booking", "setup"]) assert.equal(s.modes[d], "suggest");
     });
     it("only an owner or admin changes it; the name is at most 24 characters and carries no markup; the budget is inside its range", async () => {
@@ -101,7 +101,7 @@ describe("settings, the kill switch and the daily budget", () => {
         await rejects(() => settingsSvc.saveSettings(db, admin, { name: "Other" }, 0), 409, "stale");
         assert.equal((await settingsSvc.saveSettings(db, owner, { name: "Jarvis", ai_marking: true }, 1)).revision, 2);
     });
-    it("the budget is counted per workspace per day and an exhausted budget stops Xupy with a clear message; the kill switch does too", async () => {
+    it("the budget is counted per workspace per day and an exhausted budget stops Pluto with a clear message; the kill switch does too", async () => {
         const db = settingsSvc.realDb;
         await settingsSvc.saveSettings(db, owner, { daily_call_budget: 20 });
         for (let i = 0; i < 20; i++) assert.equal(await settingsSvc.consumeModelCall(db, WS1, 20), true);
@@ -109,7 +109,7 @@ describe("settings, the kill switch and the daily budget", () => {
         assert.equal((await settingsSvc.loadUsage(db, WS1, 20)).exhausted, true);
         assert.equal((await settingsSvc.loadUsage(db, WS2, 20)).used, 0); // another workspace has its own counter
         const e = await rejects(() => settingsSvc.assertCopilotAvailable(db, WS1), 429, "copilot_budget_exhausted");
-        assert.match(e.message, /Settings > Xupy/);
+        assert.match(e.message, /Settings > Pluto/);
         await settingsSvc.saveSettings(db, owner, { daily_call_budget: 300 });
         assert.equal((await settingsSvc.assertCopilotAvailable(db, WS1)).usage.exhausted, false);
         await settingsSvc.saveSettings(db, owner, { enabled: false });
@@ -154,9 +154,9 @@ describe("lead sheets", () => {
         const off = await run("create_lead_sheet", { ...args, name: "Off" }, member);
         assert.match(off.result.error ?? JSON.stringify(off.result), /not switched on/);
     });
-    it("Xupy makes lead lists only from a post link, a search link or the three sync sources (owner's rule): refuses a keyword search, a CSV list and wrong or missing links", async () => {
+    it("Pluto makes lead lists only from a post link, a search link or the three sync sources (owner's rule): refuses a keyword search, a CSV list and wrong or missing links", async () => {
         const base = { name: "X", source_type: "linkedin_url_search", linkedin_account_id: accMember, search_url: PEOPLE_SEARCH };
-        // a classic search, a CSV list and Sales Navigator: the person makes those on the Lists page for better results, and Xupy says so with the link
+        // a classic search, a CSV list and Sales Navigator: the person makes those on the Lists page for better results, and Pluto says so with the link
         for (const args of [
             { source_type: "linkedin_search", keywords: [{ type: "include", text: "cto" }] },
             { source_type: "custom_list" },
@@ -345,7 +345,7 @@ describe("campaign drafts", () => {
         assert.match(email[1].value, /Email is OFF for this campaign/);
         assert.match(replacementLines({ ...row, enable_email: 1, email_account_id: "ea" }, { emailFollowUpMessages: [{}] })[1].value, /Email is ON/);
     });
-    it("a campaign a person made (not Xupy) asks first; another workspace's campaign is not found", async () => {
+    it("a campaign a person made (not Pluto) asks first; another workspace's campaign is not found", async () => {
         const human = crypto.randomUUID();
         await execute(`INSERT INTO campaigns (id, workspace_id, name, status, linkedin_account_ids) VALUES (?, ?, 'Hand made', 'draft', ?)`, [human, WS1, JSON.stringify([accMember])]);
         const out = await run("update_campaign", { campaign_id: human, name: "Renamed by AI" }, member);
@@ -585,7 +585,7 @@ describe("plans", () => {
 });
 
 describe("the AI-created marking", () => {
-    it("is workspace scoped, can be switched off, and the badge data names Xupy", async () => {
+    it("is workspace scoped, can be switched off, and the badge data names Pluto", async () => {
         const mine = await aiCreated.listAiCreated(settingsSvc.realDb, WS1, "campaign");
         assert.ok(mine.length >= 1);
         assert.equal((await aiCreated.listAiCreated(settingsSvc.realDb, WS2, "campaign")).length, 0);
@@ -797,7 +797,7 @@ describe("tenancy of the routes' services", () => {
     it("another workspace sees none of the plans, settings or markings of this one", async () => {
         const db = settingsSvc.realDb;
         assert.equal((await plans.listPlans(db, other)).length, 0);
-        assert.equal((await settingsSvc.loadSettings(db, WS2)).name, "Xupy");
+        assert.equal((await settingsSvc.loadSettings(db, WS2)).name, "Pluto");
         assert.equal((await aiCreated.listAiCreated(db, WS2, "lead_sheet")).length, 0);
         assert.ok((await plans.listPlans(db, { workspaceId: WS1, userId: "u-member", role: "member" })).length >= 1);
         assert.equal((await plans.listPlans(db, { workspaceId: WS1, userId: "u-member2", role: "member" })).length, 0);

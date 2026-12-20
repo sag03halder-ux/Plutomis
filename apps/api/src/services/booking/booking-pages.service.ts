@@ -426,7 +426,7 @@ export async function manageSlots(token: unknown, input: { from: string; to: str
     const to = Date.parse(input.to);
     if (!(to > from)) throw invalid("to", "to must be after from");
     if (to - from > PUBLIC_MAX_RANGE_DAYS * MS.DAY) throw invalid("to", `The range may not exceed ${PUBLIC_MAX_RANGE_DAYS} days`);
-    if (mt.link_only_url || !mt.host_user_id) throw new BookingError(409, "too_late", "This meeting can no longer be changed here");
+    if (mt.link_only_url || !row.host_user_id) throw new BookingError(409, "too_late", "This meeting can no longer be changed here");
     return publicSlotsOut(await computeSlots({ workspaceId, host: row.host_user_id, meetingType: mt, from, to, attendeeTimezone: input.attendee_timezone, now, excludeBookingId: row.id }));
 }
 

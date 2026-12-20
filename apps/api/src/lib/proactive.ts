@@ -1,5 +1,5 @@
 /**
- * The pure rules of the proactive Xupy (migration 71): briefing periods, the cadence a person chose, quiet days, how candidates are ranked and capped,
+ * The pure rules of the proactive Pluto (migration 71): briefing periods, the cadence a person chose, quiet days, how candidates are ranked and capped,
  * and the plain template that words a briefing when the model is off or the daily budget is used up. Nothing here touches the database or the clock
  * (every function takes `now`), so each rule is tested on its own.
  */

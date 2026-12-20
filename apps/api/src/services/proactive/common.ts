@@ -1,4 +1,4 @@
-/** Shared types and helpers of the proactive Xupy services (migration 71). */
+/** Shared types and helpers of the proactive Pluto services (migration 71). */
 import type { Violation } from "../../lib/limits-zod.js";
 import type { Db } from "../business-profile/profile.service.js";
 

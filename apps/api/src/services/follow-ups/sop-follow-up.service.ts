@@ -1,5 +1,5 @@
 /**
- * "Xupy follow-ups" follow-ups (LinkedIn and email, migrations 103 and 104): the part that talks to the database and the model.
+ * "Pluto follow-ups" follow-ups (LinkedIn and email, migrations 103 and 104): the part that talks to the database and the model.
  *
  * `resolveFollowUpText` decides what goes out for one lead and one step. It is called AFTER the sender's own claim (the LinkedIn send service
  * claims the step index; the email cron claims the hand-over to the email queue) and it keeps its own claim: a row in follow_up_ai_messages per

@@ -314,7 +314,7 @@ const orgBrandRoutes = async (fastify) => {
             }
             else if (newDomain !== current?.custom_domain) {
                 // The platform's own hosts can never be an org's custom domain (the brand for a host is looked up
-                // by this column, so claiming app.plutomis.com would rebrand the main login page), and a domain
+                // by this column, so claiming the app's own host would rebrand the main login page), and a domain
                 // can belong to one organization only.
                 const normalizedDomain = String(newDomain).trim().toLowerCase();
                 if (isReservedDomain(normalizedDomain)) {

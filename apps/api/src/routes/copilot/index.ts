@@ -66,7 +66,7 @@ const copilotRoutes = async (fastify: any) => {
                 return reply.code(err.status).send({ success: false, error: { code: err.code, message: err.message } });
             }
             if ((err?.code === "ER_NO_SUCH_TABLE" || err?.errno === 1146) && /copilot_|ai_created/.test(String(err?.message))) {
-                return reply.code(503).send({ success: false, error: { code: "migration_missing", message: "Xupy needs database migration 69." } });
+                return reply.code(503).send({ success: false, error: { code: "migration_missing", message: "Pluto needs database migration 69." } });
             }
             throw err;
         }
@@ -130,7 +130,7 @@ const copilotRoutes = async (fastify: any) => {
         return ok(await undoPlan(db, ctx, p.id, planDeps));
     }));
 
-    // ---- what Xupy created (badges and the AI-created filter)
+    // ---- what Pluto created (badges and the AI-created filter)
     fastify.get("/api/v1/copilot/ai-created", handle(async (req, reply, ctx) => {
         const q = parse(aiQuery, req.query, reply);
         if (!q) return;

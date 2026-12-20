@@ -1,6 +1,6 @@
 /**
- * Which SOP documents the "Xupy follow-ups" follow-ups can read: the docs marked for the follow-ups job (the same list the campaign editor
- * shows). Used by the Xupy follow-up tools to say plainly when there is no SOP yet, and to check that a chosen document really is one.
+ * Which SOP documents the "Pluto follow-ups" follow-ups can read: the docs marked for the follow-ups job (the same list the campaign editor
+ * shows). Used by the Pluto follow-up tools to say plainly when there is no SOP yet, and to check that a chosen document really is one.
  */
 import { listSopDocs } from "../../follow-ups/sop-follow-up.service.js";
 import { dbOf, type SuiteCtx } from "./kit.js";
@@ -23,7 +23,7 @@ export async function checkSopSelection(ctx: SuiteCtx, ids?: string[]): Promise<
     return { all, selected: ids.map((i) => byId.get(i)).filter((d): d is SopDocRef => !!d), unknown: ids.filter((i) => !byId.has(i)) };
 }
 
-/** SOP-role documents that are NOT yet marked for the follow-ups job (so Xupy can offer to mark one), with the jobs each one already has. */
+/** SOP-role documents that are NOT yet marked for the follow-ups job (so Pluto can offer to mark one), with the jobs each one already has. */
 export async function unmarkedSopDocs(ctx: SuiteCtx, limit = 10): Promise<{ id: string; title: string; ai_jobs: string[] }[]> {
     const d = dbOf(ctx);
     const rows = (await d.query(

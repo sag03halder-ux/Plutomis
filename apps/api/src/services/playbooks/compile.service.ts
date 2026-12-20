@@ -1,5 +1,5 @@
 /**
- * "Compile from my SOPs": reads the SOP documents tagged for after meeting, follow ups or Xupy (and documents whose role is SOP or playbook) as
+ * "Compile from my SOPs": reads the SOP documents tagged for after meeting, follow ups or Pluto (and documents whose role is SOP or playbook) as
  * transient passages and proposes playbook rules, stored as a DRAFT playbook (source "sop", AI created) with the quote and the document version each rule
  * came from. The model call goes through the Brain's meter (a budget per run and per day). A rule without a verified quote is dropped; every rule is
  * created "needs review" and the playbook cannot be switched on until a person accepted or dismissed each one. A rule shows "SOP changed since this rule
@@ -24,7 +24,7 @@ export async function compileFromSops(ctx: PbCtx, deps: CompileDeps) {
     const ws = ctx.workspaceId;
     const all = await loadSopDocs(ws, 12, COMPILE_JOBS);
     const docs = all.filter((d) => d.jobs.some((j) => (COMPILE_JOBS as readonly string[]).includes(j)) || d.role === "sop" || d.role === "playbook");
-    if (docs.length === 0) throw new PlaybookError(422, "no_sops", "There is no SOP to read yet. In Docs, mark a document as an SOP or tag it for after meeting, follow ups or Xupy, then try again.");
+    if (docs.length === 0) throw new PlaybookError(422, "no_sops", "There is no SOP to read yet. In Docs, mark a document as an SOP or tag it for after meeting, follow ups or Pluto, then try again.");
     await deps.onStage?.("read", `${docs.length} document${docs.length === 1 ? "" : "s"}`);
     const existingRows = (await query(`SELECT r.trigger_event, r.actions_json, r.title FROM playbook_rules r WHERE r.workspace_id = ? AND r.review_state <> 'dismissed' LIMIT 300`, [ws])) as any[];
     const existing = new Set(existingRows.map((r) => ruleSignature(String(r.trigger_event), parseJson<RuleAction[]>(r.actions_json, []))));

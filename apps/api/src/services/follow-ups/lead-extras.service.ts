@@ -1,5 +1,5 @@
 /**
- * The lead's About text and own recent posts for the "Xupy follow-ups" follow-ups (migration 104, table lead_profile_extras).
+ * The lead's About text and own recent posts for the "Pluto follow-ups" follow-ups (migration 104, table lead_profile_extras).
  *
  * Read LAZILY: only when an AI follow-up is written for the lead, at most one profile read and one posts read, through the sender's LinkedIn account
  * (Unipile: GET /users/{id}, field `summary` = the About text; GET /users/{id}/posts). The answer is cached for 30 days. A failure never blocks the

@@ -314,9 +314,10 @@ async function afterInsert(account: any, m: { ws: string; threadId: string; mess
     if (m.direction === "in") {
         await recordActivity(null, {
             workspace_id: m.ws, actor_type: "contact", actor_id: m.fromAddr ?? "", entity: { type: "lead", id: lead.id }, action: "email_received",
-            payload: { thread_id: m.threadId, subject: m.subject.slice(0, 200) }, occurred_at: m.sentAt, source: "email_inbox", source_ref: `in:${m.key}`.slice(0, 191),
+            payload: { thread_id: m.threadId, subject: m.subject.slice(0, 200), ...(m.email.autoReply ? { auto_reply: true } : {}) }, occurred_at: m.sentAt, source: "email_inbox", source_ref: `in:${m.key}`.slice(0, 191),
         }).catch(() => undefined);
-        if (fresh) {
+        // an automatic answer (out of office) is stored but does not notify anyone: it is not a message a person wrote
+        if (fresh && !m.email.autoReply) {
             const recipient = thread.assignee_user_id || account.user_id;
             if (recipient && (await memberCanSeeAccount(m.ws, recipient, account.id))) {
                 await notify(null, {

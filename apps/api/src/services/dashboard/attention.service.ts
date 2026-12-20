@@ -12,7 +12,7 @@
  *   campaign_stalled      active campaigns with people still to contact and no outreach activity (view, invite, accept, follow-up, import) for 3 days
  *   brain_check_high      open high priority findings of the Brain check (admins and owners; one row with the count)
  *   learning_proposals    improvement proposals of the learning loop waiting for a decision (admins and owners accept them; one row with the count)
- *   copilot_alert         the proactive Xupy's alerts and opportunities that have no row of their own above (a reply or acceptance rate that dropped, replies waiting too long,
+ *   copilot_alert         the proactive Pluto's alerts and opportunities that have no row of their own above (a reply or acceptance rate that dropped, replies waiting too long,
  *                         interested leads with no meeting, a clearly better campaign, a question no SOP answers); counts honest about sample size, see lib/proactive-alerts.ts
  *   playbook_actions_waiting  suggested next steps of playbooks waiting for a click (members and up; hidden people are left out for a member; one row with the count)
  *
@@ -262,7 +262,7 @@ const brainCheckHigh: Collector = async (ctx) => {
     }];
 };
 
-/** The proactive Xupy's alerts (migration 71) that the rows above do not already show. They only link to the screen that fixes them. */
+/** The proactive Pluto's alerts (migration 71) that the rows above do not already show. They only link to the screen that fixes them. */
 const copilotAlerts: Collector = async (ctx, now) => {
     const { alerts } = await listAlerts(realDb, ctx, new Date(now));
     return alerts

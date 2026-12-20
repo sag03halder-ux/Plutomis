@@ -1,5 +1,5 @@
 /**
- * "Xupy follow-ups" for EMAIL follow-ups on a real database (migrations 103 and 104), through the real email follow-up cron, the real
+ * "Pluto follow-ups" for EMAIL follow-ups on a real database (migrations 103 and 104), through the real email follow-up cron, the real
  * service and the real routes. Only the model and the email queue are faked.
  *
  * The email cron has no claim of its own (it enqueues, then marks the lead), so the audit row is the claim: it is created before the model is asked,

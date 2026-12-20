@@ -1,6 +1,6 @@
 /**
- * The Xupy campaign setup flow (feature flag XUPY_SETUP_FLOW, OFF by default): everything that makes "set up the campaign" ask before it creates,
- * lets Xupy use the "Xupy follow-ups" mode with a goal per step, stops a model from repeating the same call, and draws quiet cards.
+ * The Pluto campaign setup flow (feature flag XUPY_SETUP_FLOW, OFF by default): everything that makes "set up the campaign" ask before it creates,
+ * lets Pluto use the "Pluto follow-ups" mode with a goal per step, stops a model from repeating the same call, and draws quiet cards.
  *
  * With the flag off nothing here changes what the model is offered or what runs: the tool list, the prompt and the loop are exactly as before.
  * This file is pure (no database, no model): the loop in agent.service.ts and the routes call it.

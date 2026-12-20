@@ -126,6 +126,15 @@ export function meetingKey(raw: unknown): string | null {
         const m = /(?:^|\/)(\d{9,11})(?:\/|$)/.exec(path);
         return m ? `zoom:${m[1]}` : `url:${host.replace(/^[^.]+\./, "")}${path.toLowerCase()}`;
     }
+    if (host === "teams.microsoft.com" || host === "teams.live.com" || host === "teams.microsoft.us") {
+        // a Teams call: the meeting thread id of a join link, or the number of a /meet/<id> link (the passcode `p=` is in the query: never part of the key)
+        let decoded = path;
+        try { decoded = decodeURIComponent(path); } catch { /* keep the raw path */ }
+        const thread = /\/l\/meetup-join\/(19:meeting_[A-Za-z0-9_-]+@thread\.(?:v2|skype))(?:\/|$)/i.exec(decoded);
+        if (thread) return `teams:${thread[1].toLowerCase()}`;
+        const meet = /\/meet\/(\d{8,15})(?:\/|$)/.exec(decoded);
+        if (meet) return `teams:${meet[1]}`;
+    }
     return `url:${host}${path.toLowerCase()}`;
 }
 

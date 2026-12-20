@@ -1,5 +1,5 @@
 /**
- * What Xupy created (migration 69): the source of the "Created by <name>" badge and the "AI-created" filter. Written by the pipeline when
+ * What Pluto created (migration 69): the source of the "Created by <name>" badge and the "AI-created" filter. Written by the pipeline when
  * a creation tool returns `aiCreated` (only while the workspace setting ai_marking is on), read by the lists, removed when the creation is undone.
  */
 import type { Db } from "../business-profile/profile.service.js";

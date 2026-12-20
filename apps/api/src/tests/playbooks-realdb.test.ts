@@ -1109,7 +1109,7 @@ describe.skipIf(!URL_)("Playbooks on a real database", () => {
             title: "Rebook after a no-show", trigger: "meeting_no_show", delay_minutes: 240, conditions: {}, actions: [{ kind: "followup_message_draft", subject: "Shall we pick a new time?", body: "Hi {{first_name}}, we missed each other. Would you like to pick a new time?" }, { kind: "next_meeting_proposal", purpose: "New time" }],
             sources: [{ doc: "D1", chunk: 0, quote: "wait four hours and offer a new time" }], ...o,
         });
-        it("reads docs tagged for after meeting, follow ups or Xupy (and SOP roles) as quoted data, and stores a DRAFT playbook of rules that need review", async () => {
+        it("reads docs tagged for after meeting, follow ups or Pluto (and SOP roles) as quoted data, and stores a DRAFT playbook of rules that need review", async () => {
             docId = await sop();
             await sop("# Pricing\n\nSecret pricing doc nobody tagged.", [], "reference");
             llmReplies.push(reply([goodRule()]));
@@ -1341,7 +1341,7 @@ describe.skipIf(!URL_)("Playbooks on a real database", () => {
             assert.match(t.approve_url, /^\/api\/v1\/playbooks\/actions\/[0-9a-f-]+\/approve$/);
             assert.equal(t.entity.type, "lead");
         });
-        it("Xupy approvals inbox lists playbook steps as a group, leaves out hidden people for a member, and bulk approval takes only safe ones", async () => {
+        it("Pluto approvals inbox lists playbook steps as a group, leaves out hidden people for a member, and bulk approval takes only safe ones", async () => {
             const APPR = await import("../services/copilot/approvals.service.js");
             const PROF = await import("../services/business-profile/profile.service.js");
             const shown = await mk();
