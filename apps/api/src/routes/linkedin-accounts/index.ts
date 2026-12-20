@@ -16,6 +16,7 @@ import { LINKEDIN_CLAIMED_CODE, LINKEDIN_CLAIMED_MESSAGE, connectRefusalOf, dism
 import { logSafeRequestUrl } from "../../lib/log-safe-url.js";
 import { InviteError, createInvite, listInvites, markInviteConnected, markInviteRefused, publicLookup, revokeInvite, startFromInvite } from "../../services/linkedin-connect-invites.service.js";
 import { primaryAppUrl } from "../../lib/app-url.js";
+import { LinkedInServiceError, plainLinkedInMessage } from "../../lib/provider-errors.js";
 const connectInviteBody = z.object({
     workspace_id: z.string().min(1).max(191),
     label: z.string().trim().max(80).nullish(),
@@ -167,7 +168,7 @@ const linkedinAccountsRoutes = async (fastify) => {
                     }
                 });
             }
-            return reply.code(res.status).send({ success: false, error: body });
+            return reply.code(res.status).send({ success: false, error: plainLinkedInMessage(res.status) });
         }
         const data = body;
         return reply.send({ success: true, url: applyUnipileAuthDomain(data.url) });
@@ -243,7 +244,7 @@ const linkedinAccountsRoutes = async (fastify) => {
             return reply.code(404).send({ success: false, error: "Account not found or access denied" });
         }
         if (!account.unipile_account_id) {
-            return reply.code(400).send({ success: false, error: "Account has no Unipile identifier — cannot reconnect" });
+            return reply.code(400).send({ success: false, error: "This account is not fully connected, so it cannot be reconnected from here. Remove it and connect it again." });
         }
         const { apiKey, apiUrl } = getUnipileConfig();
         const appUrl = primaryAppUrl();
@@ -293,7 +294,7 @@ const linkedinAccountsRoutes = async (fastify) => {
                     },
                 });
             }
-            return reply.code(res.status).send({ success: false, error: body });
+            return reply.code(res.status).send({ success: false, error: plainLinkedInMessage(res.status) });
         }
         return reply.send({ success: true, url: applyUnipileAuthDomain(body.url) });
     });
@@ -685,9 +686,9 @@ const linkedinAccountsRoutes = async (fastify) => {
             return reply.send({ success: true, data: profile });
         }
         catch (err) {
-            // Unipile failing is a gateway problem (503, with a safe message: its answer can carry account details); anything else is ours (500).
+            // The connection service failing is a gateway problem (503, with a safe message: its answer can carry account details); anything else is ours (500).
             // Both are logged, with the account and without the upstream body in the response.
-            const upstream = err instanceof Error && err.message.startsWith("Unipile ");
+            const upstream = err instanceof LinkedInServiceError;
             request.log.error({ err, account_id: account?.account_id, upstream }, "[linkedin-accounts/refresh-data] Refresh failed");
             if (upstream)
                 return reply.code(503).send({ success: false, error: "LinkedIn could not be reached to refresh this account. Try again in a moment." });
@@ -791,7 +792,7 @@ const linkedinAccountsRoutes = async (fastify) => {
             }
             const unipileAccountId = account.account_id;
             if (!unipileAccountId) {
-                return reply.code(400).send({ success: false, error: "Account missing Unipile account_id" });
+                return reply.code(400).send({ success: false, error: "This account is not fully connected. Reconnect it and try again." });
             }
             const { apiKey, apiUrl } = getUnipileConfig();
             const url = new URL(`${apiUrl}/api/v1/linkedin/inmail_balance`);
@@ -802,7 +803,7 @@ const linkedinAccountsRoutes = async (fastify) => {
             });
             if (!res.ok) {
                 const errText = await res.text();
-                throw new Error(`Unipile balance check failed: ${res.status} ${errText}`);
+                throw new LinkedInServiceError(res.status, errText);
             }
             const balanceData = await res.json();
             // Unipile returns premium + recruiter buckets; premium is the standard Sales Nav / Premium pool.
@@ -821,7 +822,7 @@ const linkedinAccountsRoutes = async (fastify) => {
             });
         } catch (err) {
             request.log?.error?.({ err }, "getInMailCredits failed");
-            return reply.code(500).send({ success: false, error: err?.message ?? String(err) });
+            return reply.code(500).send({ success: false, error: err instanceof LinkedInServiceError ? err.message : (err?.message ?? String(err)) });
         }
     });
 };

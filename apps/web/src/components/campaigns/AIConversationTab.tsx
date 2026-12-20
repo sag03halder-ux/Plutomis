@@ -716,7 +716,7 @@ export default function AIConversationTab({
             </Button>
             {stagedFile && (
               <p className="mt-2 text-xs text-muted-foreground">
-                Your staged PDF will be uploaded to Cloudflare R2 and indexed
+                Your staged PDF will be uploaded to your file storage and indexed
                 for RAG when you save.
               </p>
             )}

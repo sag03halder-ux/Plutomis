@@ -2,6 +2,7 @@ import { queryOne, execute } from "@plutomis/db";
 import { getUnipileConfig } from "../lib/unipile.js";
 import { syncLeadSheetToAppwrite, syncLeadsToAppwrite, } from "./lib/appwrite-sync.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 function mapInvitationToLead(invitation, leadSheetId, workspaceId, assignedAccountId) {
     const inviter = (invitation.inviter || {});
     // profile_id is NOT NULL — use inviter_id > inviter_public_id > invitation.id > fallback UUID
@@ -82,7 +83,7 @@ export async function importIncomingInvitations(_db, input, log) {
             const errorMsg = `${response.status} - ${errorText}`;
             await execute("UPDATE lead_sheets SET import_status = ?, import_last_error = ? WHERE id = ?", ["failed", errorMsg, lead_sheet_id]);
             await syncLeadSheetToAppwrite({ lead_sheet_id, import_status: "failed", import_last_error: errorMsg }, log);
-            throw new Error(`Unipile API error: ${response.status} - ${errorText}`);
+            throw new LinkedInServiceError(response.status, errorText);
         }
         const data = await response.json();
         const items = Array.isArray(data.items) ? data.items : [];

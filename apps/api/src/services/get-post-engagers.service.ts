@@ -1,4 +1,5 @@
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 
 async function resolveSocialId(accountId, postId) {
     const apiUrl = process.env.UNIPILE_API_URL || "https://api.unipile.com";
@@ -39,7 +40,7 @@ async function fetchPostPage(apiUrl, apiKey, resolvedSocialId, endpoint, unipile
     });
     if (!response.ok) {
         const text = await response.text();
-        throw new Error(`Unipile API error: ${response.status} - ${text}`);
+        throw new LinkedInServiceError(response.status, text);
     }
     const data = await response.json();
     const items = Array.isArray(data.items) ? data.items : [];

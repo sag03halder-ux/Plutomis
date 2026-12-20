@@ -161,6 +161,7 @@ import { leadContext, senderContext } from "../lib/sender-context.js";
 import { markFollowUpSent, resolveFollowUpText } from "./follow-ups/sop-follow-up.service.js";
 import { describeSendProblem, hasAttachments } from "../lib/message-attachments.js";
 import { clearHold, HOLD_HOURS_CHECK, HOLD_HOURS_PROVIDER, holdStep, loadAttachmentsForSend, stepAttachments, tellHoldSummary } from "./message-attachments.service.js";
+import { plainLinkedInMessage } from "../lib/provider-errors.js";
 export async function sendFollowUpMessage(_db, input, log, storage) {
     const { lead_id, account_id, message, message_index, campaign_id } = input;
     const lead = await queryOne("SELECT * FROM leads WHERE id = ?", [lead_id]);
@@ -403,14 +404,14 @@ export async function sendFollowUpMessage(_db, input, log, storage) {
         // Unipile refused the media (415) or the message (422/413) while files were attached: hold it, do not retry it every tick.
         if (files.length > 0 && "status" in messageResult && [413, 415, 422].includes(Number(messageResult.status))) {
             const text = describeSendProblem("attachment_provider_rejected");
-            await holdAndTell("attachment_provider_rejected", `Unipile ${messageResult.status}`, text, HOLD_HOURS_PROVIDER);
+            await holdAndTell("attachment_provider_rejected", `LinkedIn answered ${messageResult.status}`, text, HOLD_HOURS_PROVIDER);
             return { success: false, skipped: true, attachment_held: true, reason: "attachment_provider_rejected", error: text, lead_id };
         }
         // Recovery (refresh the chat id, else a new chat) ran or the first message could not be started, and LinkedIn still refuses THIS person: put the
         // error on the lead and stop its sequence, so the cron does not pick it again on every tick. Only when the failure is the lead's own and Unipile
         // reports the account healthy: a rate limit, an outage or an account problem would hit every lead and must not mark any.
         if (isLeadSpecificSendFailure(messageResult) && (await unipileAccountHealthy(unipileAccountId ?? account_id, log))) {
-            const why = "skipped" in messageResult && messageResult.skipped ? `LinkedIn does not accept messages to this person (${messageResult.error})` : `the conversation could not be found or started (Unipile ${"status" in messageResult ? messageResult.status : "unknown"})`;
+            const why = "skipped" in messageResult && messageResult.skipped ? `LinkedIn does not accept messages to this person (${messageResult.error})` : `the conversation could not be found or started (LinkedIn answered ${"status" in messageResult ? messageResult.status : "unknown"})`;
             await markLeadChatError(lead_id, why, log);
             return { success: false, skipped: "skipped" in messageResult && messageResult.skipped ? true : undefined, error: why, lead_id, lead_marked_error: true };
         }
@@ -421,7 +422,7 @@ export async function sendFollowUpMessage(_db, input, log, storage) {
         log.warn({ lead_id, status: "status" in messageResult ? messageResult.status : "unknown" }, "[FOLLOW_UP] Unipile refused the follow-up, it stays due");
         return {
             success: false,
-            error: `Unipile error: ${"status" in messageResult ? messageResult.status : "unknown"}`,
+            error: "status" in messageResult && typeof messageResult.status === "number" ? plainLinkedInMessage(messageResult.status) : "LinkedIn did not accept the message. Try again in a few minutes.",
             lead_id,
         };
     }

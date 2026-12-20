@@ -50,6 +50,6 @@ export async function putR2Object(r2: R2Config, bucketId: string, fileId: string
     });
     if (!response.ok) {
         const text = await response.text().catch(() => "");
-        throw Object.assign(new Error(`R2 upload failed: ${response.status}`), { status: response.status, body: text.slice(0, 300) });
+        throw Object.assign(new Error(`File storage upload failed (${response.status})`), { status: response.status, body: text.slice(0, 300) });
     }
 }

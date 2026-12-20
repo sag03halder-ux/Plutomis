@@ -94,6 +94,8 @@ export interface SettingsResponse {
   usage: UsageSummary;
   consent_notice: string;
   disclosure: Disclosure;
+  /** The transcription service(s) this installation sends audio to, in words, for example "Groq, or OpenAI as a fallback". */
+  audio_service?: string;
   consent: { version: string; accepted: boolean };
   max_upload_mb: number;
   can_manage: boolean;

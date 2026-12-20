@@ -5,6 +5,7 @@ import { effectiveDaily } from "../lib/daily-metrics.js";
 import { incrementCampaignMetric } from "./increment-campaign-metric.service.js";
 import { personalizeMessage as sharedPersonalize } from "../lib/personalize-message.js";
 import { ignoredLeadSkip, isIgnoredLead, LEAD_IGNORED } from "../lib/lead-ignore.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 
 /**
  * Atomically reserve one InMail slot for an account, only if the daily limit
@@ -403,7 +404,7 @@ export async function sendInMail(_db, input, log) {
             else {
                 await settle("retry_later", "");
             }
-            throw new Error(`Unipile InMail API error: ${status} - ${responseText}`);
+            throw new LinkedInServiceError(status, responseText);
         }
         // The message is out. Everything below is bookkeeping and may not fail the job or free
         // the claim: the lead is already marked, so a failed write here only loses detail.

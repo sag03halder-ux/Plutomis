@@ -1,5 +1,6 @@
 import { getUnipileConfig } from "../lib/unipile.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 export async function searchFromUrl(input, log) {
     const { account_id, url, cursor, limit = 50 } = input;
     const { apiKey, apiUrl } = getUnipileConfig();
@@ -26,7 +27,7 @@ export async function searchFromUrl(input, log) {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-        throw new Error(data?.message || `Unipile API error: ${response.status}`);
+        throw new LinkedInServiceError(response.status, data?.message ?? "");
     }
     const items = (data.items || []).filter((item) => item.name?.toString().toLowerCase() !== "linkedin member");
     log.info({ count: items.length }, "[SEARCH] URL search completed");

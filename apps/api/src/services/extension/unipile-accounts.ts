@@ -48,7 +48,7 @@ function cookieBody(creds: CookieCredentials) {
 export function interpretAccountAnswer(status: number, json: any, fallbackAccountId: string | null): AccountCallResult {
     if (status >= 200 && status < 300) {
         const accountId = typeof json?.account_id === "string" && json.account_id ? json.account_id : fallbackAccountId;
-        if (!accountId) return { kind: "error", status: 503, type: null, message: "Unipile answered without an account id" };
+        if (!accountId) return { kind: "error", status: 503, type: null, message: "LinkedIn answered without an account id" };
         if (json?.object === "Checkpoint") {
             const t = typeof json?.checkpoint?.type === "string" ? json.checkpoint.type : "UNKNOWN";
             return { kind: "checkpoint", accountId, checkpointType: t.slice(0, 40) };
@@ -57,7 +57,7 @@ export function interpretAccountAnswer(status: number, json: any, fallbackAccoun
     }
     const type = typeof json?.type === "string" ? json.type.slice(0, 80) : null;
     const title = typeof json?.title === "string" ? json.title.slice(0, 200) : null;
-    return { kind: "error", status, type, message: title || `Unipile answered ${status}` };
+    return { kind: "error", status, type, message: title || `LinkedIn answered ${status}` };
 }
 
 export function createUnipileAccountsClient(fetchImpl: typeof fetch = (...a) => fetch(...a)): UnipileAccountsClient {
@@ -71,7 +71,7 @@ export function createUnipileAccountsClient(fetchImpl: typeof fetch = (...a) => 
                 body: body ? JSON.stringify(body) : undefined,
             });
         } catch {
-            return { kind: "error", status: 0, type: "network", message: "Cannot reach Unipile" };
+            return { kind: "error", status: 0, type: "network", message: "Cannot reach the LinkedIn service" };
         }
         let json: any = null;
         try {

@@ -37,7 +37,7 @@ export async function syncAccountRow(account: any, since: Date, opts: IngestOpti
         const providers = emailProviders();
         let items: any[] = [];
         if (inbox?.kind === "unipile") {
-            if (!inbox.external_account_id) throw new Error("No Unipile account id on this email account");
+            if (!inbox.external_account_id) throw new Error("This email account is not fully connected. Reconnect it and try again.");
             let cursor: string | null = null;
             do {
                 const page = await providers.unipile.list(inbox.external_account_id, { since, limit: 50, cursor });

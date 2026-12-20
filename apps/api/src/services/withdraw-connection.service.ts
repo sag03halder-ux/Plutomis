@@ -2,6 +2,7 @@ import { queryOne, execute } from "@plutomis/db";
 import { getUnipileConfig } from "../lib/unipile.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
 import { incrementCampaignMetric } from "./increment-campaign-metric.service.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 export async function withdrawConnectionRequest(_db, input, log) {
     const { invitation_id, account_id, lead_id, appwrite_account_id } = input;
     let linkedinAccountDocId = appwrite_account_id || null;
@@ -51,7 +52,7 @@ export async function withdrawConnectionRequest(_db, input, log) {
     });
     if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Unipile API error: ${response.status} - ${errorText}`);
+        throw new LinkedInServiceError(response.status, errorText);
     }
     const result = await response.json();
     if (lead_id) {

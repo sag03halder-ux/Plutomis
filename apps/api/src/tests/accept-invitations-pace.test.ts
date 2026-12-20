@@ -23,6 +23,7 @@ vi.mock("../services/accept-invitation.service.js", () => ({ acceptInvitation: m
 
 import { INCOMING_INVITATIONS_INIT_BATCH, runCronInitializeLeadsJob, usesConnectionBudget } from "../queues/cron-initialize-leads.job.js";
 import { invitationGone, runCronAcceptInvitationsJob } from "../queues/cron-accept-invitations.job.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 
 const log = () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn() });
 const ACC = "acc-1";
@@ -120,7 +121,7 @@ describe("cron:accept-invitations: one invitation that fails never holds the que
     it("stops a lead whose invitation is gone (404/410), with a note", async () => {
         for (const status of [404, 410]) {
             acceptWorld();
-            mocks.acceptInvitation.mockRejectedValue(new Error(`Unipile API error: ${status} - {"type":"errors/resource_not_found"}`));
+            mocks.acceptInvitation.mockRejectedValue(new LinkedInServiceError(status, '{"type":"errors/resource_not_found"}'));
             const result: any = await runCronAcceptInvitationsJob({}, null, log());
             expect(result.errors).toBe(1);
             const [sql, params] = mocks.execute.mock.calls[0];
@@ -133,9 +134,9 @@ describe("cron:accept-invitations: one invitation that fails never holds the que
     });
 
     it("sends any other failure to the back of the queue and keeps the lead", async () => {
-        for (const msg of ["Unipile API error: 500 - oops", "Unipile API error: 429 - slow down", "Unipile API error: 400 - bad", "network down"]) {
+        for (const err of [new LinkedInServiceError(500, "oops"), new LinkedInServiceError(429, "slow down"), new LinkedInServiceError(400, "bad"), new Error("network down")]) {
             acceptWorld();
-            mocks.acceptInvitation.mockRejectedValue(new Error(msg));
+            mocks.acceptInvitation.mockRejectedValue(err);
             await runCronAcceptInvitationsJob({}, null, log());
             const [sql, params] = mocks.execute.mock.calls[0];
             expect(sql).toBe("UPDATE leads SET updated_at = ? WHERE id = ? AND process_step = 'accept_invitation'");
@@ -153,10 +154,11 @@ describe("cron:accept-invitations: one invitation that fails never holds the que
     });
 
     it("invitationGone reads the status out of the service's error", () => {
-        expect(invitationGone(new Error("Unipile API error: 404 - x"))).toBe(true);
-        expect(invitationGone(new Error("Unipile API error: 410 - x"))).toBe(true);
-        expect(invitationGone(new Error("Unipile API error: 400 - x"))).toBe(false);
-        expect(invitationGone(new Error("Unipile API error: 500 - 404"))).toBe(false);
+        expect(invitationGone(new LinkedInServiceError(404, "x"))).toBe(true);
+        expect(invitationGone(new LinkedInServiceError(410, "x"))).toBe(true);
+        expect(invitationGone(new LinkedInServiceError(400, "x"))).toBe(false);
+        expect(invitationGone(new LinkedInServiceError(500, "404"))).toBe(false);
         expect(invitationGone(undefined)).toBe(false);
+        expect(invitationGone(new Error("404"))).toBe(false); // only the connection service's own errors carry a status
     });
 });

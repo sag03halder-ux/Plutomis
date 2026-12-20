@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { llmOk, sopFixture, type Fixture } from "./helpers/sop-fixture.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 
 const URL_ = process.env.SOP_FOLLOWUP_TEST_DATABASE_URL;
 const mocks = vi.hoisted(() => ({ llm: vi.fn(), profile: vi.fn(), posts: vi.fn() }));
@@ -18,7 +19,7 @@ vi.mock("../lib/unipile.js", () => ({ unipileFetch: (...a: any[]) => mocks.posts
 
 const DAY = 86400000;
 const ABOUT = "I build outbound teams that book meetings with logistics buyers. Based in Austin.";
-const unipileError = (status: number) => new Error(`Unipile ${status}: ${status === 429 ? "too_many_requests" : "boom"}`);
+const unipileError = (status: number) => new LinkedInServiceError(status, status === 429 ? "too_many_requests" : "boom");
 
 describe.skipIf(!URL_)("lead About text and posts (real database)", () => {
     let execute: any, query: any, queryOne: any, closePool: any, resolveFollowUpText: any, loadLeadExtras: any, realFetchers: any, mysql: any;
@@ -161,7 +162,7 @@ describe.skipIf(!URL_)("lead About text and posts (real database)", () => {
         const wait = new Date(r.next_try_at).getTime() - Date.now();
         expect(wait).toBeGreaterThan(5 * 3600000);
         expect(wait).toBeLessThan(7 * 3600000);
-        expect(r.last_error).toMatch(/Unipile 500/);
+        expect(r.last_error).toMatch(/LinkedIn 500/);
     });
 
     it("throttled_sections means withheld, never 'nothing there': it is not cached as empty", async () => {

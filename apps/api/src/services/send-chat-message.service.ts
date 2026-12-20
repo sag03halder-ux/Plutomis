@@ -254,7 +254,7 @@ export async function sendChatMessage(_db, input, log, storage) {
         // lead (and stop its follow-up sequence if it is still in it), so the next campaign tick does not hit the same wall. Only when the failure is the
         // lead's own and Unipile reports the account healthy: a rate limit, an outage or an account problem must not mark any lead.
         if (lead_id && isLeadSpecificSendFailure(result) && (await unipileAccountHealthy(unipileAccountId, log))) {
-            const why = "skipped" in result && result.skipped ? `LinkedIn does not accept messages to this person (${result.error})` : `the conversation could not be found or started (Unipile ${"status" in result ? result.status : "unknown"})`;
+            const why = "skipped" in result && result.skipped ? `LinkedIn does not accept messages to this person (${result.error})` : `the conversation could not be found or started (LinkedIn answered ${"status" in result ? result.status : "unknown"})`;
             await markLeadChatError(lead_id, why, log);
             return await fail({ success: false, error: why, lead_id, skipped: "skipped" in result && result.skipped ? true : undefined, lead_marked_error: true });
         }

@@ -3,7 +3,7 @@
  * call a model directly (the Feed Automation comment writer and the Compose
  * dialog). The agent reads whole skills with `load_skill`; these callers have
  * no loop, so we pull only the sections that are rules, not workflows
- * ("fetch the post with Apify", "wait for approval" do not apply here).
+ * ("fetch the post", "wait for approval" do not apply here).
  *
  * Sections are found by heading text, not position, so an upstream reorder is
  * fine. A test asserts every section still exists in the shipped files, so an

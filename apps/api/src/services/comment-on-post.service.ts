@@ -1,6 +1,7 @@
 import { execute, queryOne } from "@plutomis/db";
 import { getUnipileConfig, unipileFetch } from "../lib/unipile.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { plainUpstreamMessage } from "../lib/provider-errors.js";
 export async function commentOnPost(_db, input, log) {
     const { post_url, account_id, text, comment_id, lead_id } = input;
     if (!post_url) {
@@ -48,7 +49,7 @@ export async function commentOnPost(_db, input, log) {
     catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         log.error({ err: message, post_url, resolvedPostId }, "[COMMENT] Failed to comment on post");
-        return { success: false, error: `Unipile API error: ${message}` };
+        return { success: false, error: plainUpstreamMessage(err) };
     }
     if (lead_id) {
         const lead = await queryOne("SELECT * FROM leads WHERE id = ?", [lead_id]);

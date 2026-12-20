@@ -248,7 +248,7 @@ describe("claim and slot after a failed attempt", () => {
     it("retry later: a 429 frees the lead and refunds the slot", async () => {
         mockFetch({ ok: false, status: 429, body: { detail: "slow down" } });
 
-        await expect(sendInMail({}, INPUT, makeLog())).rejects.toThrow("Unipile InMail API error: 429");
+        await expect(sendInMail({}, INPUT, makeLog())).rejects.toThrow("LinkedIn asked us to slow down (429). Try again in a few minutes.");
 
         expect(releaseCalls()).toHaveLength(1);
         expect(slotRefunds()).toHaveLength(1);
@@ -313,7 +313,7 @@ describe("claim and slot after a failed attempt", () => {
     it("unknown: a 5xx keeps the lead marked, keeps the slot, and records that delivery is unconfirmed", async () => {
         mockFetch({ ok: false, status: 502, body: { detail: "bad gateway" } });
 
-        await expect(sendInMail({}, INPUT, makeLog())).rejects.toThrow("Unipile InMail API error: 502");
+        await expect(sendInMail({}, INPUT, makeLog())).rejects.toThrow("LinkedIn is not responding right now (502). Try again in a few minutes.");
 
         expect(releaseCalls()).toHaveLength(0);
         expect(slotRefunds()).toHaveLength(0);

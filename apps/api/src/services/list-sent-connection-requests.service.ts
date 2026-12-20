@@ -1,6 +1,7 @@
 import { execute, query, queryOne } from "@plutomis/db";
 import { getUnipileConfig } from "../lib/unipile.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 function sheetCampaignId(leadSheet) {
     const id = leadSheet?.campaign_id;
     return id != null && id !== "" ? String(id) : null;
@@ -58,7 +59,7 @@ export async function listSentConnectionRequests(_db, input, log) {
             });
             if (!response.ok) {
                 const text = await response.text();
-                throw new Error(`Unipile ${response.status}: ${text}`);
+                throw new LinkedInServiceError(response.status, text);
             }
             return response.json();
         })();

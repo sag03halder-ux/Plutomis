@@ -4,6 +4,7 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import Fastify from "fastify";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 
 const mocks = vi.hoisted(() => ({ queryOne: vi.fn(), query: vi.fn(), execute: vi.fn(), unipileFetch: vi.fn() }));
 vi.mock("@plutomis/db", () => ({ queryOne: mocks.queryOne, query: mocks.query, execute: mocks.execute, getPool: vi.fn(() => ({})) }));
@@ -56,7 +57,7 @@ describe("chat refresh reads the whole chat list", () => {
         mocks.query.mockImplementation(async (sql: string) => (sql.includes("FROM leads WHERE workspace_id") ? [{ id: LEAD, profile_id: "ACoLead", chat_id: "chat-dead" }, { id: "lead-2", profile_id: "ACoNobody", chat_id: "keep-me" }] : []));
         mocks.execute.mockResolvedValue({ affectedRows: 1 });
         mocks.unipileFetch.mockImplementation(async (path: string) => {
-            if (/\/chats\/chat-dead\/messages/.test(path)) throw new Error("Unipile 404: Chat not found");
+            if (/\/chats\/chat-dead\/messages/.test(path)) throw new LinkedInServiceError(404, "Chat not found");
             if (/\/chats\/chat-new\/messages/.test(path)) return { items: [{ id: "msg1" }, { id: "msg2" }], cursor: null };
             throw new Error(`unexpected ${path}`);
         });

@@ -6,6 +6,7 @@
 import { getUnipileConfig, unipileFetch } from "./unipile.js";
 import { parseAddressList } from "./email-inbox.js";
 import type { NormalizedEmail, OutgoingEmail } from "../services/inbox/email/types.js";
+import { LinkedInServiceError } from "./provider-errors.js";
 
 const attendee = (a: any) => (a && typeof a === "object" ? { address: a.identifier ?? a.email ?? a.address, name: a.display_name ?? a.name } : null);
 const attendees = (list: any) => parseAddressList((Array.isArray(list) ? list : []).map(attendee).filter(Boolean));
@@ -103,7 +104,7 @@ export async function sendUnipileEmail(accountId: string, m: OutgoingEmail): Pro
 export async function fetchUnipileAttachment(accountId: string, emailId: string, attachmentId: string) {
     const { apiKey, apiUrl } = getUnipileConfig();
     const res = await fetch(`${apiUrl}/api/v1/emails/${encodeURIComponent(emailId)}/attachments/${encodeURIComponent(attachmentId)}?account_id=${encodeURIComponent(accountId)}`, { headers: { "X-API-KEY": apiKey } });
-    if (!res.ok) throw new Error(`Unipile ${res.status}`);
+    if (!res.ok) throw new LinkedInServiceError(res.status, "", "email");
     const bytes = Buffer.from(await res.arrayBuffer());
     return { bytes, mime: res.headers.get("content-type"), name: null as string | null };
 }

@@ -32,7 +32,7 @@ A LinkedIn post URL (any type: activity, share, ugcPost).
 ## Steps
 
 1. **Parse URL.** `lib.url_parser.parse_linkedin_url` → `post_urn`.
-2. **Fetch post body.** If `APIFY_TOKEN` is set, call `lib.ApifyClient.fetch_post(url)`. Otherwise ask the user to paste the text.
+2. **Fetch post body.** Ask the user to paste the post text.
 3. **Classify.** Match against the 20 formulas using features:
    - First 2 lines: anaphoric? question? confession? number-led?
    - Body: numbered list? dated receipts? ledger? teardown?

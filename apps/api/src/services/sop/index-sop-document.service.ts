@@ -28,7 +28,7 @@ export async function indexSOPDocument(_db, r2, input, log) {
     let plainText = input.content;
     if (!plainText && fileId) {
         if (!r2) {
-            throw new Error("R2 storage is not configured — cannot download SOP PDF");
+            throw new Error("File storage is not configured, so the document cannot be read.");
         }
         log.info({ bucketId, fileId }, "[INDEX_SOP] Downloading from R2");
         try {

@@ -172,7 +172,7 @@ describe("generateEmbedding", () => {
         json: () => Promise.resolve({ success: false, errors: ["model not found"] }),
       } as Response)
     );
-    await expect(generateEmbedding("test")).rejects.toThrow("Cloudflare AI error");
+    await expect(generateEmbedding("test")).rejects.toThrow("The document search service could not read the text");
   });
 });
 
@@ -229,7 +229,7 @@ describe("indexSOPDocument", () => {
     // Code checks R2 download path first when fileId is present but no content
     await expect(
       indexSOPDocument({}, null, { fileId: FILE_ID }, logMock)
-    ).rejects.toThrow("R2 storage is not configured");
+    ).rejects.toThrow("File storage is not configured");
   });
 
   it("deletes existing sop_chunks before re-indexing", async () => {
@@ -321,7 +321,7 @@ describe("indexSOPDocument removes the PDF once it is indexed", () => {
 
   it("indexing an id whose PDF is already gone says so plainly and keeps the chunks it has", async () => {
     const { downloadR2Object } = await import("../services/sop/r2-storage.js");
-    (downloadR2Object as any).mockRejectedValueOnce(new Error("R2 download failed (404): NoSuchKey"));
+    (downloadR2Object as any).mockRejectedValueOnce(new Error("File storage download failed (404)"));
     await expect(indexSOPDocument({}, r2, { fileId: FILE_ID, fileName: "sop.pdf", workspaceId: WORKSPACE_ID }, logMock)).rejects.toThrow(/no longer stored/);
     expect(executeMock.mock.calls.some(([sql]) => String(sql).includes("DELETE FROM sop_chunks"))).toBe(false);
   });

@@ -1,6 +1,7 @@
 import { queryOne, execute } from "@plutomis/db";
 import { getUnipileConfig } from "../lib/unipile.js";
 import { syncLeadSheetToAppwrite, syncLeadsToAppwrite, } from "./lib/appwrite-sync.js";
+import { plainLinkedInMessage } from "../lib/provider-errors.js";
 function mapConnectionToLead(connection, leadSheetId, workspaceId, assignedAccountId) {
     // profile_id is NOT NULL. Unipile's connections endpoint returns:
     //   - member_id     = real LinkedIn `ACoAA...` ID  (use this for downstream Unipile calls)
@@ -60,7 +61,7 @@ export async function importExistingConnections(_db, input, log) {
     }
     const unipileAccountId = accountRow.account_id;
     if (!unipileAccountId) {
-        return { success: false, error: "LinkedIn account has no Unipile identifier — reconnect the account and retry", error_code: "account_not_linked" };
+        return { success: false, error: "This LinkedIn account is not fully connected. Reconnect it and try again.", error_code: "account_not_linked" };
     }
     await execute("UPDATE lead_sheets SET import_status = ?, import_progress = ? WHERE id = ?", ["in_progress", 0, lead_sheet_id]);
     await syncLeadSheetToAppwrite({ lead_sheet_id, import_status: "in_progress", import_progress: 0 }, log);
@@ -82,10 +83,11 @@ export async function importExistingConnections(_db, input, log) {
         });
         if (!response.ok) {
             const errorText = await response.text();
-            const errorMsg = `${response.status} - ${errorText}`;
+            log?.error?.({ status: response.status, detail: errorText.slice(0, 2000) }, "[IMPORT_CONNECTIONS] LinkedIn refused the connections list");
+            const errorMsg = plainLinkedInMessage(response.status);
             await execute("UPDATE lead_sheets SET import_status = ?, import_last_error = ? WHERE id = ?", ["failed", errorMsg, lead_sheet_id]);
             await syncLeadSheetToAppwrite({ lead_sheet_id, import_status: "failed", import_last_error: errorMsg }, log);
-            return { success: false, error: `Unipile API error: ${errorMsg}`, error_code: "unipile_error", unipile_status: response.status, import_status: "failed" };
+            return { success: false, error: errorMsg, error_code: "unipile_error", unipile_status: response.status, import_status: "failed" };
         }
         const data = await response.json();
         const items = Array.isArray(data.items) ? data.items : [];

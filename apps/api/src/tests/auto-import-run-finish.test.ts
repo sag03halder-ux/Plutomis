@@ -69,10 +69,10 @@ describe("import history rows of background importers", () => {
         let report: any;
         mocks.autoImportLeadsFromUrl.mockImplementation(async (_db: any, input: any) => { report = input.onSettled; return { success: true }; });
         await post("/api/v1/leads/auto-import-url", { target_count: 20, search_params: { account_id: "a1", url: "https://www.linkedin.com/search/results/people/?keywords=x" }, lead_sheet_id: SHEET });
-        report({ status: "failed", created_count: 4, error: "Unipile API error: 429" });
+        report({ status: "failed", created_count: 4, error: "LinkedIn asked us to slow down (429). Try again in a few minutes." });
         await settle();
         const [, args] = finished()[0]!;
-        expect([args[0], args[1], args[2]]).toEqual(["failed", 4, "Unipile API error: 429"]);
+        expect([args[0], args[1], args[2]]).toEqual(["failed", 4, "LinkedIn asked us to slow down (429). Try again in a few minutes."]);
     });
 
     it("post engagers: an importer that ends before the route has recorded the run still closes it", async () => {

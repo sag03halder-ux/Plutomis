@@ -255,7 +255,7 @@ describe.skipIf(!URL_)("message attachments on a real database", () => {
             await setSteps(CAMP, [{ delay: 1, message: "Hi", file_attachments: [ref(f)] }]);
             h.fetch.mockImplementation(async () => new Response("slow down", { status: 429 }));
             const l = await lead(CAMP);
-            expect(await send(l)).toMatchObject({ success: false, error: "Unipile error: 429" });
+            expect(await send(l)).toMatchObject({ success: false, error: "LinkedIn asked us to slow down (429). Try again in a few minutes." });
             expect(await hold(l)).toBeFalsy();
             expect(JSON.parse((await leadRow(l)).sent_follow_up_indexes || "[]")).toEqual([]);
         });

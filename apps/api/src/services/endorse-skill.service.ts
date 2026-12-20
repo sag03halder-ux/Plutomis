@@ -3,6 +3,7 @@ import { getUnipileConfig } from "../lib/unipile.js";
 import { ignoredLeadSkip, isIgnoredLead } from "../lib/lead-ignore.js";
 import { parseJsonStringArray } from "../lib/db-parsers.js";
 import { incrementCampaignMetric } from "./increment-campaign-metric.service.js";
+import { plainLinkedInMessage } from "../lib/provider-errors.js";
 export async function endorseSkill(_db, input, log) {
     const { lead_id, profile_id, account_id, skill_name } = input;
     if (!lead_id) {
@@ -112,7 +113,8 @@ export async function endorseSkill(_db, input, log) {
     });
     if (!response.ok) {
         const errorText = await response.text();
-        return { success: false, error: `Unipile API error: ${response.status} - ${errorText}` };
+        log?.error?.({ status: response.status, detail: errorText.slice(0, 2000) }, "[ENDORSE] LinkedIn refused the endorsement");
+        return { success: false, error: plainLinkedInMessage(response.status) };
     }
     const result = await response.json();
     const now = new Date();

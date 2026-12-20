@@ -36,6 +36,8 @@ const SCENARIOS: { name: string; message: string; history: any[]; role?: string;
 // what master (origin/master 3f3ba764) sent: one hash per scenario, over [first request, second request after a tool call]
 const GOLDEN: Record<string, string> = {
   /*GOLDEN-START*/
+  // INTENTIONALLY changed (fix/no-vendor-names, 2026-12-20): the skill catalog in the system prompt lost the words 'Powered by Apify' and 'Publora' from the skill descriptions
+  // (Community calls neither service). Every scenario carries the catalog, so every hash moved; nothing else in the request changed.
   // INTENTIONALLY changed (Plutomis Community update, 2026-12-20): the assistant is called Pluto instead of Xupy in the prompt and the tool texts. Nothing else moved:
   // the hashes equal the previous code with only that word replaced.
   // INTENTIONALLY changed (chore/rename-plutomis-to-plutomis): the product name in the system prompt is now Plutomis, so every scenario's hash moved. Nothing else in the request changed.
@@ -44,17 +46,17 @@ const GOLDEN: Record<string, string> = {
   // INTENTIONALLY changed (fix/xupy-icp-choice-daily, 2026-11-15): create_lead_sheet's and plan_outreach_in_a_box's descriptions and fields changed (Pluto makes lead
   // lists only from a post link, a search link, the three sync sources or the Daily ICP sheet). Every scenario that offers create_lead_sheet moved; "content" and
   // "viewer" (no create_lead_sheet in their tool set) are unchanged, which shows nothing else in the request changed.
-  "hello": "07d3ebad3cdf441d4a7d5d454831c19b5d949765a62dbb50f2bf605a6b582853",
-  "build": "ecace993df342e32f79075d736828de974204e6afb0f107aa014b7dbdf787dd7",
-  "content": "4de5983cf0629b5f6c1e261a86b3e4099e33d11fb24d7ad551bdef21d15e5999",
-  "tasks": "2200a4bcc61576e463d49d6fd7691a1ae5627e2cccf012709819563e05bbccbf",
+  "hello": "918264f565e0af991f3efd673929ac5593ca13c7779919ce5df1775a7c17b460",
+  "build": "975a7c170ae45ad29bee111620424b1374d2a7bb6feaecc1fefb2c8e6d2e2fad",
+  "content": "309399a737cc2517ae929c99e61a2c9fdb753df618306133139ff7c21444a7a1",
+  "tasks": "58edb6028c400cff2ee1a2b6c9af42f3209c5b33e63c8b7af8f65b0ca111a5ae",
   // INTENTIONALLY changed by the focus-inheritance fix (fix/xupy-focus-and-alert): master offered only the build tools here (no task tool); now every tool is
   // offered because the last turns used tools outside the build set and the message names tasks. Every other hash is still master's.
-  "tenth task after a funnel question": "69d56d226fbd150c366eccd19b059938536e47cc72ab9afaffa42d96a2ff93e8",
-  "yes do it after a build message": "937bc6b112effa18192a7dfebc206ecd795dc797e1ec0a60a0f9ea9f672bda09",
-  "long old results": "eaf45b7fc254f9f8f57daa1a65b5921adcfd0ce45829b78ba8415a182150607a",
-  "viewer": "017f8315b59c368934eeb23a91d4d0955c73d989e287a44933180017b57f0a7a",
-  "page context": "3e9779910c604f6b0c267fedafed2e4c97d475409ba9b62d32953c7a776c245b",
+  "tenth task after a funnel question": "8ccb9d037af858ea1af2f7981219a1ea71ecf64b68d21256449ffa121100361d",
+  "yes do it after a build message": "8c2e0806882c1e475aaf582f2aac16ecd34df5270128c8f25bb26ef9dccb5b4b",
+  "long old results": "3dece630f56fd43da4675fc4946391ece1f8218985ee29a59fff7d5b3b350222",
+  "viewer": "ade74481d028fa30126e67beee37fbc1df7004c40ff063a62ddf696342f3ad17",
+  "page context": "4f618ea7a728a964eba509130d00a526fa7db17e9da4fae80b3c3865cf6fb929",
   // INTENTIONALLY changed (feat/daily-icp-posts-champions, 2026-11-19): the Daily ICP schema in create_lead_sheet gained `sources` and `post_keywords`
   // (people posting about the problem, people who know you and changed jobs). Only scenarios that offer create_lead_sheet moved.
   /*GOLDEN-END*/

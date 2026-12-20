@@ -4,6 +4,7 @@ import { getUnipileConfig } from "../lib/unipile.js";
 import { getProfileIdFromProfile, filterByLeadSheetProfileDedup, markProfileImported, loadLeadSheetProfileIds, } from "./lib/lead-dedup.js";
 import { syncLeadSheetToAppwrite, syncCampaignToAppwrite, syncLeadsToAppwrite, } from "./lib/appwrite-sync.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const buildLeadFromProfile = (profile, campaignId, leadSheetId, workspaceId) => {
     const profileId = profile.id || profile.profile_id || profile.member_urn || "";
@@ -117,7 +118,7 @@ export async function autoImportGroupMembers(_db, input, log) {
         });
         if (!response.ok) {
             const text = await response.text();
-            throw new Error(`Unipile API error: ${response.status} - ${text}`);
+            throw new LinkedInServiceError(response.status, text);
         }
         const data = await response.json();
         const profiles = Array.isArray(data.items) ? data.items : [];

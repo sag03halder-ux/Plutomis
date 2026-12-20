@@ -45,7 +45,7 @@ import { createHash } from "node:crypto";
 import { verifyWorkspaceAccess } from "../../middleware/workspace-guard.js";
 import { hideForeignReferencesOnRoutes } from "../../lib/tenant-references.js";
 import { parseWithViolations, violationBody } from "../../lib/limits-zod.js";
-import { CHANNELS, CONSENT_VERSION, DISCLOSURE, consentBody, consentNotice, createSessionBody, finalizeBody, listNotesQuery, pairingExchangeBody, patchNoteBody, settingsBody } from "../../lib/meeting-notes.js";
+import { CHANNELS, CONSENT_VERSION, buildDisclosure, transcriptionServiceName, consentBody, consentNotice, createSessionBody, finalizeBody, listNotesQuery, pairingExchangeBody, patchNoteBody, settingsBody } from "../../lib/meeting-notes.js";
 import { MeetingNotesError, forbidden, invalid } from "../../services/meeting-notes/errors.js";
 import { grantRequestedScopes } from "../../services/extension/device-scope.service.js";
 import { authenticateDevice, exchangePairing, listDevices, revokeDevice, startPairing, type Ctx, type DeviceAuth } from "../../services/meeting-notes/devices.service.js";
@@ -127,7 +127,7 @@ const meetingNotesRoutes = async (fastify: any) => {
             // automatic recording of calendar meetings: the workspace switch, and never for a viewer
             const autoSwitch = (await getSettings(d(request).workspaceId)).allow_auto_record === true;
             const autoRecord = { allowed: autoSwitch && d(request).role !== "viewer", workspace_switch: autoSwitch, window: { before_min: AUTO_WINDOW.beforeMin, after_min: AUTO_WINDOW.afterMin } };
-            return reply.send({ success: true, workspace: { id: d(request).workspaceId, name: ws?.name ?? null }, user_id: d(request).userId, other_recordings: otherRecordings, auto_record: autoRecord, usage: await usageSummary(d(request).workspaceId), consent_notice: CONSENT_NOTICE, disclosure: DISCLOSURE, consent: { version: CONSENT_VERSION, accepted: await hasConsent(d(request).workspaceId, d(request).userId) } });
+            return reply.send({ success: true, workspace: { id: d(request).workspaceId, name: ws?.name ?? null }, user_id: d(request).userId, other_recordings: otherRecordings, auto_record: autoRecord, usage: await usageSummary(d(request).workspaceId), consent_notice: CONSENT_NOTICE, disclosure: buildDisclosure(), audio_service: transcriptionServiceName(), consent: { version: CONSENT_VERSION, accepted: await hasConsent(d(request).workspaceId, d(request).userId) } });
         }));
         dev.post("/api/v1/meeting-notes/device/consent", limited(20, "mn-dev"), handle(async (request: any, reply: any) => {
             const body = parseWithViolations(consentBody, request.body ?? {}, reply);
@@ -203,7 +203,7 @@ const meetingNotesRoutes = async (fastify: any) => {
         }));
         api.get("/api/v1/meeting-notes/settings", handle(async (request: any, reply: any) => {
             const ctx = ctxOf(request);
-            return reply.send({ success: true, settings: await getSettings(ctx.workspaceId), usage: await usageSummary(ctx.workspaceId), consent_notice: CONSENT_NOTICE, disclosure: DISCLOSURE, consent: { version: CONSENT_VERSION, accepted: await hasConsent(ctx.workspaceId, ctx.userId) }, max_upload_mb: Math.floor(maxUploadBytes() / 1024 / 1024), can_manage: isAdminRole(ctx.role) });
+            return reply.send({ success: true, settings: await getSettings(ctx.workspaceId), usage: await usageSummary(ctx.workspaceId), consent_notice: CONSENT_NOTICE, disclosure: buildDisclosure(), audio_service: transcriptionServiceName(), consent: { version: CONSENT_VERSION, accepted: await hasConsent(ctx.workspaceId, ctx.userId) }, max_upload_mb: Math.floor(maxUploadBytes() / 1024 / 1024), can_manage: isAdminRole(ctx.role) });
         }));
         api.put("/api/v1/meeting-notes/settings", handle(async (request: any, reply: any) => {
             const ctx = ctxOf(request);
