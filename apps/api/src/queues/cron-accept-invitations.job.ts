@@ -2,11 +2,12 @@ import { query, queryOne, execute } from "@plutomis/db";
 import { getQueueWaitingCount, parseMaxWaitingBacklog, } from "../lib/queue-dispatch.js";
 import { isWithinWorkingHours } from "../lib/working-hours.js";
 import { acceptInvitation } from "../services/accept-invitation.service.js";
+import { upstreamStatus } from "../lib/provider-errors.js";
 export const CRON_ACCEPT_INVITATIONS_JOB = "cron:accept-invitations";
-/** Unipile's answer when the invitation is no longer there (withdrawn by the sender, expired, or already handled on LinkedIn). */
+/** The connection service's answer when the invitation is no longer there (withdrawn by the sender, expired, or already handled on LinkedIn). */
 export function invitationGone(err: any): boolean {
-    const m = /Unipile API error: (\d{3})/.exec(String(err?.message ?? ""));
-    return !!m && (m[1] === "404" || m[1] === "410");
+    const status = upstreamStatus(err);
+    return status === 404 || status === 410;
 }
 export async function runCronAcceptInvitationsJob(db, actionQueue, log, options) {
     log?.info("Running cron:accept-invitations");

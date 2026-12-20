@@ -6,6 +6,7 @@ import { getProfileIdFromProfile, queryExistingLeadsByProfileIds, filterByLeadSh
 import { toNetworkDistance, toLanguageCodes, toPlainIdList, toCompanyType, unsupportedExcludes, unsupportedExcludeMessage } from "../lib/salesnav-filters.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
 import { syncLeadSheetToAppwrite, syncCampaignToAppwrite, syncLeadsToAppwrite, } from "./lib/appwrite-sync.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const cleanArray = (arr) => Array.isArray(arr) ? arr.filter((value) => value !== null && value !== undefined && value !== "") : [];
 export const buildSalesNavigatorPayload = (params) => {
@@ -451,7 +452,7 @@ export async function autoImportLeads(db, input, log) {
                     });
                     if (!r.ok) {
                         const text = await r.text();
-                        throw new Error(`Unipile API error: ${r.status} - ${text}`);
+                        throw new LinkedInServiceError(r.status, text);
                     }
                     const j = await r.json();
                     return {

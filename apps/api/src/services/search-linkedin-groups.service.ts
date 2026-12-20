@@ -1,5 +1,6 @@
 import { getUnipileConfig } from "../lib/unipile.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 export async function searchLinkedInGroups(input, log) {
     const { keywords, account_id, cursor_id } = input;
     const { apiKey, apiUrl } = getUnipileConfig();
@@ -26,7 +27,7 @@ export async function searchLinkedInGroups(input, log) {
     });
     if (!response.ok) {
         const text = await response.text();
-        throw new Error(`Unipile API error: ${response.status} - ${text}`);
+        throw new LinkedInServiceError(response.status, text);
     }
     const data = await response.json();
     log.info({ count: data.items?.length || 0 }, "[SEARCH] LinkedIn groups search completed");

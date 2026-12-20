@@ -26,6 +26,7 @@ function isClosedProfileError(invite) {
 }
 import { ignoredLeadSkip, isIgnoredLead } from "../lib/lead-ignore.js";
 import { recordLeadStage } from "./funnel/stage-events.js";
+import { LinkedInServiceError, plainLinkedInMessage } from "../lib/provider-errors.js";
 /**
  * A queued request is only a PLAN made some time ago by the cron. Before anything goes to LinkedIn the worker looks at the world
  * again: the lead must still be waiting for its connection request (not sent by an earlier duplicate, accepted, replied, ignored or
@@ -175,7 +176,7 @@ export async function sendConnectionRequest(_db: any, input: any, log: any, opts
         // hour against LinkedIn) and every other lead on the account starved behind it.
         const permanentTypes = ["errors/invalid_recipient", "errors/resource_not_found", "errors/cannot_resend_yet", "errors/invalid_profile"];
         if (invite.status === 404 || permanentTypes.includes(String(errType))) {
-            const reason = String(body?.detail || body?.title || errType || `Unipile ${invite.status}`).slice(0, 250);
+            const reason = String(body?.detail || body?.title || errType || plainLinkedInMessage(invite.status)).slice(0, 250);
             await execute("UPDATE leads SET status = ?, error_message = ?, updated_at = ? WHERE id = ?", [LEAD_STATUS.FAILED ?? "failed", reason, new Date(), lead_id]);
             return {
                 success: false,
@@ -188,7 +189,7 @@ export async function sendConnectionRequest(_db: any, input: any, log: any, opts
         // Possibly temporary (rate limit, 5xx, account problem): send the lead to the back of the queue so one bad
         // lead cannot hold up the rest, then let the job fail and retry as before.
         await execute("UPDATE leads SET updated_at = ? WHERE id = ?", [new Date(), lead_id]);
-        throw new Error(`Unipile invite failed: ${invite.status} ${JSON.stringify(body)}`);
+        throw new LinkedInServiceError(invite.status, JSON.stringify(body));
     }
     const now = new Date();
     // FIXED: Extract invitation_id from response (matching v1 behavior)

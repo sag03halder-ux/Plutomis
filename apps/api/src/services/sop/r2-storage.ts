@@ -51,7 +51,7 @@ export async function downloadR2Object(r2, bucketId, fileId) {
     const response = await fetch(url, { method: "GET", headers });
     if (!response.ok) {
         const text = await response.text();
-        throw new Error(`R2 download failed (${response.status}): ${text}`);
+        throw Object.assign(new Error(`File storage download failed (${response.status}).`), { detail: text.slice(0, 2000) });
     }
     return Buffer.from(await response.arrayBuffer());
 }

@@ -36,7 +36,7 @@ export async function generateGroqResponse(payload: {
   });
 
   if (!response.ok) {
-    throw new Error(`Groq generate-text failed: ${response.status}`);
+    throw new Error(`Text generation failed: ${response.status}`);
   }
 
   const body = await response.json();

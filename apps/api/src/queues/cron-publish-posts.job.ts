@@ -98,7 +98,7 @@ export async function runCronPublishPostsJob(db, actionQueue, log, options, deps
         }
         // ---- Pre-flight: account must be present, active, and have a Unipile id ----
         if (!post.unipile_account_id) {
-            const err = "LinkedIn account has no Unipile account_id — re-connect required";
+            const err = "This LinkedIn account is not fully connected. Reconnect it and try again.";
             log?.error({ post_id: post.id, linkedin_account_id: post.linkedin_account_id }, err);
             await markFailed(db, post.id, err);
             results.failed++;

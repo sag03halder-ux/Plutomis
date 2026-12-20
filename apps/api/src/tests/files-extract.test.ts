@@ -155,11 +155,11 @@ describe("runFileExtract", () => {
     });
     it("a download failure marks the file failed with the reason", async () => {
         db.queryOne.mockResolvedValue(FILE);
-        const out = await runFileExtract(null, { file_id: "f1", workspace_id: "ws-a" }, { warn: vi.fn() }, async () => { throw new Error("R2 download failed (500)"); });
+        const out = await runFileExtract(null, { file_id: "f1", workspace_id: "ws-a" }, { warn: vi.fn() }, async () => { throw new Error("File storage download failed (500)"); });
         expect(out.status).toBe("failed");
         const last = db.execute.mock.calls.filter((c) => String(c[0]).startsWith("UPDATE files SET extracted_text_status")).pop()!;
         expect(last[1][0]).toBe("failed");
-        expect(last[1][2]).toContain("R2 download failed");
+        expect(last[1][2]).toContain("File storage download failed");
     });
     it("a file deleted while extracting is not indexed", async () => {
         db.queryOne.mockResolvedValueOnce(FILE).mockResolvedValueOnce(null);

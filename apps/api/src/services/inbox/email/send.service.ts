@@ -363,7 +363,7 @@ export async function dispatchOutbox(id: string, deps: { log?: any; r2?: any } =
     try {
         const providers = emailProviders();
         if (account.inbox_kind === "unipile" || account.provider === "unipile") {
-            if (!account.external_account_id) throw new Error("This Unipile email account has no Unipile account id");
+            if (!account.external_account_id) throw new Error("This email account is not fully connected. Reconnect it and try again.");
             const r = await providers.unipile.send(account.external_account_id, out);
             providerId = r.providerId;
             providerMessageId = r.messageId ?? providerMessageId;

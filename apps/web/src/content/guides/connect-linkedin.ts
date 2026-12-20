@@ -15,7 +15,7 @@ export const connectLinkedin: Guide = {
     { type: "diagram", id: "connect-flow", caption: "You press Connect, sign in on the secure page, and come back to your accounts." },
     { type: "steps", items: [
       { title: "Open LinkedIn accounts", body: "Go to [LinkedIn accounts](/accounts). You need an active plan or a running trial to connect. Without one the button says Upgrade to Connect." },
-      { title: "Press Connect Account", body: "You are sent to a sign in page run by our LinkedIn connection provider, Unipile. You sign in there. When it finishes you land back in Plutomis." },
+      { title: "Press Connect Account", body: "You are sent to a secure sign in page for your LinkedIn account. You sign in there. When it finishes you land back in Plutomis." },
       { title: "Wait for the confirmation", body: "A short screen confirms the account and then takes you to the accounts list. The account shows as Active." },
     ] },
     { type: "callout", tone: "why", title: "Seats", text: "Each connected LinkedIn account uses one seat. The seat bar on the accounts page counts accounts across all your workspaces. If you connect more accounts than you have seats, it tells you, and you can add seats in Billing." },

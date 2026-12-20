@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { GOOD, llmOk, sopFixture, TWO_FACTS, type Fixture } from "./helpers/sop-fixture.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 
 const URL_ = process.env.SOP_FOLLOWUP_TEST_DATABASE_URL;
 
@@ -159,8 +160,8 @@ describe.skipIf(!URL_)("AI follow-ups: name and facts (real database)", () => {
     describe("thin data and why", () => {
         it("a lead with nothing but a name, when LinkedIn would not give About and posts (rate limit): the reason says so, and the model is not asked", async () => {
             const lead = await F.lead(CAMP, { headline: null, occupation: null, current_company: null, location: null });
-            mocks.profile.mockRejectedValue(Object.assign(new Error("Unipile 429 Too Many Requests"), { status: 429 }));
-            mocks.posts.mockRejectedValue(Object.assign(new Error("Unipile 429 Too Many Requests"), { status: 429 }));
+            mocks.profile.mockRejectedValue(new LinkedInServiceError(429, "Too Many Requests"));
+            mocks.posts.mockRejectedValue(new LinkedInServiceError(429, "Too Many Requests"));
             await send(lead);
             expect(mocks.llm).not.toHaveBeenCalled();
             expect(sent[0]).toMatch(/^Hi Jordan, did you see my note/);
@@ -176,8 +177,8 @@ describe.skipIf(!URL_)("AI follow-ups: name and facts (real database)", () => {
         });
         it("when only the headline is there and About could not be read, the message is still written with the name and that fact", async () => {
             const lead = await F.lead(CAMP, { current_company: null, occupation: null, location: null });
-            mocks.profile.mockRejectedValue(new Error("Unipile 500 boom"));
-            mocks.posts.mockRejectedValue(new Error("Unipile 500 boom"));
+            mocks.profile.mockRejectedValue(new LinkedInServiceError(500, "boom"));
+            mocks.posts.mockRejectedValue(new LinkedInServiceError(500, "boom"));
             mocks.llm.mockResolvedValue(llmOk(NO_GREETING, [{ source: "lead", quote: "Head of Sales at Northwind" }]));
             await send(lead);
             expect(sent).toEqual([`Hi Jordan,\n${NO_GREETING}`]);

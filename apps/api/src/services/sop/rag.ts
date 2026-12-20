@@ -1,5 +1,10 @@
 import { execute } from "@plutomis/db";
 import { sopBucketId, workspaceOwnsStorageObject } from "../../lib/storage-objects.js";
+
+/** An error from the document search service in plain words. The service's own answer stays on `detail` (for the server log), out of the message. */
+function searchServiceError(what: string, status: number, detail: string): Error {
+    return Object.assign(new Error(`${what} (${status}). Try again in a few minutes.`), { detail: detail.slice(0, 2000) });
+}
 function getCfConfig() {
     const indexName = process.env.CF_VECTORIZE_INDEX_NAME;
     const accountId = process.env.CF_ACCOUNT_ID;
@@ -21,15 +26,15 @@ export async function generateEmbedding(text) {
         body: JSON.stringify({ text: [text] }),
     });
     if (!response.ok) {
-        throw new Error(`Cloudflare AI API error: ${response.status} - ${await response.text()}`);
+        throw searchServiceError("The document search service could not read the text", response.status, await response.text());
     }
     const result = (await response.json());
     if (!result.success) {
-        throw new Error(`Cloudflare AI error: ${JSON.stringify(result.errors)}`);
+        throw searchServiceError("The document search service could not read the text", 200, JSON.stringify(result.errors));
     }
     const embedding = result.result?.data?.[0];
     if (!embedding) {
-        throw new Error("Unexpected Cloudflare AI response format");
+        throw new Error("The document search service answered in an unexpected form.");
     }
     return embedding;
 }
@@ -64,7 +69,7 @@ export async function storeVectorsInVectorize(vectors) {
         body: ndjsonBody,
     });
     if (!response.ok) {
-        throw new Error(`Cloudflare Vectorize error: ${response.status} - ${await response.text()}`);
+        throw searchServiceError("The document search service could not save the document", response.status, await response.text());
     }
     return response.json();
 }
@@ -95,7 +100,7 @@ export async function searchVectorize(queryEmbedding, topK = 5, options = {}) {
         body: JSON.stringify(requestBody),
     });
     if (!response.ok) {
-        throw new Error(`Cloudflare Vectorize query error: ${response.status} - ${await response.text()}`);
+        throw searchServiceError("The document search service could not run the search", response.status, await response.text());
     }
     const result = (await response.json());
     return result.result?.matches ?? [];
@@ -116,7 +121,7 @@ export async function deleteDocumentVectors(fileId, totalChunks, log) {
             body: JSON.stringify({ ids: batch }),
         });
         if (!response.ok) {
-            throw new Error(`Vectorize delete error: ${response.status} - ${await response.text()}`);
+            throw searchServiceError("The document search service could not remove the document", response.status, await response.text());
         }
         const result = (await response.json());
         totalDeleted += result.result?.deleted ?? batch.length;
@@ -148,7 +153,7 @@ export async function deleteDocumentVectorsBySearch(fileId, log) {
             body: JSON.stringify({ ids: batch }),
         });
         if (!response.ok) {
-            throw new Error(`Vectorize delete error: ${response.status} - ${await response.text()}`);
+            throw searchServiceError("The document search service could not remove the document", response.status, await response.text());
         }
         const result = (await response.json());
         totalDeleted += result.result?.deleted ?? batch.length;

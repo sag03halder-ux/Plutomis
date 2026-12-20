@@ -4,6 +4,7 @@ import { getUnipileConfig } from "../lib/unipile.js";
 import { resolveLeadSheetId, requireLeadSheetIdForDedup, getProfileIdFromReactionItem, queryExistingLeadsByProfileIds, filterByLeadSheetProfileDedup, markProfileImported, } from "./lib/lead-dedup.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
 import { syncLeadSheetToAppwrite, syncCampaignToAppwrite, syncLeadsToAppwrite, } from "./lib/appwrite-sync.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const buildLeadFromReaction = (reaction, campaignId, leadSheetId, workspaceId) => {
     const author = reaction.author || {};
@@ -116,7 +117,7 @@ export async function autoImportPostEngagers(_db, input, log) {
     });
     if (!response.ok) {
         const text = await response.text();
-        throw new Error(`Unipile API error: ${response.status} - ${text}`);
+        throw new LinkedInServiceError(response.status, text);
     }
     const data = await response.json();
     const items = Array.isArray(data.items) ? data.items : [];
@@ -198,7 +199,7 @@ export async function autoImportPostEngagers(_db, input, log) {
                     });
                     if (!batchResponse.ok) {
                         const text = await batchResponse.text();
-                        throw new Error(`Unipile API error: ${batchResponse.status} - ${text}`);
+                        throw new LinkedInServiceError(batchResponse.status, text);
                     }
                     const batchData = await batchResponse.json();
                     const batchItems = Array.isArray(batchData.items) ? batchData.items : [];

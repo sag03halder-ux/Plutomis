@@ -88,7 +88,7 @@ describe("Unipile account client (shapes from unipile-node-sdk 1.9.3)", () => {
     it("a network failure is a plain error", async () => {
         const c = createUnipileAccountsClient((async () => { throw new TypeError(`fetch failed ${LI_AT}`); }) as any);
         const r = await c.connectWithCookie({ accessToken: LI_AT });
-        expect(r).toEqual({ kind: "error", status: 0, type: "network", message: "Cannot reach Unipile" });
+        expect(r).toEqual({ kind: "error", status: 0, type: "network", message: "Cannot reach the LinkedIn service" });
     });
     it("interpretAccountAnswer and scrubSecrets", () => {
         expect(interpretAccountAnswer(201, {}, null).kind).toBe("error");

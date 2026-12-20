@@ -156,7 +156,7 @@ export function signObjectRequest(
 export async function r2PutObject(r2: R2Config, key: string, body: Buffer, contentType: string): Promise<void> {
     const { url, headers } = signObjectRequest(r2, "PUT", key, { body, contentType });
     const res = await fetch(url, { method: "PUT", headers, body: new Uint8Array(body) });
-    if (!res.ok) throw new Error(`R2 upload failed (${res.status})`);
+    if (!res.ok) throw new Error(`File storage upload failed (${res.status})`);
 }
 
 export async function r2GetObject(r2: R2Config, key: string): Promise<Response> {
@@ -166,7 +166,7 @@ export async function r2GetObject(r2: R2Config, key: string): Promise<Response> 
 
 export async function r2GetObjectBuffer(r2: R2Config, key: string): Promise<Buffer> {
     const res = await r2GetObject(r2, key);
-    if (!res.ok) throw new Error(`R2 download failed (${res.status})`);
+    if (!res.ok) throw new Error(`File storage download failed (${res.status})`);
     return Buffer.from(await res.arrayBuffer());
 }
 

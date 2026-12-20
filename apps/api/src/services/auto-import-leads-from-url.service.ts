@@ -4,6 +4,7 @@ import { getUnipileConfig } from "../lib/unipile.js";
 import { queryExistingLeadsByProfileIds, filterByLeadSheetProfileDedup, markProfileImported } from "./lib/lead-dedup.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
 import { syncLeadSheetToAppwrite, syncCampaignToAppwrite, syncLeadsToAppwrite, } from "./lib/appwrite-sync.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // V1 uses 'name', V2 uses 'full_name'. We store BOTH so reads from either side work.
 const buildLeadFromProfile = (profile, campaignId, leadSheetId, workspaceId) => {
@@ -133,7 +134,7 @@ async function runBackgroundImport(params) {
             if (!response.ok) {
                 const text = await response.text();
                 log.error(`[URL_IMPORT] API ERROR: ${response.status} - ${text}`);
-                throw new Error(`Unipile API error: ${response.status} - ${text}`);
+                throw new LinkedInServiceError(response.status, text);
             }
             const data = await response.json();
             log.info(`[URL_IMPORT] API RESPONSE RECEIVED`);

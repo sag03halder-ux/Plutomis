@@ -2,6 +2,7 @@ import { queryOne, execute } from "@plutomis/db";
 import { getUnipileConfig } from "../lib/unipile.js";
 import { incrementCampaignMetric } from "./increment-campaign-metric.service.js";
 import { recordLeadStage } from "./funnel/stage-events.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 export async function acceptInvitation(_db, input, log) {
     const { lead_id, action, campaign_id: passedCampaignId } = input;
     const lead = await queryOne("SELECT * FROM leads WHERE id = ?", [lead_id]);
@@ -52,7 +53,7 @@ export async function acceptInvitation(_db, input, log) {
     // of silently sending the DB UUID.
     const accountId = linkedInAccount.account_id;
     if (!accountId) {
-        return { success: false, error: `LinkedIn account ${linkedInAccount.id} has no Unipile account_id — re-connect required` };
+        return { success: false, error: "This LinkedIn account is not fully connected. Reconnect it and try again." };
     }
     const { apiUrl, apiKey } = getUnipileConfig();
     log.info({ lead_id, action, invitation_id: lead.invitation_id }, `[ACCEPT_INVITATION] ${action === "accept" ? "Accepting" : "Declining"} invitation`);
@@ -153,7 +154,7 @@ export async function acceptInvitation(_db, input, log) {
     if (!response.ok) {
         const errorText = await response.text();
         log.error({ status: response.status, error: errorText }, "[ACCEPT_INVITATION] Unipile API error");
-        throw new Error(`Unipile API error: ${response.status} - ${errorText}`);
+        throw new LinkedInServiceError(response.status, errorText);
     }
     const result = await response.json();
     log.info({ result }, "[ACCEPT_INVITATION] Success");

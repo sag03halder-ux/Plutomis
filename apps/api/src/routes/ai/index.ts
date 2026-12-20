@@ -71,7 +71,8 @@ const aiRoutes = async (fastify) => {
             .parse(request.body);
         const client = createGroqClient();
         if (!client) {
-            return reply.code(503).send({ success: false, error: "GROQ_API_KEY not set" });
+            request.log.warn("[ai] GROQ_API_KEY is not set, so the AI request was refused");
+            return reply.code(503).send({ success: false, error: "AI is not set up on this server yet. Ask your administrator to add the AI key." });
         }
         const model = body.model ?? GROQ_REWRITE_MODEL;
         try {

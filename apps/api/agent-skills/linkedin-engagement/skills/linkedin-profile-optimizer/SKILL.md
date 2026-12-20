@@ -16,7 +16,7 @@ Audit the nine components of a LinkedIn profile (photo, banner, headline, About,
 
 ## Input
 
-**Paste the profile, do not just link it.** The read layer covers posts, comments and engagers; there is no profile actor, so a profile URL cannot be fetched, with an APIFY_TOKEN or without one. Open the profile, copy the sections, paste them in. Screenshots of the visual parts work too.
+**Paste the profile, do not just link it.** A profile URL cannot be fetched. Open the profile, copy the sections, paste them in. Screenshots of the visual parts work too.
 
 - Profile text: headline, About, Experience entries, Skills, custom URL
 - The visual three (photo, banner, Featured): screenshots, or a sentence describing each

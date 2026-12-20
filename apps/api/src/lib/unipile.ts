@@ -1,4 +1,5 @@
 import { recordUnipileEvent, unipileAccountFromUrl } from "../services/ops-recorder.service.js";
+import { LinkedInServiceError, plainLinkedInMessage, serviceOfPath } from "./provider-errors.js";
 
 export function getUnipileConfig() {
     const apiKey = process.env.UNIPILE_API_KEY;
@@ -33,7 +34,7 @@ export async function unipileFetch(path, options = {}) {
         const text = await res.text();
         // counted per account and day for the admin overview (429 = told to slow down); never blocks the error below
         void recordUnipileEvent(unipileAccountFromUrl(url), res.status);
-        throw new Error(`Unipile ${res.status}: ${text}`);
+        throw new LinkedInServiceError(res.status, text, serviceOfPath(url));
     }
     return res.json();
 }
@@ -222,11 +223,11 @@ export async function createLinkedInPost(params) {
         /* keep as text */
     }
     if (!res.ok) {
-        // Try to extract Unipile's error fields for a friendly message.
+        // Try to extract the provider's error fields for a friendly message.
         // Unipile returns either { detail, message } (validation errors) or
         // { type: "errors/invalid_credentials", title, status } (auth/provider
         // errors). Prefer the most descriptive field available.
-        let friendly = `Unipile API error (HTTP ${res.status})`;
+        let friendly = plainLinkedInMessage(res.status);
         if (typeof body === "object" && body !== null) {
             const b = body;
             if (typeof b.detail === "string")
@@ -256,7 +257,7 @@ export async function createLinkedInPost(params) {
         return {
             ok: false,
             status: res.status,
-            error: "Unipile returned 2xx but no post id / social_id",
+            error: "LinkedIn accepted the post but did not return its id.",
             body,
         };
     }

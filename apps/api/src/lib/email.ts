@@ -126,6 +126,6 @@ export async function sendEmail({ to, subject, html, from, fromName, smtpSetting
     }
     catch (error) {
         log?.error({ error }, "AWS SES send failed");
-        return { success: false, error: error?.message || "AWS SES error" };
+        return { success: false, error: error?.message || "The email could not be sent" };
     }
 }

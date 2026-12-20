@@ -8,7 +8,7 @@ Five skills pull text nobody on your side authored straight into the model's
 context: `linkedin-comment-drafter`, `linkedin-reply-handler`,
 `linkedin-hook-extractor`, `linkedin-thread-monitor` and
 `linkedin-engager-analytics`. Post bodies, comment threads, profile headlines
-and engager names all arrive from Apify exactly as the person on LinkedIn typed
+and engager names all arrive exactly as the person on LinkedIn typed
 them.
 
 The same agent that reads that text can also publish to the user's LinkedIn

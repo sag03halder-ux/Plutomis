@@ -1,11 +1,11 @@
 ---
 name: linkedin-reply-handler
-description: "Draft a reply to one LinkedIn comment from its URL, or sweep a whole thread from just the post URL and draft a reply to every comment worth answering, in one batch. Use for replying to a comment, following an author reply, or clearing all comments on a post. Resolves the correct parentComment (LinkedIn flattens threads to 2 levels), filters low-value comments before a sweep, and posts via Publora on approval. Not for top-level comments (use linkedin-comment-drafter)."
+description: "Draft a reply to one LinkedIn comment from its URL, or sweep a whole thread from just the post URL and draft a reply to every comment worth answering, in one batch. Use for replying to a comment, following an author reply, or clearing all comments on a post. Resolves the correct parentComment (LinkedIn flattens threads to 2 levels), filters low-value comments before a sweep, and posts on approval. Not for top-level comments (use linkedin-comment-drafter)."
 ---
 
 # LinkedIn Reply Handler
 
-Drafts a reply to a specific LinkedIn comment, or sweeps an entire comment thread (every top-level comment and its replies) from just the post URL and drafts a reply to each one worth answering. Both modes correctly handle LinkedIn's 2-level thread flattening: if you're replying to a reply, the Publora API needs the TOP-level comment URN as `parentComment`, not the reply's URN.
+Drafts a reply to a specific LinkedIn comment, or sweeps an entire comment thread (every top-level comment and its replies) from just the post URL and drafts a reply to each one worth answering. Both modes correctly handle LinkedIn's 2-level thread flattening: if you're replying to a reply, LinkedIn needs the TOP-level comment URN as `parentComment`, not the reply's URN.
 
 ## When to use
 
@@ -34,7 +34,7 @@ Either shape works:
 - 1-2 reply drafts, 150-300 chars each
 - Reaction suggestion for the comment being replied to (always react before replying)
 - Thread context summary (who said what, when)
-- Approval card → on user "post", fires reaction + reply via Publora
+- Approval card → on user "post", fires reaction + reply
 
 **Whole thread:**
 - A filtered roster: how many comments were fetched, how many were filtered out and why, how many drafts follow
@@ -47,21 +47,21 @@ Either shape works:
 **Voice profile first (all drafts, both modes).** If `../../references/voice-profile.md` has `filled: yes`, load it and match the user's voice fingerprint, hard rules, and CTA/link style throughout. If it is not filled, mention once that `linkedin-humanizer --mode profile` can learn their voice from a few posts, then proceed with the generic voice rules. If `../../references/story-bank.md` has `filled: yes`, load it too and take concrete details (numbers, dates, named projects) from there instead of asking mid-draft. Never invent a figure that is not in it; if the bank has nothing that fits, ask the user or offer `linkedin-interviewer`.
 
 1. **Parse the URL.** `lib.url_parser.parse_linkedin_url` returns `post_urn`, `comment_id`, `comment_urn`.
-2. **Determine thread structure.** If `APIFY_TOKEN` is set, call `lib.ApifyClient.fetch_post_comments(post_id=post_urn, max_items=50)` and locate the comment by `comment_id`. Otherwise ask the user to paste the relevant slice of the thread. **With the Apify MCP connector available instead of a token**, read the same comments through its tool and drop the run-summary row before using them, per `../../references/mcp-read-layer.md`; that is the only read path on claude.ai. Figure out whether the target is:
+2. **Determine thread structure.** Ask the user to paste the relevant slice of the thread. Figure out whether the target is:
    - a top-level comment (parentComment = this comment's URN when replying)
    - a reply to a top-level comment (parentComment = the TOP comment's URN, not this reply's URN. LinkedIn flattens)
 3. **Read the full context.** Author post text, top-level comment text, any intermediate replies. Include the user's own prior comment if they're in the thread.
 4. **Draft the reply.** Follow the engagement templates in `references/reply-templates.md`. If the counterpart asked a question, answer it directly. If they pushed back, concede then sharpen.
 5. **Humanizer pass.** Scrub 2026 AI vocab by density, cap em dashes (about one per 100 words), fix only machine-flat rhythm and never manufacture sentence-length variance. Canonical rules: `linkedin-humanizer` V3.
 6. **Approval card.** Include thread preview (who said what in last 3 turns), the draft, reaction suggestion, and the parentComment URN we'll send.
-7. **On approval.** Call `lib.publish(kind="reply", draft_text=<approved>, target_url=<comment_url>, post_urn=<urn>, platform_id=<id>, parent_comment=<top_level_comment_urn>, reaction_type=<chosen>)`. The wrapper handles Publora / manual / diy routing.
+7. **On approval.** Call `lib.publish(kind="reply", draft_text=<approved>, target_url=<comment_url>, post_urn=<urn>, platform_id=<id>, parent_comment=<top_level_comment_urn>, reaction_type=<chosen>)`. The wrapper handles manual / diy routing.
 
 ## Steps — whole thread
 
 Same voice-profile-first rule applies. Then:
 
 1. **Parse the post URL.** `lib.url_parser.parse_linkedin_url` to get `post_urn`. If the URL is a reshare, resolve the canonical original post first — see "Reshare gotcha" below — comments live on the original, not the reshare's activity id.
-2. **Fetch the full comment tree.** Call `lib.ApifyClient.fetch_post_comments(post_id=<post_urn or resolved canonical id>, max_items=100)` Comments come back sorted by most relevant, which is what surfaces the reply threads the parentComment rule needs; pass `sort_order="most recent"` if the user explicitly wants the newest first. If `APIFY_TOKEN` is not set, ask the user to paste the comment list (name + text per comment is enough; nested replies noted as such).
+2. **Fetch the full comment tree.** Ask the user to paste the comment list (name + text per comment is enough; nested replies noted as such).
 3. **Flatten the tree into a reply queue.** For each top-level comment, queue the comment itself plus every reply under it. Each queue entry carries: `comment_id` (the one being replied to), `top_level_comment_id` (for the flattening rule below), author name, comment text, and depth.
 4. **Filter out low-value comments.** Drop anything matching `references/filtering-rules.md`: plain "thanks for sharing" / generic praise with no content, duplicate or near-duplicate text already filtered elsewhere in the thread, spam or engagement-bait patterns, and comments from the user's own account (don't reply to yourself). Report the drop count and a one-line reason per category — don't silently discard.
 5. **Draft each remaining reply.** For every surviving queue entry, follow the same `references/reply-templates.md` templates as single-comment mode (R1 Answer-Their-Question, R2 Concede-Then-Sharpen, R3 Extend-Their-Thesis, R4 Share-Lived-Experience, R5 Ask-Back). Read the surrounding thread (the top-level comment plus any prior replies) for context before drafting a reply to a nested reply.
@@ -81,7 +81,7 @@ Top comment by Alice (id: 111)
 ```
 
 **Two URN forms exist, and only one is the API's.** LinkedIn's web permalinks and
-the Apify scraper both use the short form, `urn:li:comment:(activity:POST,111)`.
+scraped comment data both use the short form, `urn:li:comment:(activity:POST,111)`.
 The API uses the long one, `urn:li:comment:(urn:li:activity:POST,111)` — verified
 against a live `create_comment` response, which comes back in the long form.
 `lib.url_parser.parse_linkedin_url` normalises a pasted short-form URL into the
@@ -95,7 +95,7 @@ Carol's reply doesn't nest under Bob's — it's pinned at level 2 to the same to
 
 ## Reshare gotcha (whole-thread mode)
 
-If the input post URL is a reshare (a repost of someone else's post), the comment tree usually lives on the underlying original post, not the reshare's own activity id. Resolve the canonical post first via `lib.ApifyClient.fetch_post(url)` (or `apimaestro/linkedin-post-detail`) and read its canonical URN before fetching comments — a comments call against a reshare's activity id will return zero results.
+If the input post URL is a reshare (a repost of someone else's post), the comment tree usually lives on the underlying original post, not the reshare's own activity id. Resolve the canonical post first (ask the user to open the original post and paste its link) and read its canonical URN before looking at comments — a comments call against a reshare's activity id will return zero results.
 
 ## Templates (`references/reply-templates.md`)
 

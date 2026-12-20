@@ -328,7 +328,7 @@ describe("sendConnectionRequest — Unipile error paths", () => {
         expect(leadUpdateArgs).toContain("bounced");
     });
 
-    it("throws on a generic Unipile error (no special-case mapping)", async () => {
+    it("throws a plain error on a generic provider error (no special-case mapping), with the detail kept off the message", async () => {
         mocks.sendLinkedInInvite.mockResolvedValueOnce({
             ok: false,
             status: 500,
@@ -346,7 +346,7 @@ describe("sendConnectionRequest — Unipile error paths", () => {
                 },
                 silentLog,
             ),
-        ).rejects.toThrow(/Unipile invite failed/);
+        ).rejects.toMatchObject({ status: 500, message: expect.stringMatching(/^LinkedIn is not responding right now \(500\)\./) });
     });
 });
 
@@ -370,7 +370,7 @@ describe("sendConnectionRequest — permanent vs temporary failures", () => {
 
     it("moves a lead with a temporary error to the back of the queue before the job retries", async () => {
         mocks.sendLinkedInInvite.mockResolvedValueOnce({ ok: false, status: 429, body: { type: "errors/too_many_requests" } });
-        await expect(sendConnectionRequest(null, input, silentLog)).rejects.toThrow(/Unipile invite failed/);
+        await expect(sendConnectionRequest(null, input, silentLog)).rejects.toMatchObject({ status: 429, message: "LinkedIn asked us to slow down (429). Try again in a few minutes." });
         const touch = mocks.execute.mock.calls.find((c) => typeof c[0] === "string" && c[0] === "UPDATE leads SET updated_at = ? WHERE id = ?");
         expect(touch).toBeTruthy();
     });

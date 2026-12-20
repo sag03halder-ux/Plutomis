@@ -21,6 +21,7 @@ import { spendToday, usedToday } from "../../lib/linkedin-usage.js";
 import { fetchLinkedInProfile, unipileFetch } from "../../lib/unipile.js";
 import { classifyUnipileError, LinkedInBudgetExhausted, LinkedInRateLimited } from "../../lib/linkedin-limits.js";
 import { EXTRAS_ABOUT_MAX, EXTRAS_POSTS_MAX, EXTRAS_POST_MAX } from "../../lib/sop-follow-up.js";
+import { upstreamStatus } from "../../lib/provider-errors.js";
 
 type Log = { info?: (...a: any[]) => void; warn?: (...a: any[]) => void } | undefined;
 
@@ -116,8 +117,7 @@ const statusOfError = (err: unknown): { status: "rate_limited" | "budget" | "err
     const e = classifyUnipileError(err);
     if (e instanceof LinkedInRateLimited) return { status: "rate_limited", retryMs: DAY_MS, code: "rate_limited" };
     if (e instanceof LinkedInBudgetExhausted) return { status: "budget", retryMs: DAY_MS, code: "budget" };
-    const m = String((e as any)?.message ?? e);
-    return { status: "error", retryMs: ERROR_RETRY_HOURS * HOUR_MS, code: (/Unipile (\d{3})/.exec(m)?.[0] ?? "error").slice(0, 40) };
+    return { status: "error", retryMs: ERROR_RETRY_HOURS * HOUR_MS, code: (upstreamStatus(e) !== null ? `LinkedIn ${upstreamStatus(e)}` : "error").slice(0, 40) };
 };
 
 export async function loadLeadExtras(input: {

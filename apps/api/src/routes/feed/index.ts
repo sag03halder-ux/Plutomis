@@ -8,6 +8,7 @@ import { searchLinkedInGroups } from "../../services/search-linkedin-groups.serv
 import { autoImportGroupMembers } from "../../services/auto-import-group-members.service.js";
 import { resolveUnipileAccountId } from "../../services/lib/unipile-account-resolver.js";
 import { parseVoyagerFeedElement, filterPostsByAge, getMaxPostAgeMs, } from "../../lib/feed-post-parser.js";
+import { plainUpstreamMessage } from "../../lib/provider-errors.js";
 const TRAINING_POST_MIN_LIKES = 300;
 const TRAINING_POST_MIN_COMMENTS = 30;
 const feedRoutes = async (fastify) => {
@@ -49,10 +50,10 @@ const feedRoutes = async (fastify) => {
             });
         }
         catch (err) {
-            const message = err instanceof Error ? err.message : String(err);
+            request.log.error({ err }, "[feed] LinkedIn feed request failed");
             return reply.status(503).send({
                 success: false,
-                error: { code: "unipile_error", message: `Unipile API error: ${message}` },
+                error: { code: "unipile_error", message: plainUpstreamMessage(err) },
             });
         }
         let feedElements = [];
@@ -253,8 +254,8 @@ const feedRoutes = async (fastify) => {
             return reply.send({ parameters });
         }
         catch (err) {
-            const message = err instanceof Error ? err.message : String(err);
-            return reply.status(503).send({ success: false, error: { code: "unipile_error", message } });
+            request.log.error({ err }, "[feed] LinkedIn request failed");
+            return reply.status(503).send({ success: false, error: { code: "unipile_error", message: plainUpstreamMessage(err) } });
         }
     });
     fastify.get("/api/v1/linkedin/filter-parameters", async (request, reply) => {
@@ -281,8 +282,8 @@ const feedRoutes = async (fastify) => {
             return reply.send({ parameters });
         }
         catch (err) {
-            const message = err instanceof Error ? err.message : String(err);
-            return reply.status(503).send({ success: false, error: { code: "unipile_error", message } });
+            request.log.error({ err }, "[feed] LinkedIn request failed");
+            return reply.status(503).send({ success: false, error: { code: "unipile_error", message: plainUpstreamMessage(err) } });
         }
     });
     fastify.post("/api/v1/linkedin/salesnav-filters", async (request, reply) => {
@@ -306,8 +307,8 @@ const feedRoutes = async (fastify) => {
             });
         }
         catch (err) {
-            const message = err instanceof Error ? err.message : String(err);
-            return reply.status(503).send({ success: false, error: { code: "unipile_error", message } });
+            request.log.error({ err }, "[feed] LinkedIn request failed");
+            return reply.status(503).send({ success: false, error: { code: "unipile_error", message: plainUpstreamMessage(err) } });
         }
     });
     fastify.post("/api/v1/linkedin/group-members", async (request, reply) => {
@@ -343,8 +344,8 @@ const feedRoutes = async (fastify) => {
             });
         }
         catch (err) {
-            const message = err instanceof Error ? err.message : String(err);
-            return reply.status(503).send({ success: false, error: { code: "unipile_error", message } });
+            request.log.error({ err }, "[feed] LinkedIn request failed");
+            return reply.status(503).send({ success: false, error: { code: "unipile_error", message: plainUpstreamMessage(err) } });
         }
     });
     fastify.post("/api/v1/linkedin/sent-requests", async (request, reply) => {

@@ -1,6 +1,7 @@
 import { getUnipileConfig } from "../lib/unipile.js";
 import { withKeywordExclusions } from "../lib/keyword-exclusions.js";
 import { resolveUnipileAccountId } from "./lib/unipile-account-resolver.js";
+import { LinkedInServiceError } from "../lib/provider-errors.js";
 const cleanArray = (arr) => {
     if (!Array.isArray(arr))
         return [];
@@ -102,7 +103,7 @@ export async function searchLinkedInProfiles(input, log) {
     });
     if (!response.ok) {
         const text = await response.text();
-        throw new Error(`Unipile API error: ${response.status} - ${text}`);
+        throw new LinkedInServiceError(response.status, text);
     }
     const data = await response.json();
     const rawItems = Array.isArray(data.items) ? data.items : [];

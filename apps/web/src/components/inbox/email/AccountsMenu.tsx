@@ -48,7 +48,7 @@ export function AccountsMenu({ accounts, accountId, onAccount }: Props) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{a.email_address}</p>
                   <p className="text-xs text-muted-foreground">
-                    {a.kind === "unipile" ? "Unipile" : "IMAP"} · {a.mine ? "yours" : a.owner?.name ?? "teammate"}
+                    {a.kind === "unipile" ? "Connected" : "IMAP"} · {a.mine ? "yours" : a.owner?.name ?? "teammate"}
                     {a.last_synced_at ? ` · synced ${formatThreadTime(a.last_synced_at)} ago` : ""}
                   </p>
                 </div>

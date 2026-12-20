@@ -152,18 +152,32 @@ export function bookingWindow(startMs: number, endMs: number, beforeMin: number,
 
 /** The recording disclosure the person must accept before the first recording. Shown by the extension and by the app; the same words, one version. */
 export const CONSENT_VERSION = "2026-11-05";
-export const DISCLOSURE = {
-    version: CONSENT_VERSION,
-    title: "Before you record a meeting",
-    points: [
-        "Only meetings booked in Plutomis, or meetings on your Google Calendar when your workspace allows it, are recorded. Recording starts when you press Record. If you switch on automatic recording in the extension, it starts by itself when you join a Google Meet call that matches one of those meetings, and a red banner with a Stop button stays on the Meet page the whole time. You can switch it off or stop at any moment.",
-        "The extension records the audio of the meeting (and your own microphone, as a separate track, if you allow it) and uploads it to Plutomis while it records.",
-        "The audio is sent to a hosted speech-to-text service (Groq, or OpenAI as a fallback) to make a transcript. Your team gets the transcript and a summary on the meeting.",
-        "The audio itself is deleted as soon as the transcript is saved, and in any case within 24 hours. Transcripts are kept for the retention period your workspace sets (365 days by default) or until you delete them.",
-        "Tell everyone on the call that you are recording, and get their consent where the law of their country or your company requires it. Use the notice you can copy from the extension.",
-    ],
-    accept_label: "I understand and I will tell the people on the call",
-} as const;
+/** The transcription service(s) this installation sends audio to, in words: Groq first, OpenAI as the fallback, read from which keys are set. */
+export function transcriptionServiceName(env: NodeJS.ProcessEnv = process.env): string {
+    const groq = !!env.GROQ_API_KEY?.trim();
+    const openai = !!env.OPENAI_API_KEY?.trim();
+    if (groq && openai) return "Groq, or OpenAI as a fallback";
+    if (groq) return "Groq";
+    if (openai) return "OpenAI";
+    return "the speech-to-text provider your administrator sets up";
+}
+
+export function buildDisclosure(env: NodeJS.ProcessEnv = process.env) {
+    return {
+        version: CONSENT_VERSION,
+        title: "Before you record a meeting",
+        points: [
+            "Only meetings booked in Plutomis, or meetings on your Google Calendar when your workspace allows it, are recorded. Recording starts when you press Record. If you switch on automatic recording in the extension, it starts by itself when you join a Google Meet call that matches one of those meetings, and a red banner with a Stop button stays on the Meet page the whole time. You can switch it off or stop at any moment.",
+            "The extension records the audio of the meeting (and your own microphone, as a separate track, if you allow it) and uploads it to Plutomis while it records.",
+            `The audio is sent to a hosted speech-to-text service (${transcriptionServiceName(env)}) to make a transcript. Your team gets the transcript and a summary on the meeting.`,
+            "The audio itself is deleted as soon as the transcript is saved, and in any case within 24 hours. Transcripts are kept for the retention period your workspace sets (365 days by default) or until you delete them.",
+            "Tell everyone on the call that you are recording, and get their consent where the law of their country or your company requires it. Use the notice you can copy from the extension.",
+        ],
+        accept_label: "I understand and I will tell the people on the call",
+    };
+}
+/** The disclosure for an installation with both transcription keys set. The routes use buildDisclosure(), which reads the environment. */
+export const DISCLOSURE = buildDisclosure({ GROQ_API_KEY: "x", OPENAI_API_KEY: "x" });
 export const consentNotice = "Heads up: I am recording this call to take notes. The audio is transcribed by a speech service and deleted right after. Tell me if you would rather I did not.";
 
 export function platformOf(hint: string | null): "meet" | "zoom" | "other" {

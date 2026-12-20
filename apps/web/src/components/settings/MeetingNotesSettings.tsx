@@ -352,7 +352,7 @@ export function MeetingNotesSettings() {
         <Alert className="mt-5">
           <AlertCircleIcon className="size-4" />
           <AlertTitle>Where the audio goes</AlertTitle>
-          <AlertDescription>While a recording is transcribed, its audio is sent to Groq (OpenAI is the fallback), a hosted speech-to-text service. Plutomis deletes its copy right after, and in any case within 24 hours.</AlertDescription>
+          <AlertDescription>While a recording is transcribed, its audio is sent to a hosted speech-to-text service ({data.audio_service ?? "the provider your administrator set up"}). Plutomis deletes its copy right after, and in any case within 24 hours.</AlertDescription>
         </Alert>
       </SectionCard>
 

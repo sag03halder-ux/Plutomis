@@ -11,6 +11,7 @@ import { cancelPendingForLeads } from "../../services/bot/bot-queue.service.js";
 import { recordInboxPreview } from "../../services/inbox/inbox-preview.service.js";
 import { AttachmentError, describeSendProblem } from "../../lib/message-attachments.js";
 import { loadAttachmentsForSend, validateAttachmentsForSave } from "../../services/message-attachments.service.js";
+import { upstreamStatus } from "../../lib/provider-errors.js";
 
 // Every id in the body is looked up with the workspace from the verified request (ownedOrNotFound). The inbox lists
 // leads with `assigned_account_id` (the internal linkedin_accounts.id UUID) but Unipile only knows its own account id,
@@ -255,9 +256,8 @@ const chatRoutes = async function chatRoutes(fastify) {
         // A Unipile failure is a gateway problem (503, never 502: Cloudflare replaces an origin 502 with its own HTML page) with a safe message (the upstream text can carry account details, it goes to the log).
         // 404 stays for "that chat is gone", which Unipile says with its own 404.
         const failMessages = (err: any, extra: Record<string, unknown>) => {
-            const text = err instanceof Error ? err.message : String(err);
             request.log.error({ err, account_id, chat_id, lead_id: lead_id ?? null, ...extra }, "[chats/messages] Could not load messages from Unipile");
-            const gone = /^Unipile 404\b/.test(text);
+            const gone = upstreamStatus(err) === 404;
             return reply.code(gone ? 404 : 503).send({
                 success: false,
                 error: gone ? "This conversation could not be found." : "Messages could not be loaded from LinkedIn right now. Try again in a moment.",

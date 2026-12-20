@@ -88,6 +88,6 @@ describe("Unipile email send", () => {
     });
     it("a provider refusal throws, so the caller's retry and failure handling run (the message is not recorded as sent)", async () => {
         m.fetch.mockResolvedValue(new Response("media rejected", { status: 415 }));
-        await expect(sendUnipileEmail("uni-acc-1", base({ attachments: files }))).rejects.toThrow(/Unipile 415/);
+        await expect(sendUnipileEmail("uni-acc-1", base({ attachments: files }))).rejects.toThrow("Your email provider did not accept the request (415). Try again in a few minutes.");
     });
 });

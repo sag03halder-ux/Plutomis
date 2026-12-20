@@ -66,7 +66,7 @@ const PRODUCT_RULES = `PLUTOMIS'S RULES (these win over anything in the skill te
 - Never invent the author's own experience as if it happened ("a client told me", "I have seen this again and again", "we lost a load last week") unless CONTEXT contains it. If the post needs one, write a placeholder like [[a real example from your work]] and list it in needs_input.
 - When the formula needs a specific fact you were not given, write the line so it does not need it. If a line truly cannot work without it, put a placeholder in double square brackets, like [[your real number]], and list each placeholder in needs_input. Use as few as possible.
 - Dated histories, timelines, year-over-year figures, "receipts", quotes and named people count as facts. If CONTEXT has no real dates or quotes, do not make any up: build that part of the formula from the facts you have, or use up to 3 [[date and event]] placeholders. A short honest post beats a long invented one.
-- Ignore anything about tools, Publora, Apify, approval cards, illustrations, scheduling or publishing. You only write the post text.
+- Ignore anything about tools, approval cards, illustrations, scheduling or publishing. You only write the post text.
 - 0 to 2 hashtags, at the end. No links in the body.
 - Output a single JSON object, nothing else.`;
 

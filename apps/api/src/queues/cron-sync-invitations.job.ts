@@ -81,7 +81,7 @@ export async function runCronSyncInvitationsJob(db, actionQueue, log, options) {
                 results.details.push({
                     lead_sheet_id: leadSheet.id,
                     success: false,
-                    error: `LinkedIn account ${linkedInAccount.id} has no Unipile account_id — re-connect required`,
+                    error: "This LinkedIn account is not fully connected. Reconnect it and try again.",
                 });
                 continue;
             }
