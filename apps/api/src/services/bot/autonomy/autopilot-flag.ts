@@ -6,7 +6,7 @@
  *   "all", "on", "1", "true", "yes"     on for every workspace
  *   "<id>,<id>"                         on only for those workspace ids (spaces around ids are ignored, case does not matter)
  *
- * Read from the process environment on every call (like FUNDING_SUITE, services/funding-suite/flag.ts), so turning it off takes effect at the next
+ * Read from the process environment on every call, so turning it off takes effect at the next
  * check: it is also the GLOBAL Autopilot kill switch. Every automatic send re-reads it right before the send (autopilot-send.service.ts), so a
  * switch turned off stops the sends that were about to go out. Pure: no database, no clock.
  *

@@ -9,11 +9,7 @@
 
 import { agentTokenParams } from "./openai-client.js";
 import { buildSystemPrompt } from "./prompt.js";
-import { applyCareerFlag } from "./suite/tools-career.js";
-import { careerSuiteEnabled } from "../career/flag.js";
 import { TOOL_DEFS, executeTool } from "./tools.js";
-import { applyRecruitFlag } from "./suite/tools-recruit.js";
-import { applyAgencyFlag } from "./suite/tools-recruit-agency.js";
 import { filterToolDefsForRole, SUITE_TOOLS } from "./suite/index.js";
 import { focusTools } from "./tool-focus.js";
 import { DIET_OFF, compactHistory, compactToolDef, isReasoningEffortRejection, type DietFlags } from "./token-diet.js";
@@ -104,12 +100,6 @@ export async function runAgentTurn({ client, model, history, userMessage, ctx, e
     // The tool list is per request: a viewer is never offered a write tool (the pipeline enforces it again on every call).
     // and it is narrowed to the kind of work being asked: 96 tools at once made the model wander (skills and post formulas during a campaign request)
     let offered: any[] = applyFlowFlag(focusTools(filterToolDefsForRole(TOOL_DEFS as any[], ctx.role), userMessage, history, diet), flow);
-    // Plutomis Recruit (RECRUITER_SUITE, per workspace, off by default): with it off the recruit tools are not offered and the list is as before
-    offered = applyRecruitFlag(offered, ctx.workspaceId);
-    // Recruit agency mode: its tools only for a workspace in agency mode (one settings lookup, only when an agency tool is in the list)
-    offered = await applyAgencyFlag(offered, ctx.workspaceId);
-    // Plutomis Career (CAREERS_SUITE, off by default): its tools only for a workspace that has the suite; with it off the list is exactly as before
-    offered = applyCareerFlag(offered, filterToolDefsForRole(TOOL_DEFS as any[], ctx.role), careerSuiteEnabled(ctx.workspaceId));
     // "set up the campaign" asks which campaign and lead sheet before anything is created: the creation tools are not offered and do not run until the person answers
     // (named flowGate: the loop below has its own `gate` for the credits and daily budget hook)
     const flowGate = flow && isSetupRequest(userMessage) ? setupGate(userMessage, history, await existingNames(ctx)) : { gated: false, reason: null };
@@ -130,11 +120,11 @@ export async function runAgentTurn({ client, model, history, userMessage, ctx, e
     let effort: string | undefined = reasoningEffort;
 
     for (let step = 0; step < maxSteps; step++) {
-        // the workspace's daily model call budget (Xupy settings): counted before every call, enforced on the server
+        // the workspace's daily model call budget (Pluto settings): counted before every call, enforced on the server
         // the hook answers true (go on), false (the daily budget is used up) or a string (stop with this message: the AI credits are used up)
         const gate: any = beforeModelCall ? await beforeModelCall() : true;
         if (!gate || typeof gate === "string") {
-            const note = typeof gate === "string" ? gate : "I have used up today's model call budget for this workspace, so I stopped here. An owner or admin can raise it in Settings > Xupy, or it resets at 00:00 UTC.";
+            const note = typeof gate === "string" ? gate : "I have used up today's model call budget for this workspace, so I stopped here. An owner or admin can raise it in Settings > Pluto, or it resets at 00:00 UTC.";
             emit("text", { delta: note });
             const assistant = { role: "assistant", content: note };
             await persist({ role: "assistant", openai: assistant, parts: [{ type: "text", text: note }] });

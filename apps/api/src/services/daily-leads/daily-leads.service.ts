@@ -71,7 +71,7 @@ export interface RunOutcome {
 
 const chunks = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 
-/** Counts one LinkedIn call against the account's daily cap, and refuses it once the cap is used up. Shared with the Career suite (services/career/linkedin.ts): one budget per account. */
+/** Counts one LinkedIn call against the account's daily cap, and refuses it once the cap is used up. One budget per account. */
 export async function spendCall(unipileAccountId: string): Promise<void> {
     // counted under the account's internal id, so removing and re-adding the account (a new Unipile id) cannot reset it (lib/linkedin-usage.ts)
     if ((await spendToday(unipileAccountId, "shared")) > accountCallCap()) throw new LinkedInBudgetExhausted();

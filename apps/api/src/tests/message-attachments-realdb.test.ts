@@ -15,7 +15,7 @@
  *   - campaign and template saves: foreign file, connection note, size and type rules, and the stored list is rewritten from Files;
  *   - routes: config and check;
  *   - the hold notice: ONE summary per campaign, channel and reason per 24 hours, however many leads are held, with the count ("12 leads are waiting ...");
- *   - where a file is used (Files delete confirmation): templates, campaign steps, queued emails, the pitch deck, scoped to the workspace;
+ *   - where a file is used (Files delete confirmation): templates, campaign steps, queued emails, scoped to the workspace;
  *   - LinkedIn inbox replies with files: the Unipile multipart call, own-workspace files only, refusals send nothing.
  */
 import { randomUUID } from "node:crypto";
@@ -75,7 +75,6 @@ describe.skipIf(!URL_)("message attachments on a real database", () => {
         process.env.DATABASE_URL = URL_;
         process.env.UNIPILE_API_KEY = "test-key";
         process.env.UNIPILE_API_URL = "https://unipile.test:1";
-        process.env.FUNDING_SUITE = "on";
         ({ execute, query, queryOne, closePool } = (await import("@plutomis/db")) as any);
         files = await import("../services/files.service.js");
         att = await import("../services/message-attachments.service.js");
@@ -196,17 +195,6 @@ describe.skipIf(!URL_)("message attachments on a real database", () => {
             const l = await lead(CAMP);
             expect(await send(l)).toMatchObject({ success: true });
             expect((unipileCalls()[0][1].body as FormData).getAll("attachments")).toHaveLength(0);
-        });
-        it("the pitch deck resolves to the CURRENT deck at send time (after a replace, the new file goes)", async () => {
-            const v1 = await mkFile(F.WS, "Deck v1.pdf", pdf("v1"));
-            await execute(`INSERT INTO raise_decks (workspace_id, file_id, uploaded_by) VALUES (?, ?, ?)`, [F.WS, v1.id, F.users.admin]);
-            await setSteps(CAMP, [{ delay: 1, message: "Hi", file_attachments: [{ kind: "pitch_deck" }] }]);
-            const l = await lead(CAMP);
-            const v2 = await mkFile(F.WS, "Deck v2.pdf", pdf("v2"));
-            await execute(`UPDATE raise_decks SET file_id = ? WHERE workspace_id = ?`, [v2.id, F.WS]);
-            expect(await send(l)).toMatchObject({ success: true });
-            const parts = (unipileCalls()[0][1].body as FormData).getAll("attachments") as File[];
-            expect(parts.map((p) => p.name)).toEqual(["Deck v2.pdf"]);
         });
 
         const refuses = async (why: string, arrange: (l: string) => Promise<void>, code: string) => {
@@ -489,16 +477,10 @@ describe.skipIf(!URL_)("message attachments on a real database", () => {
     // ------------------------------------------------------------------------------------------------ routes
     describe("routes", () => {
         const as = (ws: string) => ({ "x-ws": ws });
-        it("config lists the limits and the current deck of THIS workspace only", async () => {
-            let r = await app.inject({ method: "GET", url: "/api/v1/message-attachments/config", headers: as(F.WS) });
+        it("config lists the limits, and there is no pitch deck in this edition", async () => {
+            const r = await app.inject({ method: "GET", url: "/api/v1/message-attachments/config", headers: as(F.WS) });
             expect(r.json().data.pitch_deck).toEqual({ available: false });
             expect(r.json().data.limits).toMatchObject({ max_files: 3, email_total_mb: 15, linkedin_total_mb: 15 });
-            const d = await mkFile(F.WS, "Deck.pdf");
-            await execute(`INSERT INTO raise_decks (workspace_id, file_id, uploaded_by) VALUES (?, ?, ?)`, [F.WS, d.id, F.users.admin]);
-            r = await app.inject({ method: "GET", url: "/api/v1/message-attachments/config", headers: as(F.WS) });
-            expect(r.json().data.pitch_deck).toMatchObject({ available: true, name: "Deck.pdf" });
-            r = await app.inject({ method: "GET", url: "/api/v1/message-attachments/config", headers: as(F.WS2) });
-            expect(r.json().data.pitch_deck).toEqual({ available: false });
         });
         it("check returns the list as the server would store it, and 400s for a foreign file", async () => {
             const own = await mkFile(F.WS, "Own.pdf");
@@ -602,13 +584,6 @@ describe.skipIf(!URL_)("message attachments on a real database", () => {
             await execute(`INSERT INTO message_templates (id, workspace_id, name, type, message, attachments_json, created_at, updated_at) VALUES (?, ?, 'Forged', 'follow_up', 'x', ?, NOW(3), NOW(3))`, [randomUUID(), F.WS2, JSON.stringify([ref(f)])]);
             expect((await usage(F.WS, f.id)).json().usage.templates).toBe(1);
         });
-        it("the current pitch deck: it says so, and counts the messages that attach 'the current deck'", async () => {
-            const d = await mkFile(F.WS, "Deck.pdf");
-            await execute(`INSERT INTO raise_decks (workspace_id, file_id, uploaded_by) VALUES (?, ?, ?)`, [F.WS, d.id, F.users.admin]);
-            await templates.createMessageTemplate(F.WS, F.users.admin, { name: "Deck tpl", type: "email", message: "a", attachments: [{ kind: "pitch_deck" }] }, noopLog);
-            await setSteps(CAMP, [{ delay: 1, message: "x", file_attachments: [{ kind: "pitch_deck" }] }]);
-            expect((await usage(F.WS, d.id)).json().usage).toEqual({ templates: 1, campaign_steps: 1, queued_emails: 0, is_pitch_deck: true, deck_messages: 2 });
-        });
         it("a file nothing uses reports zeros, and deleting a used file is NOT blocked (the messages are held later)", async () => {
             const free = await mkFile(F.WS, "Free.pdf");
             expect((await usage(F.WS, free.id)).json().usage).toEqual({ templates: 0, campaign_steps: 0, queued_emails: 0, is_pitch_deck: false, deck_messages: 0 });
@@ -648,13 +623,6 @@ describe.skipIf(!URL_)("message attachments on a real database", () => {
             const r = await reply(await base());
             expect(r.statusCode).toBe(200);
             expect((unipileCalls()[0][1].body as FormData).getAll("attachments")).toHaveLength(0);
-        });
-        it("the pitch deck resolves to the current deck", async () => {
-            const d = await mkFile(F.WS, "Series A.pdf", pdf("series-a"));
-            await execute(`INSERT INTO raise_decks (workspace_id, file_id, uploaded_by) VALUES (?, ?, ?)`, [F.WS, d.id, F.users.admin]);
-            const r = await reply(await base({ attachments: [{ kind: "pitch_deck" }] }));
-            expect(r.statusCode).toBe(200);
-            expect(((unipileCalls()[0][1].body as FormData).getAll("attachments") as File[]).map((p) => p.name)).toEqual(["Series A.pdf"]);
         });
         const refused = async (why: string, attachments: any[], status: number, code: string) => {
             const r = await reply(await base({ attachments }));

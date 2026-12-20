@@ -10,8 +10,6 @@ import { claimEmailHandover, markFollowUpSent, releaseEmailClaim, resolveFollowU
 import { queryOne } from "@plutomis/db";
 import { personalizeMessage } from "../lib/personalize-message.js";
 import { leadContext, senderContext } from "../lib/sender-context.js";
-import { hasUnresolvedDeckLink, isDeckLinkUnavailable } from "../lib/deck-link.js";
-import { deckLinkResolver } from "../services/funding-raise/deck-link.service.js";
 import { hasAttachments } from "../lib/message-attachments.js";
 import { activeHolds, holdStep, HoldSummaries, precheckAttachments } from "../services/message-attachments.service.js";
 export const CRON_HANDLE_EMAIL_LEADS_JOB = "cron:handle-email-leads";
@@ -214,39 +212,19 @@ export async function runCronHandleEmailLeadsJob(db, _actionQueue, log, emailSen
         // The same personaliser the LinkedIn follow-ups use: every variable the editor offers ({{first_name}}, {{last_name}}, {{headline}}, {{Sender First Name}}, ...) and the {{AI:...}}
         // tags. This used to replace only {{first_name}}, {{name}} and {{company}}, so any other variable or an AI tag went out to the lead as literal braces.
         const senderRow = await emailSenderRow(account, lead, campaign);
-        // {{deck_link}}: a step that uses it for a workspace with no deck (or when the lead's link cannot be made) is HELD. Nothing is handed to the email
-        // queue, the step stays due and the next tick tries again (the same as an AI step that is waiting). It is never sent with the raw variable in it.
-        const deckLead: any = lead, deckCampaign: any = campaign;
-        const deckLink = deckLinkResolver(deckCampaign.workspace_id, deckLead.id, log);
-        const personalise = async (template: string) => {
-            try {
-                return await personalizeMessage({ template, lead: leadContext(lead), account: senderContext(senderRow), deckLink, log });
-            }
-            catch (err: any) {
-                if (isDeckLinkUnavailable(err))
-                    throw err;
-                return template;
-            }
-        };
         try {
-            subject = await personalise(subject);
-            body = await personalise(body);
+            subject = await personalizeMessage({ template: subject, lead: leadContext(lead), account: senderContext(senderRow), log });
         }
-        catch (err: any) {
-            log?.warn({ lead_id: deckLead.id, campaign_id: deckCampaign.id, reason: err.reason }, "[CRON_EMAIL] Email held: the pitch deck link is not available");
-            (results.details as any[]).push({ lead_id: deckLead.id, email: deckLead.email, action: "held_deck_link", reason: err.reason });
-            continue;
+        catch {
+            // the personaliser failed: the template goes as written
         }
-        // the workspace is at its active link cap: this email carries the one shared workspace link (info logged by the resolver)
-        if (deckLink.shared)
-            (results.details as any[]).push({ lead_id: deckLead.id, email: deckLead.email, action: "deck_link_shared" });
-        // the personaliser failed for another reason and the template came back as written: still never send the raw variable
-        if (hasUnresolvedDeckLink(subject, body)) {
-            log?.warn({ lead_id: deckLead.id, campaign_id: deckCampaign.id }, "[CRON_EMAIL] Email held: the text still has the pitch deck link variable");
-            (results.details as any[]).push({ lead_id: deckLead.id, email: deckLead.email, action: "held_deck_link", reason: "link_failed" });
-            continue;
+        try {
+            body = await personalizeMessage({ template: body, lead: leadContext(lead), account: senderContext(senderRow), log });
         }
-        // "Xupy follow-ups": the text is written for this lead now (the gates, the review setting, the retries and the claim row are in
+        catch {
+            // the personaliser failed: the template goes as written
+        }
+        // "Pluto follow-ups": the text is written for this lead now (the gates, the review setting, the retries and the claim row are in
         // the service). Anything but a final text means this lead waits and the cycle moves on. The step's own subject and body are the fallback.
         let sopRowId = null;
         let alreadyHandedOver = false;

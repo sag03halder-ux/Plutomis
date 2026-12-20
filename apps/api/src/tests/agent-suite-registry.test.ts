@@ -131,7 +131,7 @@ describe("the agent tool list (legacy + workspace suite)", () => {
   it("has no tool that approves, sends, rejects or edits a Bot draft, resolves a handoff, or sends or books outside a confirmation", () => {
     const bad = /(approve|reject|resolve|send_draft|edit_draft|send_bot|publish_bot|autopilot)/;
     for (const n of names) expect(bad.test(n), n).toBe(false);
-    // bot tools only read, except Xupy's proposal, which always waits for a Confirm card and saves the DRAFT (publishing is not a tool)
+    // bot tools only read, except Pluto's proposal, which always waits for a Confirm card and saves the DRAFT (publishing is not a tool)
     for (const t of SUITE_TOOLS.filter((x) => x.name.includes("bot") && x.name !== "propose_bot_config")) expect(t.effect).toBe("read");
     const proposeBot = SUITE_TOOLS.find((x) => x.name === "propose_bot_config")!;
     expect(proposeBot.tier).toBe("T2");
@@ -167,10 +167,6 @@ describe("the tool list per role", () => {
 });
 
 describe("permission matrix (role check happens before anything else)", () => {
-  // the recruit tools exist only with the Recruit suite on for the workspace (tools-recruit.ts); the matrix checks them switched on
-  const oldRecruit = process.env.RECRUITER_SUITE;
-  beforeAll(() => { process.env.RECRUITER_SUITE = "all"; });
-  afterAll(() => { if (oldRecruit === undefined) delete process.env.RECRUITER_SUITE; else process.env.RECRUITER_SUITE = oldRecruit; });
   const roles = ["viewer", "member", "admin", "owner"] as const;
   const rank: Record<string, number> = { viewer: 0, member: 1, admin: 2, owner: 3 };
   for (const tool of SUITE_TOOLS) {

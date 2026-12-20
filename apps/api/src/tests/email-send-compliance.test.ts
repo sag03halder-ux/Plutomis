@@ -13,7 +13,6 @@ vi.mock("@plutomis/db", () => ({
 }));
 vi.mock("nodemailer", () => ({ default: { createTransport: () => ({ sendMail: (...a: any[]) => m.sendMail(...a) }) } }));
 vi.mock("../lib/personalize-message.js", () => ({ personalizeMessage: async ({ template }: any) => template }));
-vi.mock("../services/funding-raise/deck-link.service.js", () => ({ deckLinkResolver: () => ({}) }));
 
 import { sendEmail } from "../services/send-email.service.js";
 import { findSuppression, suppress } from "../services/consent.service.js";

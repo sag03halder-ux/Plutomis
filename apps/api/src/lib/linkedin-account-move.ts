@@ -91,11 +91,6 @@ export const CARRIED_TABLES: CarrySpec[] = [
 export const BLOCKING_TABLES: Array<CarrySpec & { label: string }> = [
     { table: "email_campaigns", label: "email sequences of the moved campaigns", selectors: [{ col: "campaign_id", set: "campaigns" }], why: "the sending mailbox stays in the old workspace" },
     { table: "email_sequence_enrollments", label: "leads enrolled in an email sequence", selectors: [{ col: "campaign_id", set: "campaigns" }, { col: "lead_id", set: "leads" }], why: "the sending mailbox stays in the old workspace" },
-    { table: "fundraising_targets", label: "fundraising pipeline entries", selectors: [{ col: "lead_sheet_id", set: "sheets" }, { col: "lead_id", set: "leads" }], why: "the fundraising pipeline belongs to the workspace" },
-    { table: "fundraising_stage_log", label: "fundraising stage history", selectors: [{ col: "lead_id", set: "leads" }], why: "the fundraising pipeline belongs to the workspace" },
-    { table: "recruit_candidates", label: "recruiting candidates", selectors: [{ col: "lead_id", set: "leads" }], why: "recruiting jobs and clients belong to the workspace" },
-    { table: "recruit_jobs", label: "recruiting jobs that use this account or a moved list", selectors: [{ col: "lead_sheet_id", set: "sheets" }, { col: "linkedin_account_id", set: "account", extra: "status <> 'closed'" }], why: "recruiting jobs and clients belong to the workspace" },
-    { table: "career_contacts", label: "career contacts saved in a moved list", selectors: [{ col: "lead_sheet_id", set: "sheets" }], why: "career applications belong to the workspace" },
 ];
 
 /** Records that keep pointing at a moved lead and stay where they are: workspace-level records with their own owner and parents. Counted in the preview. */
