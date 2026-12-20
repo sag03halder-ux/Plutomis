@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
 
 const SOURCE_ICON: Record<string, typeof Search> = {
   linkedin_search: Search, sales_navigator: Compass, linkedin_url_search: Link2, post_engagers: MessageSquare, feed_automation: Rss,
-  custom_list: FileSpreadsheet, icp_daily: Sparkles, incoming_invitations: Inbox, sent_connection_requests: Send, existing_connections: Users, scheduled_post_campaigns: CalendarClock, vc_funds: Landmark,
+  custom_list: FileSpreadsheet, icp_daily: Sparkles, incoming_invitations: Inbox, sent_connection_requests: Send, existing_connections: Users, scheduled_post_campaigns: CalendarClock,
 };
 
 const GRADE_BAR: Record<Grade, string> = { elite: "bg-primary", hot: "bg-primary/70", warm: "bg-primary/45", cold: "bg-muted-foreground/30", unscored: "bg-muted" };
