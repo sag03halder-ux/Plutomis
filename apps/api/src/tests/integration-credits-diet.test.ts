@@ -1,5 +1,5 @@
 /**
- * Integration of PR #177 (Xupy token diet / Efficient mode) with PR #178 (AI credits), through the real chat route (a real Fastify server and a real stream;
+ * Integration of PR #177 (Pluto token diet / Efficient mode) with PR #178 (AI credits), through the real chat route (a real Fastify server and a real stream;
  * the database, the model client and the credit reservation are faked, no provider is called):
  *  1. with the diet on, every step of a turn is charged at the rate of the model that was actually chosen (build step = build model, chat step = everyday model),
  *     including build routing, where a question about setup goes to the everyday model and so is charged the chat rate;

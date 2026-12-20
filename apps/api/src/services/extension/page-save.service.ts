@@ -21,7 +21,7 @@ import type { DeviceAuth } from "../meeting-notes/devices.service.js";
 import { ExtensionError } from "./errors.js";
 import { resolveTargetList } from "./people.service.js";
 
-/** Per-run size cap of these imports: the same as the app's screens and Xupy (importCap in services/agent/suite/tools-copilot-build.ts; a test keeps them equal). */
+/** Per-run size cap of these imports: the same as the app's screens and Pluto (importCap in services/agent/suite/tools-copilot-build.ts; a test keeps them equal). */
 export const PAGE_IMPORT_CAP = 800;
 
 export type PageImporters = {

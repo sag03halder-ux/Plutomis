@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import Fastify from "fastify";
 
-// Efficient mode over REAL HTTP: the Xupy settings routes (GET and PUT /api/v1/copilot/settings) and the chat route, which must send the model a smaller
+// Efficient mode over REAL HTTP: the Pluto settings routes (GET and PUT /api/v1/copilot/settings) and the chat route, which must send the model a smaller
 // request only when the workspace (or the server) switched the diet on. Only the database, the model client and the auth guards are faked.
 
 const h = vi.hoisted(() => ({
@@ -79,7 +79,7 @@ afterEach(() => {
 
 const json = (path: string, method: string, body?: any) => fetch(base + path, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
 const chat = async (message: string) => { const res = await json("/api/v1/agent/chat", "POST", { workspace_id: WS, message }); await res.text(); return res; };
-const row = (over: any = {}) => ({ workspace_id: WS, name: "Xupy", enabled: 1, daily_call_budget: 300, modes_json: null, ai_marking: 1, efficient_mode: 0, revision: 1, ...over });
+const row = (over: any = {}) => ({ workspace_id: WS, name: "Pluto", enabled: 1, daily_call_budget: 300, modes_json: null, ai_marking: 1, efficient_mode: 0, revision: 1, ...over });
 
 describe("GET and PUT /api/v1/copilot/settings: Efficient mode", () => {
   it("is off by default, with no row and with a row that has the column at 0", async () => {

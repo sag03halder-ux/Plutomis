@@ -1,5 +1,5 @@
 /**
- * Xupy plans (migration 69): a structured plan for a big ask, approved by a person and then run step by step through the same tools.
+ * Pluto plans (migration 69): a structured plan for a big ask, approved by a person and then run step by step through the same tools.
  *
  *   create   the model proposes ordered steps (a creation or edit tool and its arguments); every step is validated against the tool's schema and role,
  *            previewed (what it creates or changes, risk, limits, what it will NOT do) and stored as a DRAFT plan. Nothing runs.

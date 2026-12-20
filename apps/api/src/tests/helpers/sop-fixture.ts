@@ -1,5 +1,5 @@
 /**
- * Shared seed data for the real-database tests of the "Xupy follow-ups" follow-ups: a workspace with an admin, a member and a viewer, a
+ * Shared seed data for the real-database tests of the "Pluto follow-ups" follow-ups: a workspace with an admin, a member and a viewer, a
  * second workspace, one LinkedIn account, one SOP doc marked for the follow_ups job, and small builders for campaigns, leads and the fake model reply.
  * Only for throwaway databases (the tests that use it are skipped without their *_TEST_DATABASE_URL).
  */

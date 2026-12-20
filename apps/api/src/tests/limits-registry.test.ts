@@ -139,10 +139,13 @@ describe("one formula everywhere", () => {
         expect(ts.filter((f) => /DAILY_LIMIT_FALLBACK/.test(readFileSync(f, "utf8")))).toEqual([]);
     });
     it("every call site reads the daily budget through effectiveDaily", () => {
-        const expected = ["cron-send-connections.job", "cron-view-profiles.job", "cron-initialize-leads.job", "cron-handle-accepted.job", "cron-send-inmails.job", "cron-feed-automation.job", "process-ml-queue.job", "view-profile.service", "send-connection-request.service", "send-chat-message.service", "send-inmail.service", "feed-auto-account.service"];
+        const expected = ["cron-send-connections.job", "cron-view-profiles.job", "cron-initialize-leads.job", "cron-handle-accepted.job", "cron-send-inmails.job", "cron-feed-automation.job", "process-ml-queue.job", "view-profile.service", "send-connection-request.service", "send-chat-message.service", "send-inmail.service"];
         for (const name of expected) {
             const file = ts.find((f) => f.endsWith(`${name}.ts`))!;
             expect(readFileSync(file, "utf8"), name).toMatch(/effectiveDaily\(/);
         }
+        // comments a day (feed comments) are NOT the weekly message budget since the owner's 14-a-day decision: they read their own cap (lib/linkedin-budget.ts)
+        const feed = ts.find((f) => f.endsWith("feed-auto-account.service.ts"))!;
+        expect(readFileSync(feed, "utf8")).toMatch(/commentCapOf\(/);
     });
 });

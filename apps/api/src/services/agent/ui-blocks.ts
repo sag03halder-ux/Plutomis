@@ -1,5 +1,5 @@
 /**
- * UI blocks: small, typed cards Xupy chat draws for a tool result that has no card of its own (a list of campaigns, a funnel, a setup score,
+ * UI blocks: small, typed cards Pluto chat draws for a tool result that has no card of its own (a list of campaigns, a funnel, a setup score,
  * free booking slots, audience segment proposals ...).
  *
  * The model never writes any of this. After a tool ran, `deriveUiBlock(tool, result)` builds the block from the tool's own result (the same data the
@@ -179,7 +179,7 @@ const BUILDERS: Record<string, Builder> = {
     },
     list_follow_ups: (r) => ({
         kind: "list", title: `Follow-ups of ${clip(r.campaign?.name, 80) || "the campaign"}`, entity: "campaign", total: num(r.count) ?? undefined, href: safeHref(r.campaign?.href), empty: "No follow-ups yet.",
-        items: arr(r.follow_ups).slice(0, 10).map((s: any) => ({ title: `${s.position}. ${s.mode === "ai_sop" ? "Xupy follow-ups" : "Fixed text"}`, subtitle: s.mode === "ai_sop" ? (s.goal ? `Goal: ${clip(s.goal, 160)}` : "No goal yet") : clip(s.text, 160) || undefined, badge: { label: s.mode === "ai_sop" ? "AI" : "Fixed", tone: s.mode === "ai_sop" ? "info" : "neutral" }, meta: [`${s.delay_days ? `${s.delay_days} d` : "0 d"} after ${s.position === 1 ? "connect" : "previous"}`] })),
+        items: arr(r.follow_ups).slice(0, 10).map((s: any) => ({ title: `${s.position}. ${s.mode === "ai_sop" ? "Pluto follow-ups" : "Fixed text"}`, subtitle: s.mode === "ai_sop" ? (s.goal ? `Goal: ${clip(s.goal, 160)}` : "No goal yet") : clip(s.text, 160) || undefined, badge: { label: s.mode === "ai_sop" ? "AI" : "Fixed", tone: s.mode === "ai_sop" ? "info" : "neutral" }, meta: [`${s.delay_days ? `${s.delay_days} d` : "0 d"} after ${s.position === 1 ? "connect" : "previous"}`] })),
     }),
 };
 

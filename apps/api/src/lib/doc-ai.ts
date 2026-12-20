@@ -42,7 +42,7 @@ export const JOB_INFO: Record<AiJob, { label: string; hint: string }> = {
     after_meeting: { label: "After a meeting", hint: "Next steps after a call follow it (recap, quote, stage move)." },
     meeting_notes: { label: "Meeting notes", hint: "Note taking uses it to know what to listen for on a sales call." },
     campaign_builder: { label: "Campaign builder", hint: "New campaign drafts use it for the offer, tone and sequence." },
-    copilot: { label: "Xupy", hint: "The assistant may read it to answer you and set things up. Never sent to leads." },
+    copilot: { label: "Pluto", hint: "The assistant may read it to answer you and set things up. Never sent to leads." },
 };
 
 const tagText = z.string().trim().min(1).max(100);
@@ -60,7 +60,7 @@ export const aiUseBody = z.object({
 }).strict();
 export type AiUseInput = z.infer<typeof aiUseBody>;
 
-/** Defaults for a SOP that arrives through import: a role, and Xupy only (nothing customer-facing). */
+/** Defaults for a SOP that arrives through import: a role, and Pluto only (nothing customer-facing). */
 export const IMPORT_DEFAULT_ROLE: DocRole = "sop";
 export const IMPORT_DEFAULT_JOBS: AiJob[] = ["copilot"];
 

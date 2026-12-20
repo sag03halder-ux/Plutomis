@@ -10,6 +10,15 @@ import type { NormalizedEmail, OutgoingEmail } from "../services/inbox/email/typ
 const attendee = (a: any) => (a && typeof a === "object" ? { address: a.identifier ?? a.email ?? a.address, name: a.display_name ?? a.name } : null);
 const attendees = (list: any) => parseAddressList((Array.isArray(list) ? list : []).map(attendee).filter(Boolean));
 
+/** Out of office and other automatic answers: the Auto-Submitted / Precedence headers when Unipile returns them, else the usual subject prefixes. UNVERIFIED which headers Unipile exposes. */
+export function isAutoReply(raw: any): boolean {
+    const headers: { name?: string; value?: string }[] = Array.isArray(raw?.headers) ? raw.headers : [];
+    const h = (n: string) => String(headers.find((x) => String(x?.name ?? "").toLowerCase() === n)?.value ?? "").toLowerCase();
+    if (h("auto-submitted") && h("auto-submitted") !== "no") return true;
+    if (["bulk", "auto_reply", "junk"].includes(h("precedence"))) return true;
+    return /^\s*(automatic reply|auto(matic)?[- ]?reply|auto:|out of office|abwesenheit|vacation)/i.test(String(raw?.subject ?? ""));
+}
+
 export function mapUnipileEmail(raw: any): NormalizedEmail | null {
     if (!raw || typeof raw !== "object" || !raw.id) return null;
     const role = String(raw.role ?? "").toLowerCase();
@@ -31,6 +40,7 @@ export function mapUnipileEmail(raw: any): NormalizedEmail | null {
         html: raw.body ?? null,
         date: Number.isNaN(date.getTime()) ? new Date() : date,
         folder: role === "sent" ? "sent" : role === "inbox" ? "inbox" : "other",
+        ...(isAutoReply(raw) ? { autoReply: true } : {}),
         attachments: (Array.isArray(raw.attachments) ? raw.attachments : []).map((a: any) => ({
             name: String(a?.name ?? a?.filename ?? "attachment").slice(0, 255),
             mime: a?.mime ?? a?.content_type ?? null,
@@ -65,6 +75,16 @@ export async function sendUnipileEmail(accountId: string, m: OutgoingEmail): Pro
         ...(m.cc.length ? { cc: who(m.cc) } : {}),
         ...(m.bcc.length ? { bcc: who(m.bcc) } : {}),
         ...(m.replyToProviderId ? { reply_to: m.replyToProviderId } : {}),
+        // Threading: `reply_to` (the provider id of the message answered) is how Unipile threads a reply. The standard headers are sent as well so a
+        // mail client threads it even if `reply_to` is ignored. UNVERIFIED: whether Unipile's send accepts `custom_headers` (name/value pairs).
+        // List-Unsubscribe and List-Unsubscribe-Post of a cold mail (m.headers) go the same way.
+        ...(m.inReplyTo || m.references?.length || (m.headers && Object.keys(m.headers).length)
+            ? { custom_headers: [
+                ...(m.inReplyTo ? [{ name: "In-Reply-To", value: m.inReplyTo }] : []),
+                ...(m.references?.length ? [{ name: "References", value: m.references.join(" ") }] : []),
+                ...Object.entries(m.headers ?? {}).map(([name, value]) => ({ name, value })),
+            ] }
+            : {}),
     };
     let data: any;
     if (m.attachments?.length) {

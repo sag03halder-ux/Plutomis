@@ -1,5 +1,5 @@
 /**
- * The capability guard of Xupy (plan docs/agentic/14, section 0): by construction it has NO tool that sends, starts, stops, posts, deletes,
+ * The capability guard of Pluto (plan docs/agentic/14, section 0): by construction it has NO tool that sends, starts, stops, posts, deletes,
  * connects accounts, touches billing, changes limits or impersonates. The tests (copilot-guard.test.ts) run these patterns over the whole tool
  * registry and over every plan step kind, so adding such a tool fails the build.
  *

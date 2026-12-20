@@ -9,8 +9,6 @@ import { checkConnection } from "../services/check-connection.service.js";
 import { ACTION_SEND_CONNECTION } from "./action-constants.js";
 import { applyCronDelay } from "../lib/cron-delay.js";
 import { leadContext, senderContext } from "../lib/sender-context.js";
-import { isDeckLinkUnavailable } from "../lib/deck-link.js";
-import { deckLinkResolver } from "../services/funding-raise/deck-link.service.js";
 export const CRON_SEND_CONNECTIONS_JOB = "cron:send-connections";
 export { ACTION_SEND_CONNECTION };
 /** `send-connection-<lead>-<step>-<lead version>`: the same lead in the same state always gets the same id. */
@@ -58,8 +56,7 @@ export async function runCronSendConnectionsJob(db, actionQueue, log) {
         if (scope.empty)
             continue;
         // The account's ready leads across its in-hours campaigns, oldest first, one at a time: the first lead that can be sent is the one that goes
-        // out. Only a lead HELD for {{deck_link}} (see below) hands over to the next one in the same tick, so a held note never starves the account's
-        // other leads; every other outcome ends the account's turn.
+        // out; every outcome ends the account's turn.
         async function* readyLeads() {
             const ready = await query(`SELECT id, assigned_account_id, status, process_step, updated_at, scheduled_for, lead_sheet_id, campaign_id, profile_id, first_name, last_name, name, current_company, headline, occupation, location, time_at_current_company FROM leads WHERE assigned_account_id = ? AND status = ? AND process_step = ? AND ${scope.sql} ORDER BY updated_at ASC, id ASC LIMIT 20`, [account.id, "profile_viewed", PROCESS_STEP.CONNECTION_REQUEST, ...scope.params]);
             log.info({ account_id: account.id, ready_count: ready.length }, "[CRON_CONNECT_DEBUG] queried ready leads");
@@ -104,30 +101,12 @@ export async function runCronSendConnectionsJob(db, actionQueue, log) {
                     break;
                 }
             }
-            // {{deck_link}} in a note for a workspace with no deck (or when the lead's link cannot be made): the request is HELD, nothing is enqueued, the
-            // lead stays in the queue (its status is untouched) and the account's NEXT ready lead is tried in this same tick. A note is never sent with the
-            // raw variable in it. When the workspace is at the link cap a shared workspace link is used instead (deck_link_shared), see deck.service.ts.
-            const deckLink = deckLinkResolver(nextCampaign.workspace_id, nextLead.id, log);
-            let message;
-            try {
-                message = await personalizeLeadMessage({
-                    template: nextCampaign.message_template || "",
-                    lead: leadContext(nextLead),
-                    account: senderContext(account),
-                    deckLink,
-                    log,
-                });
-            }
-            catch (err: any) {
-                if (!isDeckLinkUnavailable(err))
-                    throw err;
-                log.warn({ lead_id: nextLead.id, campaign_id: nextCampaign.id, reason: err.reason }, "[CRON_CONNECT] Connection request held: the pitch deck link is not available");
-                results.total_skipped += 1;
-                (results.details as any[]).push({ lead_id: nextLead.id, action: "held_deck_link", reason: err.reason });
-                continue;
-            }
-            if (deckLink.shared)
-                (results.details as any[]).push({ lead_id: nextLead.id, action: "deck_link_shared" });
+            const message = await personalizeLeadMessage({
+                template: nextCampaign.message_template || "",
+                lead: leadContext(nextLead),
+                account: senderContext(account),
+                log,
+            });
             // One job per lead, step and lead version: the id is built from what the cron saw (the lead's `updated_at` moves whenever the
             // lead changes or is sent to the back of the queue after a temporary failure), so two ticks that see the same lead make the
             // SAME id and BullMQ keeps only one. It used to be `Date.now()`, which made every tick's job unique and let a slow

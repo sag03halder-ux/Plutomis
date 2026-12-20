@@ -6,7 +6,7 @@
  *       workspace default voice -> the active post_content_configs row (inserted when there is none)
  *       the feed comment prompt (ai_prompt) is rebuilt from voice + ICP + red lines when "use this voice for comments" is on
  *       KEYWORDS ARE NOT COPIED ANY MORE. There is one list per workspace (the profile keywords, services/shared-keywords.service.ts) and the
- *       Feed Automation engine, the Trend monitors, the setup page and Xupy read it from there each time. A changed list only asks the Trend
+ *       Feed Automation engine, the Trend monitors, the setup page and Pluto read it from there each time. A changed list only asks the Trend
  *       monitor to look again.
  *     Only when the workspace already has a Content Automation setup (a content_automation_settings row). Engine on/off flags, schedule and limits are never touched.
  *

@@ -1,6 +1,6 @@
 /**
  * Reads the funnel's append-only event table for one question of the interested-leads alert: how many leads were marked qualified, a while ago, and have neither
- * a booking nor an offered time. This file only reads; nothing in the proactive Xupy writes to the funnel's events.
+ * a booking nor an offered time. This file only reads; nothing in the proactive Pluto writes to the funnel's events.
  */
 import { optional, type Db } from "./common.js";
 

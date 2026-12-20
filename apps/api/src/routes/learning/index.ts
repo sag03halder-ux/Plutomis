@@ -21,7 +21,7 @@
  *   POST   /experiments/:id/stop|dismiss   admin+ | member+
  *   POST   /experiments/:id/adopt          member+: turn a winner into an improvement proposal
  *   GET    /quality?days=                  the AI quality summary (read only)
- *   POST   /quality/golden                 admin+: { mode: fake | real } run Xupy scenarios (tool calls are recorded, never executed)
+ *   POST   /quality/golden                 admin+: { mode: fake | real } run Pluto scenarios (tool calls are recorded, never executed)
  *   GET    /quality/golden/:id             one run with every scenario's verdict
  */
 import { z } from "zod";

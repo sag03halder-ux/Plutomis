@@ -1,5 +1,5 @@
 /**
- * Xupy had no way to learn the id of the person's LinkedIn account (get_setup showed names only) and the lead sheet and campaign tools
+ * Pluto had no way to learn the id of the person's LinkedIn account (get_setup showed names only) and the lead sheet and campaign tools
  * only took the app's internal id, so it asked the person for an id, and then refused the LinkedIn account id they pasted.
  * A reference can now be the app's id, the LinkedIn account id or the name.
  */

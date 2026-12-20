@@ -1,5 +1,5 @@
 /**
- * Retries and review for "Xupy follow-ups" follow-ups on a real database (migrations 103 and 104), through the real send service, the real
+ * Retries and review for "Pluto follow-ups" follow-ups on a real database (migrations 103 and 104), through the real send service, the real
  * follow-up cron and the real routes. Only the model and Unipile are faked.
  *
  *   - a temporary model failure (timeout, 429, 5xx) leaves the step due, is retried on later cycles, and only after 3 attempts stores the fallback;

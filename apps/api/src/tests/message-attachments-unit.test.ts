@@ -6,16 +6,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const m = vi.hoisted(() => ({
     getFile: vi.fn(),
-    currentDeck: vi.fn(),
     r2Get: vi.fn(),
     notify: vi.fn(async () => ({ success: true })),
-    suite: vi.fn(() => true),
     db: { queryOne: vi.fn(async () => null), query: vi.fn(async () => []), execute: vi.fn(async () => ({ affectedRows: 1 })) },
 }));
 vi.mock("@plutomis/db", () => m.db);
 vi.mock("../services/files.service.js", () => ({ getFile: m.getFile }));
-vi.mock("../services/funding-raise/deck.service.js", () => ({ currentDeck: m.currentDeck }));
-vi.mock("../services/funding-raise/flag.js", () => ({ fundingSuiteEnabled: m.suite }));
 vi.mock("../services/notify.service.js", () => ({ notify: m.notify }));
 vi.mock("../lib/r2-sign.js", () => ({ r2GetObject: m.r2Get }));
 
@@ -48,8 +44,7 @@ const store = (rows: any[]) => m.getFile.mockImplementation(async (ws: string, i
 const objectOf = (bytes: Buffer, headers: Record<string, string> = {}) => new Response(new Uint8Array(bytes), { status: 200, headers });
 
 beforeEach(() => {
-    for (const f of [m.getFile, m.currentDeck, m.r2Get, m.notify, m.db.queryOne, m.db.query, m.db.execute]) f.mockReset();
-    m.suite.mockReturnValue(true);
+    for (const f of [m.getFile, m.r2Get, m.notify, m.db.queryOne, m.db.query, m.db.execute]) f.mockReset();
     m.notify.mockResolvedValue({ success: true } as any);
     m.db.execute.mockResolvedValue({ affectedRows: 1 } as any);
     m.db.queryOne.mockResolvedValue(null as any);
@@ -132,23 +127,8 @@ describe("save-time validation and tenant isolation", () => {
         store([fileRow("file-hhhh8888", { size_bytes: 8 * MB }), fileRow("file-iiii9999", { size_bytes: 8 * MB })]);
         await expect(validateAttachmentsForSave("ws-1", [{ kind: "file", file_id: "file-hhhh8888" }, { kind: "file", file_id: "file-iiii9999" }], "email")).rejects.toMatchObject({ code: "attachment_too_large" });
     });
-    it("resolves the pitch deck to the workspace's current deck, and refuses it when there is none or the suite is off", async () => {
-        m.currentDeck.mockResolvedValue({ row: {}, file: fileRow("file-deck00001", { name: "Deck.pptx", mime: PPTX_MIME, size_bytes: 5 * MB }) });
-        const out = await validateAttachmentsForSave("ws-1", [{ kind: "pitch_deck" }], "email");
-        expect(out).toEqual([{ kind: "pitch_deck", name: "Deck.pptx", mime: PPTX_MIME, size_bytes: 5 * MB }]);
-        expect(m.currentDeck).toHaveBeenCalledWith("ws-1");
-        m.currentDeck.mockResolvedValue(null);
+    it("there is no pitch deck in this edition: a pitch_deck reference is refused", async () => {
         await expect(validateAttachmentsForSave("ws-1", [{ kind: "pitch_deck" }], "email")).rejects.toMatchObject({ code: "attachment_deck_missing" });
-        m.currentDeck.mockResolvedValue({ row: {}, file: fileRow("file-deck00001", { name: "Deck.pptx", mime: PPTX_MIME }) });
-        m.suite.mockReturnValue(false);
-        await expect(validateAttachmentsForSave("ws-1", [{ kind: "pitch_deck" }], "email")).rejects.toMatchObject({ code: "attachment_deck_missing" });
-    });
-    it("a deck can be 20 MB (its own cap) but over 15 MB it cannot be attached to an email or a LinkedIn message; at 14 MB it can", async () => {
-        m.currentDeck.mockResolvedValue({ row: {}, file: fileRow("file-deck00001", { name: "Deck.pdf", size_bytes: 19 * MB }) });
-        await expect(validateAttachmentsForSave("ws-1", [{ kind: "pitch_deck" }], "email")).rejects.toMatchObject({ code: "attachment_too_large" });
-        await expect(validateAttachmentsForSave("ws-1", [{ kind: "pitch_deck" }], "linkedin")).rejects.toMatchObject({ code: "attachment_too_large" });
-        m.currentDeck.mockResolvedValue({ row: {}, file: fileRow("file-deck00001", { name: "Deck.pdf", size_bytes: 14 * MB }) });
-        await expect(validateAttachmentsForSave("ws-1", [{ kind: "pitch_deck" }], "email")).resolves.toHaveLength(1);
     });
     it("no attachments needs no lookups", async () => {
         await expect(validateAttachmentsForSave("ws-1", [], "email")).resolves.toEqual([]);
@@ -224,17 +204,6 @@ describe("send-time load", () => {
         expect(await loadAttachmentsForSend(R2, "ws-1", [], "email")).toEqual({ ok: true, files: [] });
         expect(await loadAttachmentsForSend(R2, "ws-1", null, "email")).toEqual({ ok: true, files: [] });
         expect(m.getFile).not.toHaveBeenCalled();
-    });
-    it("the pitch deck resolves to whatever the CURRENT deck is at send time", async () => {
-        const R2b = R2;
-        m.currentDeck.mockResolvedValueOnce({ row: {}, file: fileRow("file-deck-old1", { name: "Deck v1.pdf" }) });
-        m.currentDeck.mockResolvedValueOnce({ row: {}, file: fileRow("file-deck-new1", { name: "Deck v2.pdf" }) });
-        m.r2Get.mockImplementation(async () => objectOf(PDF));
-        const first = await loadAttachmentsForSend(R2b, "ws-1", [{ kind: "pitch_deck" }], "email");
-        const second = await loadAttachmentsForSend(R2b, "ws-1", [{ kind: "pitch_deck" }], "email");
-        expect(first.ok && first.files[0]!.name).toBe("Deck v1.pdf");
-        expect(second.ok && second.files[0]!.name).toBe("Deck v2.pdf");
-        expect(m.r2Get).toHaveBeenLastCalledWith(R2b, "ws/ws-1/file-deck-new1");
     });
     it("the cron pre-check reads rows only (no object is fetched)", async () => {
         store([fileRow("file-pre000001")]);

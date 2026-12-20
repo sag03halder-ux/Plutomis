@@ -14,7 +14,7 @@ export type CreditCategory = (typeof CREDIT_CATEGORIES)[number];
 
 /** What the customer sees for each category (plain words, no vendor or model names). */
 export const CATEGORY_LABELS: Record<CreditCategory, string> = {
-    xupy: "Xupy assistant",
+    xupy: "Pluto assistant",
     build: "Setup and campaign building",
     replies: "Replies",
     followups: "Follow-ups",
@@ -214,7 +214,7 @@ export type SplitResult = { ok: true; fromPlan: number; fromAddon: number; overd
 
 /**
  * How a charge is paid. Plan credits are used first, then add-on credits. A NEW action must be covered by what is left; a step that continues an action
- * already started (a later step of a Xupy setup) may take the account down to minus `overdraft`. `overdraft` is 0 by default for every plan: then NO charge, a
+ * already started (a later step of a Pluto setup) may take the account down to minus `overdraft`. `overdraft` is 0 by default for every plan: then NO charge, a
  * continuing step included, may take a balance below zero, and one that does not fit is refused whole. Whatever is not covered
  * by the add-on pool is taken from the plan pool, which then reads below zero (a debt the next period's grant pays off).
  */

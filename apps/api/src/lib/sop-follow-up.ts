@@ -1,5 +1,5 @@
 /**
- * "Xupy follow-ups" follow-ups (migration 103). Pure functions, no I/O: the step settings, the prompt, the reading of the model's
+ * "Pluto follow-ups" follow-ups (migration 103). Pure functions, no I/O: the step settings, the prompt, the reading of the model's
  * reply, the check that every fact comes from the data the model was given, and the gates a text passes before it may be sent.
  *
  * The rule that holds the feature together: the text that is sent is either a text that passed EVERY gate here, or the template the person wrote
@@ -62,7 +62,7 @@ export function readSopStep(raw: any): SopStep {
 export const isSopStep = (raw: any) => raw?.mode === "ai_sop";
 
 /**
- * The Goal of an AI written step is mandatory: every writer (the Campaigns API, Xupy, imports) runs the same rule, and a campaign with an AI step
+ * The Goal of an AI written step is mandatory: every writer (the Campaigns API, Pluto, imports) runs the same rule, and a campaign with an AI step
  * and no goal cannot be started or resumed. A campaign that already runs that way keeps sending as before (readSopStep and the prompt accept an
  * empty goal); only saving the follow-ups again or starting it is refused until a goal is added.
  */

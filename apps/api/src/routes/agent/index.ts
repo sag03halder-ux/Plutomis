@@ -106,7 +106,7 @@ const agentRoutes = async (fastify) => {
             return reply.code(503).send({ success: false, error: { code: "ai_unavailable", message: "The AI service is not configured." } });
         }
 
-        // Xupy switch and the daily model call budget, checked on the server before any work
+        // Pluto switch and the daily model call budget, checked on the server before any work
         let copilot;
         try {
             copilot = await assertCopilotAvailable(db, body.workspace_id);

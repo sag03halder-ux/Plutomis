@@ -165,7 +165,7 @@ describe.skipIf(!URL_)("Engagement and campaign overview on a real database", ()
             const paused = await settings(WS, await account(WS), { active: 0 });
             const broken = await settings(WS, await account(WS, { status: "disconnected" }));
             const full = await settings(WS, await account(WS), { limit: 3, today: 3, lastRun: today });
-            const capped = await settings(WS, await account(WS, { daily_metrics: metrics(50) }));
+            const capped = await settings(WS, await account(WS, { daily_metrics: metrics(14) }));
             const fine = await settings(WS, await account(WS));
             const rows = json(await call(`/api/v1/feed-automation-status`)).data;
             const st = (id: string) => rows.find((r: any) => r.settings_id === id);
@@ -176,7 +176,7 @@ describe.skipIf(!URL_)("Engagement and campaign overview on a real database", ()
             expect(st(capped).state).toBe("account_limit");
             expect(st(capped).budget_remaining).toBe(0);
             expect(st(fine).state).toBe("running");
-            expect(st(fine).budget_remaining).toBe(10);
+            expect(st(fine).budget_remaining).toBe(14);
             expect(rows.every((r: any) => ["eg-ws-b"].indexOf(r.workspace_id) === -1)).toBe(true);
         });
 

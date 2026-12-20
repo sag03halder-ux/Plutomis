@@ -1,5 +1,5 @@
 /**
- * The Goal of an AI written follow-up step ("Xupy follow-ups") is mandatory, on every writer (the Campaigns API, Xupy, imports):
+ * The Goal of an AI written follow-up step ("Pluto follow-ups") is mandatory, on every writer (the Campaigns API, Pluto, imports):
  * the validator, the 400 body, and the refusal to start or resume a campaign whose AI step has no goal. A campaign that already runs with
  * a goal-less AI step keeps sending exactly as before: nothing here touches the send path.
  */
@@ -80,7 +80,7 @@ describe("validateCampaignPayload: the goal of an AI step is required", () => {
     });
 });
 
-describe("the shared helper (for Xupy's tools and any other writer)", () => {
+describe("the shared helper (for Pluto's tools and any other writer)", () => {
     it("goalProblem is null for a template step and for an AI step with a goal", () => {
         expect(goalProblem({ message: "x" })).toBeNull();
         expect(goalProblem({ mode: "ai_sop", ai_goal: "  ask  " })).toBeNull();

@@ -1,32 +1,19 @@
 import { generateGroqResponse } from "../services/generate-groq-response.service.js";
 import { normaliseVariables } from "./normalise-variables.js";
-import { DeckLinkUnavailableError, usesDeckLink } from "./deck-link.js";
 /**
  * V1-compatible personalizer. Async to allow AI tag processing.
  *
  * Performance note: each unique AI tag triggers one Groq API call (~500ms-2s).
  * Messages with N AI tags take N * latency. For high-volume paths, consider
  * pre-resolving AI variations during cron scheduling.
- *
- * {{deck_link}} (or {deck_link}): filled from `deckLink`, a function the sender passes (it makes or reuses the lead's share link). It is never blanked:
- * with no deck or no link the function throws DeckLinkUnavailableError, and a text that uses the variable with no function given throws too, so a
- * message with the raw token in it is never returned. The sender holds the message on that error.
  */
 export async function personalizeMessage(options) {
-    let { template, lead = {}, account = {}, log, skipAi = false, deckLink } = options;
+    let { template, lead = {}, account = {}, log, skipAi = false } = options;
     if (!template)
         return "";
     // every spelling of a variable that the editor or an AI can produce ({{ first_name }}, {firstName}, {{Lead Location}}...) is filled in;
     // a name nobody knows is left as written
     template = normaliseVariables(template);
-    let deckUrl = "";
-    if (usesDeckLink(template)) {
-        if (typeof deckLink !== "function")
-            throw new DeckLinkUnavailableError("no_resolver", "This message uses {{deck_link}} but no deck link was provided for it.");
-        deckUrl = String((await deckLink()) ?? "").trim();
-        if (!deckUrl)
-            throw new DeckLinkUnavailableError("link_failed");
-    }
     const leadSafe = lead || {};
     const leadFirstName = leadSafe.firstName || leadSafe.fullName?.split(" ")[0] || leadSafe.name?.split(" ")[0] || "";
     const leadLastName = leadSafe.lastName ||
@@ -56,9 +43,6 @@ export async function personalizeMessage(options) {
     const senderTimeAtCompany = accountSafe.timeAtCurrentCompany || "";
     const senderLocation = accountSafe.location || "";
     const replacements = {
-        // the share link of the deck: asked for only when the text uses it, never an empty string (see above)
-        "{{deck_link}}": deckUrl,
-        "{deck_link}": deckUrl,
         // IMPORTANT: double-brace patterns must be listed BEFORE single-brace ones
         // so the {{first_name}} pattern matches and replaces BEFORE the {first_name}
         // pattern has a chance to match the leftover single braces. (V1 had this same

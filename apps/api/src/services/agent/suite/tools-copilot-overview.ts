@@ -1,5 +1,5 @@
 /**
- * Xupy's overview, diagnosis and "show me" tools (read only, migration 69).
+ * Pluto's overview, diagnosis and "show me" tools (read only, migration 69).
  *   get_workspace_overview   setup completeness (what exists, what is missing) and the key numbers
  *   diagnose_funnel          the funnel service plus campaign, template and bot numbers, as findings with their evidence
  *   explain_campaign         one campaign in plain words: audience, senders, steps, schedule, status, numbers, what is missing

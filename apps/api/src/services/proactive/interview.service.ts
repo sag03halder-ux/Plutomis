@@ -5,9 +5,9 @@
  *   one interview per person at a time: starting again resumes the one in progress (answers, skipped steps and the step are kept)
  *   answers are plain text the person wrote; text that looks like a secret is refused; only the person who owns an interview can read, change or delete it
  *   finishing creates, and applies NOTHING:
- *     - a draft SOP doc in Docs (role SOP, AI job: Xupy only, until the person chooses more) that holds every answer word for word
+ *     - a draft SOP doc in Docs (role SOP, AI job: Pluto only, until the person chooses more) that holds every answer word for word
  *     - Business Profile fields for the existing review screen (each cites the person's own answer in that SOP as its source; a person accepts, edits or dismisses)
- *     - a starter plan through Xupy plan system (a lead sheet, a campaign draft, the reply bot draft, a meeting type, a funnel, a check) waiting for approval
+ *     - a starter plan through Pluto plan system (a lead sheet, a campaign draft, the reply bot draft, a meeting type, a funnel, a check) waiting for approval
  *     - a Brain check run (the deterministic checks only)
  *   "Delete my interview data" removes the answers; what finishing created stays, because it is the person's own docs and proposals
  */
@@ -192,7 +192,7 @@ export async function finishInterview(db: Db, ctx: ProCtx, id: string, deps: Fin
     if (Number(claim?.affectedRows ?? 1) === 0) return view(await load(db, ctx, id));
     const props: Proposals = { sop_doc: null, profile_fill: null, plan: null, brain_check: null, applied: false };
     try {
-        // 1. the draft SOP that holds the answers word for word (the AI job is Xupy only)
+        // 1. the draft SOP that holds the answers word for word (the AI job is Pluto only)
         const md = sopMarkdown(v.answers, v.skipped);
         const title = "Company SOP (draft from your interview)";
         const doc = await createDoc(ctx.workspaceId, { userId: ctx.userId, role: ctx.role }, { title, markdown: md, visibility: "workspace", ai: { doc_role: "sop", ai_jobs: ["copilot"] } }, ctx.log);
@@ -233,11 +233,11 @@ async function starterPlan(db: Db, ctx: ProCtx, answers: Answers, deps: FinishDe
     const audience = audienceFromAnswers(answers);
     if (!audience) return { skipped: "No job titles were given, so there is nothing to search for yet." };
     const acct = (await db.queryOne(`SELECT id FROM linkedin_accounts WHERE removed_at IS NULL AND (workspace_id = ? AND user_id = ? AND COALESCE(status, 'active') = 'active') ORDER BY created_at ASC LIMIT 1`, [ctx.workspaceId, ctx.userId])) as any;
-    if (!acct) return { skipped: "You have no connected LinkedIn account yet. Connect one (only you can), then ask Xupy to set up outreach for this audience." };
-    // the audience list is a Daily ICP leads sheet (Xupy makes no keyword search sheet): it needs the roles a buying company hires for
-    if (!dailyLeadsEnabled()) return { skipped: "Daily ICP leads is not switched on, so Xupy cannot build an audience list from your answers. Ask Xupy for a list from a post link, a search link, or your connections, invitations or sent requests." };
+    if (!acct) return { skipped: "You have no connected LinkedIn account yet. Connect one (only you can), then ask Pluto to set up outreach for this audience." };
+    // the audience list is a Daily ICP leads sheet (Pluto makes no keyword search sheet): it needs the roles a buying company hires for
+    if (!dailyLeadsEnabled()) return { skipped: "Daily ICP leads is not switched on, so Pluto cannot build an audience list from your answers. Ask Pluto for a list from a post link, a search link, or your connections, invitations or sent requests." };
     const jobs = await starterJobs(answers, deps);
-    if (jobs.length === 0) return { skipped: "Xupy could not tell which roles your buyers hire for from your answers. Ask Xupy to set up outreach and name them, or give it a post or search link." };
+    if (jobs.length === 0) return { skipped: "Pluto could not tell which roles your buyers hire for from your answers. Ask Pluto to set up outreach and name them, or give it a post or search link." };
     const prefs = await loadPrefs(db, ctx.workspaceId, ctx.userId);
     const msgs = starterMessages(answers);
     const meeting = meetingFromAnswers(answers);

@@ -1,16 +1,15 @@
 /**
  * The checks the Message Library runs on a template, on the server: the same rules as sitev2 lib/template-variables.ts (checkTemplate, channelLimit),
- * so Xupy's create_template and update_template stop on exactly what the editor marks as an error. Pure.
+ * so Pluto's create_template and update_template stop on exactly what the editor marks as an error. Pure.
  * Errors block a save (text over the channel limit, an unknown variable, a stray bracket); warnings and info are returned to the caller.
  */
 
-import { DECK_LINK_LENGTH } from "./deck-link.js";
 
 export const TEMPLATE_TYPES = ["connection_request", "follow_up", "meeting", "sales", "email", "inmail"] as const;
 export type TemplateType = (typeof TEMPLATE_TYPES)[number];
 
-const ACCEPTED_TOKENS = new Set<string>(["{company}", "{deck_link}", "{first_name}", "{full_name}", "{headline}", "{last_name}", "{location}", "{name}", "{occupation}", "{{company}}", "{{deck_link}}", "{{first_name}}", "{{full_name}}", "{{headline}}", "{{last_name}}", "{{lead company name}}", "{{lead company}}", "{{lead current company name}}", "{{lead first name}}", "{{lead full name}}", "{{lead headline}}", "{{lead job title}}", "{{lead last name}}", "{{lead name}}", "{{lead time at company}}", "{{location}}", "{{name}}", "{{occupation}}", "{{sender current company}}", "{{sender first name}}", "{{sender full name}}", "{{sender last name}}", "{{sender location}}", "{{sender occupation}}", "{{sender time at company}}"]);
-const PICKER_TOKENS: string[] = ["{{first_name}}", "{{last_name}}", "{{full_name}}", "{{company}}", "{{headline}}", "{{occupation}}", "{{location}}", "{{Sender First Name}}", "{{Sender Last Name}}", "{{Sender Full Name}}", "{{Sender Occupation}}", "{{Sender Current Company}}", "{{deck_link}}"];
+const ACCEPTED_TOKENS = new Set<string>(["{company}", "{first_name}", "{full_name}", "{headline}", "{last_name}", "{location}", "{name}", "{occupation}", "{{company}}", "{{first_name}}", "{{full_name}}", "{{headline}}", "{{last_name}}", "{{lead company name}}", "{{lead company}}", "{{lead current company name}}", "{{lead first name}}", "{{lead full name}}", "{{lead headline}}", "{{lead job title}}", "{{lead last name}}", "{{lead name}}", "{{lead time at company}}", "{{location}}", "{{name}}", "{{occupation}}", "{{sender current company}}", "{{sender first name}}", "{{sender full name}}", "{{sender last name}}", "{{sender location}}", "{{sender occupation}}", "{{sender time at company}}"]);
+const PICKER_TOKENS: string[] = ["{{first_name}}", "{{last_name}}", "{{full_name}}", "{{company}}", "{{headline}}", "{{occupation}}", "{{location}}", "{{Sender First Name}}", "{{Sender Last Name}}", "{{Sender Full Name}}", "{{Sender Occupation}}", "{{Sender Current Company}}"];
 
 export const isAcceptedToken = (raw: string) => ACCEPTED_TOKENS.has(raw.toLowerCase());
 
@@ -44,8 +43,7 @@ export function checkTemplate(input: { message: string; subject?: string | null;
     const { message, type } = input;
     const out: Check[] = [];
     const limit = channelLimit(type);
-    // a {{deck_link}} (or {deck_link}) is replaced by a share link of about DECK_LINK_LENGTH characters: count it as that, as the editor's counter does
-    const len = message.replace(/\{\{\s*deck_link\s*\}\}|\{\s*deck_link\s*\}/gi, "x".repeat(DECK_LINK_LENGTH)).length;
+    const len = message.length;
     if (len > limit.hard) out.push({ id: "length", level: "error", message: `Over the ${limit.label} limit by ${len - limit.hard} characters. It will be cut off when sent.` });
     else if (limit.soft && len > limit.soft) out.push({ id: "length-soft", level: "warn", message: `${limit.softNote}. This is ${len}.` });
     if (input.subject && limit.subjectHard && input.subject.length > limit.subjectHard) out.push({ id: "subject", level: "error", message: `The subject is over ${limit.subjectHard} characters.` });

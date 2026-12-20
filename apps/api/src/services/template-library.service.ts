@@ -156,7 +156,7 @@ export async function templatePerformance(workspaceId: string, templateId: strin
     };
 }
 
-// ---- create and update: the one code path of the Message Library routes and Xupy's template tools --------------------------------
+// ---- create and update: the one code path of the Message Library routes and Pluto's template tools --------------------------------
 
 export type TemplateInput = { name?: unknown; type?: unknown; subject?: unknown; message?: unknown; is_default?: unknown; usage_count?: unknown; attachments?: unknown };
 

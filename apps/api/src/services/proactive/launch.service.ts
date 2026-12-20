@@ -1,12 +1,12 @@
 /**
- * "Launch outreach for a segment" (migration 71): one Xupy plan template that chains the P3 plan steps, and the checklist of what is still needed before a
+ * "Launch outreach for a segment" (migration 71): one Pluto plan template that chains the P3 plan steps, and the checklist of what is still needed before a
  * person presses Start. The plan only CREATES and EDITS drafts: it has no step that starts, sends, schedules or raises anything (the guard test runs over
  * every step kind). The person approves the whole plan once, or step by step, exactly like any other plan.
  *
  *   1  add_icp_segment            only when the segment is new (admins; a plan with this step needs an admin to approve it)
  *   2  create_lead_sheet          a Daily ICP leads sheet for the audience (hiring roles as the buying signal, the segment's titles and industries),
  *                                 confirmed by a person before it starts; or no step at all when the person named an existing list (lead_sheet_id).
- *                                 Xupy never makes a keyword search sheet (owner's rule, 2026-11-15).
+ *                                 Pluto never makes a keyword search sheet (owner's rule, 2026-11-15).
  *   3  create_campaign_draft      from Message Library templates or a drafted sequence, status draft, the schedule inside the allowed ranges
  *   4  propose_bot_config         the reply bot DRAFT of that campaign (publishing stays with people)
  *   5  propose_booking_setup      a meeting type, saved inactive
@@ -44,8 +44,8 @@ export type LaunchInput = {
     check_setup?: boolean;
 };
 
-/** What Xupy says when it cannot make the audience list itself. */
-const NO_LIST = "Or give lead_sheet_id for an existing list. Xupy makes a new list only from a post link, a LinkedIn people search link, or the account's connections, incoming invitations or sent requests (create_lead_sheet), so ask the person which one first. A CSV, a classic search or a Sales Navigator list the person makes on the Lists page (/lists?new=true).";
+/** What Pluto says when it cannot make the audience list itself. */
+const NO_LIST = "Or give lead_sheet_id for an existing list. Pluto makes a new list only from a post link, a LinkedIn people search link, or the account's connections, incoming invitations or sent requests (create_lead_sheet), so ask the person which one first. A CSV, a classic search or a Sales Navigator list the person makes on the Lists page (/lists?new=true).";
 
 const FOLLOW_DELAYS = [3, 5, 7, 10, 14];
 const arr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim().length > 0) : []);
@@ -173,7 +173,7 @@ export type ChecklistItem = { key: string; label: string; state: "ok" | "todo" |
 
 /**
  * "What is still needed before you press Start", for the campaign a plan made. Every line is read from the campaign and its senders now, so it is true
- * today, not when the plan ran. The last line is the reminder that limits are the account's own and that Xupy cannot change them.
+ * today, not when the plan ran. The last line is the reminder that limits are the account's own and that Pluto cannot change them.
  */
 export async function launchChecklist(db: Db, ws: string, campaignId: string): Promise<{ campaign: { id: string; name: string; status: string; href: string }; items: ChecklistItem[] } | null> {
     const c = (await db.queryOne(`SELECT id, name, status, linkedin_account_ids, linkedin_account_id, follow_up_messages, working_hours, message_template, lead_sheet_id, total_leads, daily_limit FROM campaigns WHERE id = ? AND workspace_id = ? LIMIT 1`, [campaignId, ws])) as any;
@@ -195,7 +195,7 @@ export async function launchChecklist(db: Db, ws: string, campaignId: string): P
         leads > 0 ? { key: "audience", label: "People to contact", state: "ok", detail: `${leads} ${leads === 1 ? "person is" : "people are"} in the lead sheet.`, href: null }
             : { key: "audience", label: "People to contact", state: "todo", detail: sheet?.type === "icp_daily" ? "The Daily ICP leads list is still empty. Once you confirm it, it finds new people every day by itself; check back tomorrow." : "The lead sheet is empty. Press Import on the sheet to pull people from LinkedIn (the sender's daily import limit applies).", href: c.lead_sheet_id ? `/lists/${c.lead_sheet_id}` : "/lists" },
         c.message_template || follow > 0 ? { key: "messages", label: "Messages read and checked", state: "info", detail: `${c.message_template ? "A connection note" : "No connection note"} and ${follow} follow-up${follow === 1 ? "" : "s"}. They passed the Message Library checks. Read them once before you start: the wording from your answers is a first draft.`, href } : { key: "messages", label: "Messages read and checked", state: "todo", detail: "The campaign has no message yet.", href },
-        { key: "limits", label: "Limits understood", state: "info", detail: `${c.daily_limit ? `This campaign is capped at ${c.daily_limit} sends a day. ` : ""}Each LinkedIn account also has its own weekly limits, which apply on top and which Xupy cannot change.`, href: null },
+        { key: "limits", label: "Limits understood", state: "info", detail: `${c.daily_limit ? `This campaign is capped at ${c.daily_limit} sends a day. ` : ""}Each LinkedIn account also has its own weekly limits, which apply on top and which Pluto cannot change.`, href: null },
         c.status === "draft" ? { key: "start", label: "Press Start when you are ready", state: "info", detail: "The campaign is a draft. Starting it is always your decision, on the campaign page.", href } : { key: "start", label: "Campaign status", state: "info", detail: `The campaign is ${c.status}.`, href },
     ];
     return { campaign: { id: String(c.id), name: String(c.name), status: String(c.status), href }, items };

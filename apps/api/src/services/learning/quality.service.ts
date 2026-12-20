@@ -91,7 +91,7 @@ export async function qualitySummary(ctx: LearningCtx, opts: { days?: number; no
         for (const r of copilot) slot(dayKey(r.day)).copilot_calls += num(r.calls);
         const series = [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
         const total = series.reduce((t, s) => ({ calls: t.calls + s.bot_calls + s.brain_calls + s.copilot_calls, tokens: t.tokens + s.tokens }), { calls: 0, tokens: 0 });
-        cost = { enough_data: series.length > 0, series, total_calls: total.calls, total_tokens: total.tokens, note: "Xupy calls are counted as calls only: its tokens are not metered.", window_days: 30 };
+        cost = { enough_data: series.length > 0, series, total_calls: total.calls, total_tokens: total.tokens, note: "Pluto calls are counted as calls only: its tokens are not metered.", window_days: 30 };
     }
 
     const counts = await proposalCounts(ws).catch(() => ({ proposed: 0, accepted: 0, dismissed: 0, stale: 0 }));
@@ -106,7 +106,7 @@ export async function qualitySummary(ctx: LearningCtx, opts: { days?: number; no
             runs: sandbox.map((r) => ({ scope: r.scope_key === "workspace" ? "Workspace" : "Campaign", suite: r.suite as string, passed: Number(r.passed) === 1, total: Number(r.total), failed: Number(r.failed), at: iso(r.created_at) })),
             note: sandbox.length ? null : "No results yet.",
         },
-        copilot_scenarios: { enough_data: golden.length > 0, runs: golden, note: golden.length ? null : "Xupy scenarios have not been run yet." },
+        copilot_scenarios: { enough_data: golden.length > 0, runs: golden, note: golden.length ? null : "Pluto scenarios have not been run yet." },
         sop_health: {
             enough_data: health.length >= 2, latest: lastHealth ? Number(lastHealth.score) : null, change: health.length >= 2 ? Number(lastHealth.score) - Number(firstHealth.score) : null,
             points: health.map((r) => ({ at: iso(r.finished_at), score: Number(r.score), basis: r.model_state === "used" ? "complete" : "deterministic_only" })),

@@ -4,7 +4,7 @@
  * {{your_name}} all become a spelling in the list below; anything it does not know is left exactly as written, so the Message Library checks still
  * refuse it and the preview shows it as an unknown variable. Pure, idempotent and tested.
  *
- * Used by every AI path that writes message text (Xupy's tools, the learning proposals), by the sender (personalize-message) so that every spelling
+ * Used by every AI path that writes message text (Pluto's tools, the learning proposals), by the sender (personalize-message) so that every spelling
  * is filled in at send time, and by the web app (sitev2 src/lib/normalise-variables.ts is a copy; src/tests/fixtures/normalise-variables-cases.json
  * is the case table both test files run).
  *
@@ -40,8 +40,6 @@ const ALIASES: Record<string, string> = {
     sendercurrentcompany: SENDER_COMPANY, sendercompany: SENDER_COMPANY, sendercompanyname: SENDER_COMPANY, yourcompany: SENDER_COMPANY, mycompany: SENDER_COMPANY,
     senderlocation: SENDER_LOCATION, yourlocation: SENDER_LOCATION,
     sendertimeatcompany: SENDER_TIME,
-    // the share link of the Raise pitch deck, filled at send time (one link per lead)
-    decklink: "{{deck_link}}", pitchdeck: "{{deck_link}}", pitchdecklink: "{{deck_link}}", deckurl: "{{deck_link}}", decklinkurl: "{{deck_link}}",
 };
 
 /** What a name between braces may look like: a word, then words joined by space, underscore, hyphen or dot. Anything else (quotes, colons, digits first) is not a variable. */

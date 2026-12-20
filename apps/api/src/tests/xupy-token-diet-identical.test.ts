@@ -36,23 +36,25 @@ const SCENARIOS: { name: string; message: string; history: any[]; role?: string;
 // what master (origin/master 3f3ba764) sent: one hash per scenario, over [first request, second request after a tool call]
 const GOLDEN: Record<string, string> = {
   /*GOLDEN-START*/
+  // INTENTIONALLY changed (Plutomis Community update, 2026-12-20): the assistant is called Pluto instead of Xupy in the prompt and the tool texts. Nothing else moved:
+  // the hashes equal the previous code with only that word replaced.
   // INTENTIONALLY changed (chore/rename-plutomis-to-plutomis): the product name in the system prompt is now Plutomis, so every scenario's hash moved. Nothing else in the request changed.
   // INTENTIONALLY changed (fix/email-no-linkedin-fallback, 2026-11-16): update_campaign gained email_follow_ups and the prompt a rule that LinkedIn and email
   // follow-ups are separate sequences. Only scenarios offering update_campaign moved; content and viewer did not.
-  // INTENTIONALLY changed (fix/xupy-icp-choice-daily, 2026-11-15): create_lead_sheet's and plan_outreach_in_a_box's descriptions and fields changed (Xupy makes lead
+  // INTENTIONALLY changed (fix/xupy-icp-choice-daily, 2026-11-15): create_lead_sheet's and plan_outreach_in_a_box's descriptions and fields changed (Pluto makes lead
   // lists only from a post link, a search link, the three sync sources or the Daily ICP sheet). Every scenario that offers create_lead_sheet moved; "content" and
   // "viewer" (no create_lead_sheet in their tool set) are unchanged, which shows nothing else in the request changed.
-  "hello": "deed3e362b98e1e09a5511d463d5048c96a784880a294572b16ec8f5ae3febe2",
-  "build": "45bb1b371fd5e7ac4c0a478625429dc5c20724d321097f7915ae4bc512e1f4d3",
-  "content": "80357a1e5cae5ab8a424ef6bf2912c40a740783c2efb68fb025a11b4b285061c",
-  "tasks": "816cfddf20965deb4a9e61b3972d94c90442be08aa11899c1e7a697732f54e38",
+  "hello": "07d3ebad3cdf441d4a7d5d454831c19b5d949765a62dbb50f2bf605a6b582853",
+  "build": "ecace993df342e32f79075d736828de974204e6afb0f107aa014b7dbdf787dd7",
+  "content": "4de5983cf0629b5f6c1e261a86b3e4099e33d11fb24d7ad551bdef21d15e5999",
+  "tasks": "2200a4bcc61576e463d49d6fd7691a1ae5627e2cccf012709819563e05bbccbf",
   // INTENTIONALLY changed by the focus-inheritance fix (fix/xupy-focus-and-alert): master offered only the build tools here (no task tool); now every tool is
   // offered because the last turns used tools outside the build set and the message names tasks. Every other hash is still master's.
-  "tenth task after a funnel question": "51616f75a6e820561540187cd47f34bc5bfa4fb110971371794b562f975c0ecb",
-  "yes do it after a build message": "71d7a636d7a32b5ad03cf50bf82838b309db4bb93980cc735c2a4a356cede99f",
-  "long old results": "864ddc40c727f4e5b8a6c07d0550f1475373b27c26fc8e58b1f492ef0134c53c",
-  "viewer": "e309b599bee80161b63225b26301aa36c6284421e450c8cf30d1c1c0fb1fba9a",
-  "page context": "ce2cd3cd18d7d1817f8a01da262c351821d6f1aa2d37e2b0dfeb2e57c1966379",
+  "tenth task after a funnel question": "69d56d226fbd150c366eccd19b059938536e47cc72ab9afaffa42d96a2ff93e8",
+  "yes do it after a build message": "937bc6b112effa18192a7dfebc206ecd795dc797e1ec0a60a0f9ea9f672bda09",
+  "long old results": "eaf45b7fc254f9f8f57daa1a65b5921adcfd0ce45829b78ba8415a182150607a",
+  "viewer": "017f8315b59c368934eeb23a91d4d0955c73d989e287a44933180017b57f0a7a",
+  "page context": "3e9779910c604f6b0c267fedafed2e4c97d475409ba9b62d32953c7a776c245b",
   // INTENTIONALLY changed (feat/daily-icp-posts-champions, 2026-11-19): the Daily ICP schema in create_lead_sheet gained `sources` and `post_keywords`
   // (people posting about the problem, people who know you and changed jobs). Only scenarios that offer create_lead_sheet moved.
   /*GOLDEN-END*/
@@ -65,7 +67,7 @@ async function requestsFor(sc: (typeof SCENARIOS)[number], extra: Record<string,
   const client = { chat: { completions: { create: async (params: any) => { calls.push(structuredClone(params)); return streamOf(scripts[Math.min(i++, 1)]); } } } };
   await runAgentTurn({
     client, model: sc.model ?? "gpt-5.4-mini", maxOutputTokens: sc.maxOutputTokens, history: sc.history, userMessage: sc.message,
-    promptOptions: sc.name === "page context" ? { name: "Xupy", pageContext: { page: "campaigns" } } : { name: "Xupy" },
+    promptOptions: sc.name === "page context" ? { name: "Pluto", pageContext: { page: "campaigns" } } : { name: "Pluto" },
     ctx: { db: { query: async () => [], queryOne: async () => null, execute: async () => ({}) }, pool: {}, workspaceId: "ws1", userId: "u1", role: sc.role ?? "owner", log: { error() {} } },
     emit: () => {}, persist: async () => {}, ...extra,
   } as any);

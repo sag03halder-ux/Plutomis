@@ -44,15 +44,15 @@ describe("status strip", () => {
         expect(deriveFeedStatus(base, null, NOW).state).toBe("needs_attention");
         expect(deriveFeedStatus(base, { ...account, status: "disconnected" }, NOW).state).toBe("needs_attention");
     });
-    it("reports the daily limit, the shared account budget, hours and an empty feed", () => {
+    it("reports the daily limit, the shared account comment cap (14 a day, messages do not count), hours and an empty feed", () => {
         expect(deriveFeedStatus({ ...base, interactions_today: 10, last_run_date: NOW.toISOString() }, account, NOW)).toMatchObject({ state: "daily_limit", comments_today: 10, daily_limit: 10 });
-        const metrics = JSON.stringify({ "2026-11-03": { messages_sent: 7, feed_comments: 3 } });
+        const metrics = JSON.stringify({ "2026-11-03": { messages_sent: 7, feed_comments: 14 } });
         vi.useFakeTimers(); vi.setSystemTime(NOW);
         expect(deriveFeedStatus(base, { ...account, daily_metrics: metrics }, NOW)).toMatchObject({ state: "account_limit", budget_remaining: 0 });
         expect(deriveFeedStatus({ ...base, working_hours: hours(false) }, account, NOW).state).toBe("outside_hours");
         expect(deriveFeedStatus({ ...base, last_outcome: "skipped", last_reason: "no_matching_posts" }, account, NOW).state).toBe("nothing_to_engage");
         expect(deriveFeedStatus({ ...base, last_outcome: "failed", last_reason: "comment_failed" }, account, NOW).state).toBe("running");
-        expect(deriveFeedStatus(base, account, NOW)).toMatchObject({ state: "running", budget_remaining: 10 });
+        expect(deriveFeedStatus(base, account, NOW)).toMatchObject({ state: "running", budget_remaining: 14 });
         vi.useRealTimers();
     });
 });

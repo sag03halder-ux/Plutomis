@@ -5,8 +5,6 @@ import { queryOne, execute } from "@plutomis/db";
 import { EMAIL_WARMUP_SCHEDULE } from "@plutomis/shared-constants";
 import { personalizeMessage as sharedPersonalize } from "../lib/personalize-message.js";
 import { leadContext } from "../lib/sender-context.js";
-import { hasUnresolvedDeckLink, isDeckLinkUnavailable } from "../lib/deck-link.js";
-import { deckLinkResolver } from "./funding-raise/deck-link.service.js";
 import { complianceForSend, extractEmailAddress, suppressionEnforced } from "../lib/email-compliance.js";
 import { suppressedSendResult } from "./email-send-compliance.service.js";
 import { recordSendRejection } from "./email-bounce.service.js";
@@ -241,25 +239,14 @@ export async function sendEmail(_db, input, log, deps: { r2?: any } = {}) {
                 const accountCtx = {
                     name: getAccountEmailExtras(account).fromName || getAccountEmailExtras(account).email || undefined,
                 };
-                const deckLink = deckLinkResolver(lead.workspace_id, lead.id, log);
-                finalSubject = await sharedPersonalize({ template: subject, lead: leadCtx, account: accountCtx, deckLink, log });
-                finalBody = await sharedPersonalize({ template: body, lead: leadCtx, account: accountCtx, deckLink, log });
+                finalSubject = await sharedPersonalize({ template: subject, lead: leadCtx, account: accountCtx, log });
+                finalBody = await sharedPersonalize({ template: body, lead: leadCtx, account: accountCtx, log });
                 log.info({ lead_id }, "[SEND_EMAIL] Personalization applied");
             }
             catch (personalizeError) {
-                // {{deck_link}} with no deck (or no link for this lead): nothing is sent, and the raw variable is never the fallback
-                if (isDeckLinkUnavailable(personalizeError)) {
-                    log.warn({ lead_id, reason: personalizeError.reason }, "[SEND_EMAIL] Held: the pitch deck link is not available");
-                    return { success: false, held: true, error: personalizeError.message, code: 409 };
-                }
                 log.warn({ err: personalizeError }, "[SEND_EMAIL] Personalization failed, using original");
             }
         }
-    }
-    // the last line of defence: whatever happened above, a text that still has the pitch deck variable is never sent
-    if (hasUnresolvedDeckLink(finalSubject, finalBody)) {
-        log.warn({ lead_id }, "[SEND_EMAIL] Held: the text still has the pitch deck link variable");
-        return { success: false, held: true, error: "The message still has the pitch deck link variable, so it was not sent.", code: 409 };
     }
     // Attachments: read now, from the account's own workspace. All or nothing.
     let attachmentFiles: { filename: string; contentType: string; content: Buffer }[] = [];

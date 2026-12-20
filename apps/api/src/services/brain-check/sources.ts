@@ -1,5 +1,5 @@
 /**
- * The SOP documents the Brain reads: docs that are live, shared with the workspace and not hidden from AI, and that either are tagged for Xupy
+ * The SOP documents the Brain reads: docs that are live, shared with the workspace and not hidden from AI, and that either are tagged for Pluto
  * or carry one of the SOP roles. Text comes from the passage table (doc_knowledge_chunks) when it is current for the doc's version, otherwise it is cut
  * from the doc row on the spot (a transient load: nothing is held open, no live editing room is touched).
  */

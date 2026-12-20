@@ -1,6 +1,6 @@
 /**
- * Running Xupy golden scenarios (lib/copilot-golden.ts) from the AI quality view. An admin starts a run with the scripted model (`fake`, free) or the
- * real model (`real`, one call per scenario, counted against Xupy's daily call budget and stopped when it is used up). Tool calls are RECORDED, never
+ * Running Pluto golden scenarios (lib/copilot-golden.ts) from the AI quality view. An admin starts a run with the scripted model (`fake`, free) or the
+ * real model (`real`, one call per scenario, counted against Pluto's daily call budget and stopped when it is used up). Tool calls are RECORDED, never
  * executed: nothing a scenario asks for happens. The verdicts are stored in ai_quality_runs; nothing else is written.
  */
 import { randomUUID } from "node:crypto";
@@ -102,7 +102,7 @@ export async function askScenario(
 export type GoldenDeps = { client?: any | null; model?: string };
 
 export async function runGolden(ctx: LearningCtx, input: { mode: "fake" | "real" }, deps: GoldenDeps = {}): Promise<GoldenRun> {
-    requireAdmin(ctx, "run Xupy scenarios");
+    requireAdmin(ctx, "run Pluto scenarios");
     const results: ScenarioResult[] = [];
     let calls = 0;
     let tin = 0;
@@ -122,11 +122,11 @@ export async function runGolden(ctx: LearningCtx, input: { mode: "fake" | "real"
             const asked = await askScenario(s, { client, model, system: buildSystemPrompt(new Date(), undefined, { name: settings.name }), tools, offered, consume: () => consumeModelCall(realDb, ctx.workspaceId, settings.daily_call_budget) });
             calls += asked.calls; tin += asked.tin; tout += asked.tout;
             if (asked.calls === 0) {
-                stopped = "Xupy's daily model call budget is used up, so the remaining scenarios were skipped.";
+                stopped = "Pluto's daily model call budget is used up, so the remaining scenarios were skipped.";
                 results.push({ id: s.id, title: s.title, group: s.group, passed: false, skipped: true, checks: [], reply: "", tool_calls: [] });
                 continue;
             }
-            if (asked.budgetOut) stopped = "Xupy's daily model call budget ran out part way, so the remaining scenarios were skipped.";
+            if (asked.budgetOut) stopped = "Pluto's daily model call budget ran out part way, so the remaining scenarios were skipped.";
             results.push(evaluateScenario(s, offered, asked.outcome));
         } catch (err: any) {
             results.push({ id: s.id, title: s.title, group: s.group, passed: false, checks: [{ id: "model", ok: false, message: "The model call failed" }], reply: "", tool_calls: [] });

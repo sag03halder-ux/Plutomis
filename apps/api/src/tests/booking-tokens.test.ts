@@ -122,8 +122,8 @@ describe("database time", () => {
         const ms = Date.UTC(2026, 2, 8, 7, 0, 0, 123);
         expect(toDb(ms)).toBe("2026-03-08 07:00:00.123");
         expect(fromDb("2026-03-08 07:00:00.123")).toBe(ms);
-        const asLocalDate = new Date(2026, 2, 8, 7, 0, 0, 123); // what the driver builds from the same wall string
-        expect(fromDb(asLocalDate)).toBe(ms);
+        const asDriverDate = new Date("2026-03-08T07:00:00.123Z"); // what the driver builds from the same wall string with the pool's timezone "Z"
+        expect(fromDb(asDriverDate)).toBe(ms);
         expect(Number.isNaN(fromDb(null))).toBe(true);
     });
 });

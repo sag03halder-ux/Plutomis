@@ -280,7 +280,7 @@ export function checkCompleteness(i: Inputs, now = Date.now()): FindingDraft[] {
     for (const d of sopRoleDocs.filter((x) => x.jobs.length === 0)) {
         out.push({
             fingerprint: fingerprint("setup.sop_no_job", d.id), check_id: "setup.sop_no_job", area: "setup", severity: "low", title: `"${clip(d.title, 60)}" is an SOP that no AI reads`,
-            detail: "Choose which AI jobs may read it in the doc's AI use panel. Tag it for Xupy first; reply and booking jobs are your decision.",
+            detail: "Choose which AI jobs may read it in the doc's AI use panel. Tag it for Pluto first; reply and booking jobs are your decision.",
             evidence: { expected: { label: "An SOP steers the AI jobs it is tagged for", quote: `Role: ${d.role}` }, actual: { label: `Doc "${clip(d.title, 60)}"`, text: "No AI job is tagged", href: `/docs/${d.id}` } }, fix: null,
         });
     }

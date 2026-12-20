@@ -1,5 +1,5 @@
 /**
- * The setup score of the proactive Xupy (migration 71): a deterministic checklist of what a workspace needs before outreach can run well, with weights,
+ * The setup score of the proactive Pluto (migration 71): a deterministic checklist of what a workspace needs before outreach can run well, with weights,
  * a plain explanation and the next best step for each item. The state of every item is computed from facts read from existing tables (services/proactive/
  * setup.service.ts); this file is the pure part: the items, their weights, how facts become a state, and the order of the next steps.
  *
@@ -49,7 +49,7 @@ export type ItemSpec = {
     /** the keys that should be done before this one is suggested */
     after?: SetupItemKey[];
     action: CopilotAction;
-    /** what Xupy cannot do for the person, so the button opens the screen instead */
+    /** what Pluto cannot do for the person, so the button opens the screen instead */
     human_only?: boolean;
     evaluate: (f: SetupFacts) => { state: ItemState; detail: string };
 };
@@ -68,7 +68,7 @@ export const SETUP_ITEMS: ItemSpec[] = [
     {
         key: "business_profile", label: "Complete your Business Profile", weight: 12,
         why: "The profile is what every AI job reads: who you sell to, what you sell and what you never say.",
-        action: { kind: "interview", label: "Do it with Xupy", href: "/copilot?interview=1" },
+        action: { kind: "interview", label: "Do it with Pluto", href: "/copilot?interview=1" },
         evaluate: (f) => f.profile_fields_filled >= 2 && f.profile_segments_with_titles > 0
             ? { state: "done", detail: "Company text and at least one audience segment with job titles are filled in." }
             : f.profile_fields_filled > 0 || f.profile_segments_with_titles > 0
@@ -86,19 +86,19 @@ export const SETUP_ITEMS: ItemSpec[] = [
     {
         key: "brain_check", label: "Run a Brain check", weight: 5, after: ["business_profile"],
         why: "It compares your SOP and profile with the real setup and lists what disagrees.",
-        action: { kind: "ask", label: "Do it with Xupy", prompt: "Run a Brain check and tell me what to fix first", href: "/settings?tab=business-profile&view=brain-check" },
+        action: { kind: "ask", label: "Do it with Pluto", prompt: "Run a Brain check and tell me what to fix first", href: "/settings?tab=business-profile&view=brain-check" },
         evaluate: (f) => f.brain_check_runs > 0 ? { state: "done", detail: "A Brain check has run." } : { state: "todo", detail: "The Brain check has not run yet." },
     },
     {
         key: "reply_bot", label: "Set up and publish the reply bot", weight: 10,
         why: "The bot answers replies within your rules. It stays in draft until you publish it.",
-        action: { kind: "ask", label: "Do it with Xupy", prompt: "Set up my reply bot draft from my business profile", href: "/bot" },
+        action: { kind: "ask", label: "Do it with Pluto", prompt: "Set up my reply bot draft from my business profile", href: "/bot" },
         evaluate: (f) => f.bot_published ? { state: "done", detail: "The reply bot is configured and published." } : f.bot_configured ? { state: "partial", detail: "Configured but not published. Publishing is your decision." } : { state: "todo", detail: "The reply bot has no configuration." },
     },
     {
         key: "booking", label: "Set availability and a meeting type", weight: 10,
         why: "Booked meetings need hours you are free and a meeting type with a length.",
-        action: { kind: "ask", label: "Do it with Xupy", prompt: "Propose a meeting type for my main audience", href: "/calendar?tab=settings" },
+        action: { kind: "ask", label: "Do it with Pluto", prompt: "Propose a meeting type for my main audience", href: "/calendar?tab=settings" },
         evaluate: (f) => f.schedules > 0 && f.active_meeting_types > 0
             ? { state: "done", detail: "Availability and an active meeting type exist." }
             : f.schedules > 0 || f.active_meeting_types > 0 ? { state: "partial", detail: f.schedules > 0 ? "Availability is set but no meeting type is active." : "A meeting type exists but there is no availability." } : { state: "todo", detail: "No availability and no meeting type." },
@@ -111,8 +111,8 @@ export const SETUP_ITEMS: ItemSpec[] = [
     },
     {
         key: "campaign", label: "Have a campaign with a follow-up and working hours", weight: 15, after: ["linkedin_account"],
-        why: "A campaign without a follow-up step or working hours cannot do its job. Xupy only makes drafts: you press Start.",
-        action: { kind: "ask", label: "Do it with Xupy", prompt: "Set up outreach for my main audience as a campaign draft", href: "/campaigns" },
+        why: "A campaign without a follow-up step or working hours cannot do its job. Pluto only makes drafts: you press Start.",
+        action: { kind: "ask", label: "Do it with Pluto", prompt: "Set up outreach for my main audience as a campaign draft", href: "/campaigns" },
         evaluate: (f) => f.campaigns_ready > 0 ? { state: "done", detail: `${plural(f.campaigns_ready, "campaign has", "campaigns have")} a follow-up message and working hours.` }
             : f.campaigns_total > 0 ? { state: "partial", detail: "A campaign exists but lacks a follow-up message or a working day." } : { state: "todo", detail: "No campaign yet." },
     },

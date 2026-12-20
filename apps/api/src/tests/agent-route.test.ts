@@ -103,9 +103,9 @@ const events = (body: string) =>
   });
 const inserted = (needle: string) => h.executed.filter((e) => e.sql.includes(needle));
 
-describe("POST /api/v1/agent/chat: Xupy switch, budget and context (enforced on the server)", () => {
+describe("POST /api/v1/agent/chat: Pluto switch, budget and context (enforced on the server)", () => {
   const row = (over: any = {}) => ({ name: "Jarvis", enabled: 1, daily_call_budget: 50, modes_json: null, ai_marking: 1, revision: 1, ...over });
-  it("a switched off Xupy answers 403 copilot_disabled before any model call or conversation row", async () => {
+  it("a switched off Pluto answers 403 copilot_disabled before any model call or conversation row", async () => {
     h.copilotRow = row({ enabled: 0 });
     h.script = [[text("never")]];
     const res = await post("/api/v1/agent/chat", { workspace_id: WS, message: "hi" });

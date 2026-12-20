@@ -1,5 +1,5 @@
 /**
- * The lead's name in "Xupy follow-ups" follow-ups. Pure functions, no I/O.
+ * The lead's name in "Pluto follow-ups" follow-ups. Pure functions, no I/O.
  *
  *   trustedFirstName   the first name to greet by, or "" when the data does not hold a real one (an emoji, a company, initials, a title, a
  *                      handle). We never guess a name: with "" the message is written without one.

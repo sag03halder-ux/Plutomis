@@ -9,7 +9,7 @@
 import { randomUUID } from "node:crypto";
 import { query, queryOne } from "@plutomis/db";
 import { listWorkspaceMembers } from "../../lib/workspace-role.js";
-import { BookingError, forbidden, invalid, isoOrNull, marks, notFound, withTransaction, type BookingCtx, type Tx } from "./common.js";
+import { BookingError, dateFromDb, forbidden, invalid, isoOrNull, marks, notFound, withTransaction, type BookingCtx, type Tx } from "./common.js";
 import type { EngineSchedule } from "./slot-engine.js";
 import { assertIanaTimeZone } from "./tz.js";
 
@@ -62,12 +62,6 @@ type RuleRow = {
     source: string;
 };
 
-/** DATE columns come back as local-midnight Dates from the driver; read them as the calendar date they hold. */
-function dateString(v: unknown): string {
-    if (v instanceof Date) return `${String(v.getFullYear()).padStart(4, "0")}-${String(v.getMonth() + 1).padStart(2, "0")}-${String(v.getDate()).padStart(2, "0")}`;
-    return String(v).slice(0, 10);
-}
-
 function shape(row: ScheduleRow, rules: RuleRow[]) {
     return {
         id: row.id,
@@ -88,7 +82,7 @@ function shape(row: ScheduleRow, rules: RuleRow[]) {
             .map((r) => ({
                 id: r.id,
                 kind: r.rule_type === "date_block" ? "block" : "open",
-                date: dateString(r.local_date),
+                date: dateFromDb(r.local_date),
                 start_minute: Number(r.start_minute),
                 end_minute: Number(r.end_minute),
                 label: r.label,
@@ -276,8 +270,8 @@ export async function loadHostSchedule(workspaceId: string, hostUserId: string, 
     const engine: EngineSchedule = {
         timezone: row.timezone,
         weekly: rules.filter((r) => r.rule_type === "weekly").map((r) => ({ weekday: Number(r.weekday), startMinute: Number(r.start_minute), endMinute: Number(r.end_minute) })),
-        dateBlocks: rules.filter((r) => r.rule_type === "date_block").map((r) => ({ date: dateString(r.local_date), startMinute: Number(r.start_minute), endMinute: Number(r.end_minute) })),
-        dateOpens: rules.filter((r) => r.rule_type === "date_open").map((r) => ({ date: dateString(r.local_date), startMinute: Number(r.start_minute), endMinute: Number(r.end_minute) })),
+        dateBlocks: rules.filter((r) => r.rule_type === "date_block").map((r) => ({ date: dateFromDb(r.local_date), startMinute: Number(r.start_minute), endMinute: Number(r.end_minute) })),
+        dateOpens: rules.filter((r) => r.rule_type === "date_open").map((r) => ({ date: dateFromDb(r.local_date), startMinute: Number(r.start_minute), endMinute: Number(r.end_minute) })),
         minNoticeMin: Number(row.min_notice_min),
         maxDaysAhead: Number(row.max_days_ahead),
         bufferBeforeMin: Number(row.buffer_before_min),

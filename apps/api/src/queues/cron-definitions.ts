@@ -69,7 +69,7 @@ export const CRON_JOB_DEFINITIONS = [
     { jobName: "cron:meeting-notes-retention", legacyFunction: "cronMeetingNotesRetention", pattern: "20 3 * * *", portStatus: "done" },
     // Company Brain (migration 68) — debounced Brain Check after an SOP or profile change, and the weekly check
     { jobName: "cron:brain-check", legacyFunction: "cronBrainCheck", pattern: "*/5 * * * *", portStatus: "done" },
-    // Proactive Xupy (migration 71) — daily and weekly briefings that are due, and the alert sweep (a few workspaces per run)
+    // Proactive Pluto (migration 71) — daily and weekly briefings that are due, and the alert sweep (a few workspaces per run)
     { jobName: "cron:copilot-proactive", legacyFunction: "cronCopilotProactive", pattern: "*/10 * * * *", portStatus: "done" },
     // Playbooks (migration 70) — find new trigger instances, release delayed runs, expire old proposals
     { jobName: "cron:playbooks", legacyFunction: "cronPlaybooks", pattern: "* * * * *", portStatus: "done" },
@@ -77,8 +77,6 @@ export const CRON_JOB_DEFINITIONS = [
     { jobName: "cron:learning", legacyFunction: "cronLearning", pattern: "23 * * * *", portStatus: "done" },
     // Mobile push (migration 92) — "your meeting starts in 15 minutes"; a no-op until MOBILE_PUSH_ENABLED=true
     { jobName: "cron:mobile-push-reminders", legacyFunction: "cronMobilePushReminders", pattern: "* * * * *", portStatus: "done" },
-    // Career suite (migration 130) — new-job alerts for saved searches; a no-op unless CAREERS_SUITE is on and a person turned an alert on
-    { jobName: "cron:career-alerts", legacyFunction: "cronCareerAlerts", pattern: "17 * * * *", portStatus: "done" },
     // Community Radar (migration 180, admin only) — read-only scan of public threads every 2 hours and the daily digest at 08:30 India time;
     // both do nothing unless COMMUNITY_RADAR_ENABLED=true (and the digest needs COMMUNITY_RADAR_RECIPIENTS)
     // Referral commissions (migration 204) — a Stripe commission is held 30 days, then this daily job moves the due ones to approved

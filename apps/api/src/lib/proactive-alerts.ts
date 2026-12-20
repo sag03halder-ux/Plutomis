@@ -1,5 +1,5 @@
 /**
- * Alerts and opportunities of the proactive Xupy (migration 71): the registry of alert types with their switches and thresholds, the validation of the
+ * Alerts and opportunities of the proactive Pluto (migration 71): the registry of alert types with their switches and thresholds, the validation of the
  * settings, and the pure rules (sample sizes, rate comparison, cooldown). The rules are deterministic and honest about small samples, the same way the funnel
  * is: under 5 people only counts are shown (never an alert), under 20 the result is directional (a bigger change is needed and the alert says so).
  *
@@ -212,6 +212,6 @@ export type FoundAlert = {
     sample?: { num: number; den: number; directional: boolean } | null;
     /** people who should hear about it besides owners and admins: the owner of the account, the host of the meeting */
     also_users?: string[];
-    /** a request the person can send to Xupy to act on it (a plan or a draft, never a send) */
+    /** a request the person can send to Pluto to act on it (a plan or a draft, never a send) */
     copilot_prompt?: string | null;
 };

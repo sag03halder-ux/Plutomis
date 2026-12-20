@@ -1,5 +1,5 @@
 /**
- * The gates of "Xupy follow-ups" follow-ups against realistic GOOD messages (must pass) and BAD ones (must stay rejected).
+ * The gates of "Pluto follow-ups" follow-ups against realistic GOOD messages (must pass) and BAD ones (must stay rejected).
  * The complaint behind it: good messages were thrown away and the generic template went out instead. Each GOOD case below is something a person
  * would be happy to send; each BAD case is something no gate may ever let through (an invented name, company, number, link, a wrong greeting).
  * The model is never called: replies are written by hand.

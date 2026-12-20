@@ -144,7 +144,7 @@ describe("other model providers (Mistral)", () => {
     await expect(createWithRetry(async () => { m++; throw Object.assign(new Error("bad"), { status: 400 }); }, async () => {})).rejects.toThrow("bad");
     expect(m).toBe(1);
   });
-  it("Xupy can use its own endpoint without touching the other features", () => {
+  it("Pluto can use its own endpoint without touching the other features", () => {
     const keep = { ...process.env };
     process.env.OPENAI_API_KEY = "openai-key";
     delete process.env.AGENT_API_KEY; delete process.env.AGENT_BASE_URL; delete process.env.OPENAI_BASE_URL;

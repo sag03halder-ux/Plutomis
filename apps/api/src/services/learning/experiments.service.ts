@@ -1,7 +1,7 @@
 /**
  * A/B experiments on message wording (migration 72). PROPOSALS and MEASUREMENT only, never sending:
  *
- *   propose        a person or Xupy writes variant B of a template, the metric (reply rate or acceptance rate), the minimum sample per arm and the stop rule.
+ *   propose        a person or Pluto writes variant B of a template, the metric (reply rate or acceptance rate), the minimum sample per arm and the stop rule.
  *                  Nothing is created besides the experiment row. The status is `proposed`.
  *   set up         an admin turns variant B into a template (a new template with its own version history). Still no campaign is touched.
  *   assign         a person (admin) names the campaign that uses each text. The server only checks that the campaign belongs to the workspace, that the two arms use
