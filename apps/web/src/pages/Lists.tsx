@@ -10,7 +10,7 @@ import { AiCreatedBadge } from "@/components/copilot/AiCreatedBadge";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, Compass, FileSpreadsheet, History, Inbox, Link2, Loader2, MoreHorizontal, Plus, Rss, Search, Send, Trash2, Users, CalendarClock, MessageSquare, ListFilter, Sparkles, Landmark } from "lucide-react";
+import { AlertCircle, Compass, FileSpreadsheet, History, Inbox, Link2, Loader2, MoreHorizontal, Plus, Rss, Search, Send, Trash2, Users, CalendarClock, MessageSquare, ListFilter, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
