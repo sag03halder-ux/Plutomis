@@ -143,7 +143,7 @@ describe("the question card", () => {
     expect(html).toContain("&lt;img");
   });
   it("the answer text the person sees as their own message is short and plain", () => {
-    expect(answerText([{ topic: "campaign", id: "c1", label: "Recruiters DE" }, { topic: "follow_up_mode", id: "ai_sop", label: "Xupy follow-ups" }])).toBe("Campaign: Recruiters DE\nFollow-ups: Xupy follow-ups");
+    expect(answerText([{ topic: "campaign", id: "c1", label: "Recruiters DE" }, { topic: "follow_up_mode", id: "ai_sop", label: "Pluto follow-ups" }])).toBe("Campaign: Recruiters DE\nFollow-ups: Pluto follow-ups");
   });
   it("the card text has no em dash", () => {
     draw(question());
@@ -153,8 +153,8 @@ describe("the question card", () => {
 
 describe("the goal on the confirm card", () => {
   const data = (over: Partial<ConfirmCardData> = {}): ConfirmCardData => ({
-    action_id: "a1", tool: "use_ai_for_follow_up", title: "Use AI for a follow-up: waiting for you", summary: 'Set follow-up 1 of "Recruiters DE" to Xupy follow-ups', details: [
-      { label: "Campaign", value: "Recruiters DE" }, { label: "How it is written", value: "Xupy follow-ups. Goal: Thank them for connecting" }, { label: "Fallback text", value: "Thanks for connecting" },
+    action_id: "a1", tool: "use_ai_for_follow_up", title: "Use AI for a follow-up: waiting for you", summary: 'Set follow-up 1 of "Recruiters DE" to Pluto follow-ups', details: [
+      { label: "Campaign", value: "Recruiters DE" }, { label: "How it is written", value: "Pluto follow-ups. Goal: Thank them for connecting" }, { label: "Fallback text", value: "Thanks for connecting" },
     ], draft_text: null, confirm_label: "Use AI for this follow-up", destructive: false, reason: "Changing how a follow-up is written needs your confirmation.", editable_goal: "Thank them for connecting and ask a question", entity: null, open_url: null, expires_at: null, ...over,
   });
   const draw = (d: ConfirmCardData, onConfirm = vi.fn()) => render(<ConfirmCard data={d} busy={false} onConfirm={onConfirm} onDecline={() => {}} />);
@@ -195,7 +195,7 @@ describe("the plan card shows what it will create and change", () => {
     counts: { total: 2, done: 0, failed: 0, approved: 0 }, can_undo: false, undone: false,
     steps: [
       { id: "s1", position: 1, kind: "create_campaign_draft", title: "Create the campaign draft", target: "Recruiters DE", risk: "low", needs_ack: false, acknowledged: false, status: "pending", error: null, open_url: null, undoable: false,
-        preview: { creates: 'Campaign draft "Recruiters DE" (draft, not started)', changes: null, limits: [], will_not: ["Start the campaign"], details: [{ label: "Audience", value: "Heads of Recruiting DE (120 leads)" }, { label: "Senders", value: "Maya Sender" }, { label: "Follow-up 1", value: "Xupy follow-ups. Goal: Thank them for connecting" }, { label: "Check", value: "x" }] } },
+        preview: { creates: 'Campaign draft "Recruiters DE" (draft, not started)', changes: null, limits: [], will_not: ["Start the campaign"], details: [{ label: "Audience", value: "Heads of Recruiting DE (120 leads)" }, { label: "Senders", value: "Maya Sender" }, { label: "Follow-up 1", value: "Pluto follow-ups. Goal: Thank them for connecting" }, { label: "Check", value: "x" }] } },
       { id: "s2", position: 2, kind: "update_template", title: "Update the template", target: "Intro", risk: "low", needs_ack: false, acknowledged: false, status: "pending", error: null, open_url: null, undoable: false, preview: { creates: null, changes: "Change a message template", limits: [], will_not: [], details: [] } },
     ],
   } as unknown as Plan);
@@ -206,7 +206,7 @@ describe("the plan card shows what it will create and change", () => {
     expect(html).toContain("Will be changed");
     expect(html).toContain("Audience:");
     expect(html).toContain("Heads of Recruiting DE (120 leads)");
-    expect(html).toContain("Xupy follow-ups. Goal: Thank them for connecting");
+    expect(html).toContain("Pluto follow-ups. Goal: Thank them for connecting");
     expect(html).not.toContain(">Check:"); // only the key details are shown without opening the step
     expect(html).toContain("Edit");
     expect(html).toContain("Cancel");

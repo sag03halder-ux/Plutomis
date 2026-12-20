@@ -1,5 +1,5 @@
 /**
- * The Content suite: Posts first (where people write and review), then the Calendar, Trends, Auto comments and Settings last. Xupy (header
+ * The Content suite: Posts first (where people write and review), then the Calendar, Trends, Auto comments and Settings last. Pluto (header
  * button, /copilot) can drive all of it. Each tab is its own route; `match` lists every path prefix that should keep the tab (and the sidebar
  * entry) highlighted, so detail pages stay inside their tab. Routes did not change: Settings is still /content-automation and Auto comments is
  * still /feed-automation, so old links keep working.

@@ -29,7 +29,7 @@ export const connectLinkedin: Guide = {
     { type: "paragraph", text: "It does not edit your LinkedIn profile. Campaigns never post on your feed. Posts and comments only happen if you set up the Content tools (Posts and Engagement) yourself, and those have their own limits." },
     { type: "heading", id: "limits", text: "Limits keep your account safe" },
     { type: "diagram", id: "weekly-limits", caption: "Each account has weekly limits for connection requests, messages and InMails. They are split into a daily number." },
-    { type: "paragraph", text: "Open an account's settings (Limits tab). Pick a pace: Gentle (50 a week), Balanced (100, the usual) or Faster (150), or choose Custom to set each limit yourself. The three limits are connection requests, messages and InMails. Each can be set from 10 to 200 a week, and the default is 100. The server enforces the same range, so nobody can set it higher, including Xupy." },
+    { type: "paragraph", text: "Open an account's settings (Limits tab). Pick a pace: Gentle (50 a week), Balanced (100, the usual) or Faster (150), or choose Custom to set each limit yourself. The three limits are connection requests, messages and InMails. Each can be set from 10 to 200 a week, and the default is 100. The server enforces the same range, so nobody can set it higher, including Pluto." },
     { type: "list", items: [
       "The daily number is the weekly limit divided by seven, rounded down. 100 a week means 14 a day.",
       "Daily limits are counted in UTC and reset at midnight UTC.",
@@ -47,7 +47,7 @@ export const connectLinkedin: Guide = {
     { type: "faq", items: [
       { q: "Does Plutomis see my LinkedIn password?", a: "You sign in on the connection provider's page, not on a Plutomis form. After sign in, Plutomis receives a reference to the account, not your password." },
       { q: "Can I connect more than one account?", a: "Yes, if you have a seat for each. A campaign can send from more than one account for most list types." },
-      { q: "Does Xupy connect accounts?", a: "No. Connecting, disconnecting and changing limits are things only you can do." },
+      { q: "Does Pluto connect accounts?", a: "No. Connecting, disconnecting and changing limits are things only you can do." },
     ] },
     { type: "checklist", title: "Before you move on", items: [
       "My account shows as Active.",

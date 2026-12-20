@@ -4,7 +4,7 @@
  * Import SOP: bring a PDF, Word file, Markdown, text, pasted text or a web link into Docs.
  * Step 1 picks the source (dropzone, paste, link). Step 2 shows the converted text with warnings, lets the person fix the title,
  * the text, the role and the AI jobs, optionally tidy the structure with AI (shown as a diff), and confirm. Nothing is saved until
- * "Import as doc". New imports are read by Xupy only unless the person chooses more.
+ * "Import as doc". New imports are read by Pluto only unless the person chooses more.
  */
 
 import { isCreditsExhaustedMessage } from "@/lib/credits-exhausted";
@@ -212,7 +212,7 @@ export function ImportSopDialog({ open, onOpenChange, folderId = null }: { open:
 
             <fieldset className="space-y-2">
               <legend className="text-sm font-medium">Which AI may read it</legend>
-              <p className="text-xs text-muted-foreground">New imports start with Xupy only, so nothing reaches a lead by accident. You can change this later in the doc.</p>
+              <p className="text-xs text-muted-foreground">New imports start with Pluto only, so nothing reaches a lead by accident. You can change this later in the doc.</p>
               <div className="grid gap-1.5 sm:grid-cols-2">
                 {AI_JOBS.map((job) => {
                   const on = jobs.includes(job);

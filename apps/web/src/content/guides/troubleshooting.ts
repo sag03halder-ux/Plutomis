@@ -43,7 +43,7 @@ export const troubleshooting: Guide = {
       { title: "Check the list", body: "People who do not fit rarely reply. Look at the quality bar on [Lists](/lists)." },
       { title: "Check the Inbox", body: "Open the Inbox view All. Replies appear once an account is connected. If you use email, check the mailbox connection too." },
     ] },
-    { type: "callout", tone: "tip", title: "Ask Xupy", text: "Try \"Why are replies low?\" It reads your funnel and says what may be holding results back, and how small the sample is. It will not change anything on its own." },
+    { type: "callout", tone: "tip", title: "Ask Pluto", text: "Try \"Why are replies low?\" It reads your funnel and says what may be holding results back, and how small the sample is. It will not change anything on its own." },
     { type: "heading", id: "email", text: "\"My email account will not connect\"" },
     { type: "list", items: [
       "Use an **app password** for Gmail and Outlook, not your normal password.",
@@ -58,9 +58,9 @@ export const troubleshooting: Guide = {
       { q: "The Start button is grey.", a: "The line under it says what it is waiting for: a sender, a follow-up message or working hours. Fix those on the Overview tab." },
       { q: "A list import failed.", a: "Lists that need attention say Import failed. Open the list and check the Imports tab for the reason, then try again." },
       { q: "A CSV import added nobody.", a: "Every row was a duplicate or could not be used. The dry run before adding shows why. The file needs a LinkedIn profile address column and a name." },
-      { q: "Xupy says my AI credits are used up.", a: "AI features pause until your credits reset. An owner or admin can add credits in [Usage and credits](/settings?tab=usage). Everything else in the app keeps working." },
-      { q: "Xupy says its daily limit is reached.", a: "This is a daily safety limit on top of your credits. Xupy pauses until 00:00 UTC, even if you still have credits. An owner or admin can raise it in [Settings](/settings?tab=copilot)." },
+      { q: "Pluto says my AI credits are used up.", a: "AI features pause until your credits reset. An owner or admin can add credits in [Usage and credits](/settings?tab=usage). Everything else in the app keeps working." },
+      { q: "Pluto says its daily limit is reached.", a: "This is a daily safety limit on top of your credits. Pluto pauses until 00:00 UTC, even if you still have credits. An owner or admin can raise it in [Settings](/settings?tab=copilot)." },
     ] },
-    { type: "callout", tone: "careful", title: "Still stuck?", text: "Ask Xupy, or use the support chat when it is shown and tell support the campaign name and what you see on the screen." },
+    { type: "callout", tone: "careful", title: "Still stuck?", text: "Ask Pluto, or use the support chat when it is shown and tell support the campaign name and what you see on the screen." },
   ],
 };

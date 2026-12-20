@@ -32,7 +32,7 @@ export function creditsTitle(s: CreditsSummary): string {
 const toneText = (s: CreditsSummary) => (s.unlimited ? "text-muted-foreground" : s.state === "exhausted" ? "text-destructive" : s.state === "low" ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground");
 
 interface Props {
-  /** `chip` is a small pill (header, Xupy, near the input). `block` is a short card with the balance, a bar and the reset date (settings and AI panels). */
+  /** `chip` is a small pill (header, Pluto, near the input). `block` is a short card with the balance, a bar and the reset date (settings and AI panels). */
   variant?: "chip" | "block";
   /** Chip only: on a phone show just the short form (the number or 0; an unlimited account shows nothing on a phone, nothing to watch); the words come back from the `sm` width up. */
   compact?: boolean;

@@ -1,6 +1,6 @@
 "use client";
 
-/** "Created by <Xupy name>": a small badge on campaigns, lead sheets, templates and docs Xupy made, so people can see them and change them. */
+/** "Created by <Pluto name>": a small badge on campaigns, lead sheets, templates and docs Pluto made, so people can see them and change them. */
 
 import { useQuery } from "@tanstack/react-query";
 import { Sparkles } from "lucide-react";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export type AiCreatedType = "campaign" | "lead_sheet" | "template" | "doc";
 
-/** Every object of one type Xupy created in this workspace, by id. Empty when marking is off or nothing was created. */
+/** Every object of one type Pluto created in this workspace, by id. Empty when marking is off or nothing was created. */
 export function useAiCreated(type: AiCreatedType) {
   const { workspaceId } = useWorkspace();
   const q = useQuery({
@@ -22,7 +22,7 @@ export function useAiCreated(type: AiCreatedType) {
     retry: false,
   });
   const byId = new Map<string, AiCreatedRef>((q.data?.items ?? []).map((i) => [i.entity_id, i]));
-  return { byId, name: q.data?.name ?? "Xupy", isLoading: q.isLoading };
+  return { byId, name: q.data?.name ?? "Pluto", isLoading: q.isLoading };
 }
 
 export function AiCreatedBadge({ type, id, className, compact }: { type: AiCreatedType; id: string | null | undefined; className?: string; compact?: boolean }) {

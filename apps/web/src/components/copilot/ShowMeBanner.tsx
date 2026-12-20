@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "Show me" mode: when Xupy opens a screen with ?changed=field,field the page shows what changed and where to look. The server only built the link;
+ * "Show me" mode: when Pluto opens a screen with ?changed=field,field the page shows what changed and where to look. The server only built the link;
  * nothing here changes anything. Dismissing removes the parameter.
  */
 
@@ -26,7 +26,7 @@ export function ShowMeBanner({ where, hint }: { where?: Record<string, string>; 
   const [, setParams] = useSearchParams();
   const copilot = useCopilotOptional();
   if (changed.length === 0) return null;
-  const name = copilot?.name ?? "Xupy";
+  const name = copilot?.name ?? "Pluto";
   const dismiss = () => setParams((p) => { const n = new URLSearchParams(p); n.delete("changed"); return n; }, { replace: true });
   return (
     <div role="status" data-testid="show-me-banner" className="flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-sm">

@@ -47,7 +47,7 @@ export function MemoryEditDialog({
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{editing ? "Edit memory" : "Add a memory"}</DialogTitle>
-          <DialogDescription>Short notes Xupy can read back. Do not store passwords, keys or card numbers.</DialogDescription>
+          <DialogDescription>Short notes Pluto can read back. Do not store passwords, keys or card numbers.</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"

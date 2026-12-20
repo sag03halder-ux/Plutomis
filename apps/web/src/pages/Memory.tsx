@@ -134,7 +134,7 @@ export default function MemoryPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight">Memory</h1>
-          <p className="text-sm text-muted-foreground">What Xupy remembers for your team and for you. It uses these notes when they fit the task and tells you which one it used.</p>
+          <p className="text-sm text-muted-foreground">What Pluto remembers for your team and for you. It uses these notes when they fit the task and tells you which one it used.</p>
         </div>
         {canWrite && <Button onClick={() => openDialog(null)}><Plus /> Add memory</Button>}
       </div>
@@ -188,7 +188,7 @@ export default function MemoryPage() {
             <EmptyMedia variant="icon"><Brain /></EmptyMedia>
             <EmptyTitle>{filtering ? "Nothing matches" : tab === "archived" ? "Nothing archived" : "Nothing remembered yet"}</EmptyTitle>
             <EmptyDescription>
-              {filtering ? "Try other words or another kind." : tab === "archived" ? "Archived memories show up here and can be restored." : "Tell Xupy to remember something, for example \"remember that we never discount more than 10 percent\", or add a note yourself."}
+              {filtering ? "Try other words or another kind." : tab === "archived" ? "Archived memories show up here and can be restored." : "Tell Pluto to remember something, for example \"remember that we never discount more than 10 percent\", or add a note yourself."}
             </EmptyDescription>
           </EmptyHeader>
           {canWrite && !filtering && tab !== "archived" && <EmptyContent><Button onClick={() => openDialog(null)}><Plus /> Add memory</Button></EmptyContent>}

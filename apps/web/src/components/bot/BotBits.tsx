@@ -212,7 +212,7 @@ export function PhraseInput(props: {
 
 /**
  * Unsaved changes: always reachable. Save makes them live at once (every save is kept in the history). `waiting` is a change someone else
- * prepared (Xupy, a Company Brain fix) that is not live yet: the same Save makes it live, Discard drops it.
+ * prepared (Pluto, a Company Brain fix) that is not live yet: the same Save makes it live, Discard drops it.
  */
 export function DraftBar(props: {
   changes: number;

@@ -21,7 +21,7 @@ import { isMac } from "@/lib/shortcuts";
 export const AGENT_PATH = "/copilot";
 
 /**
- * The app header: search (opens the command menu), "Ask <name>" (opens Xupy side panel from any page), pin for the current
+ * The app header: search (opens the command menu), "Ask <name>" (opens Pluto side panel from any page), pin for the current
  * page, the notification bell and the theme choice. Page level actions live in the page's own header, not here.
  */
 export function SiteHeader() {
@@ -64,7 +64,7 @@ export function SiteHeader() {
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-1">
-        {/* AI credits: only where credits are enforced; renders nothing otherwise. On a phone it shrinks to the number. Xupy's own page shows it in its header. */}
+        {/* AI credits: only where credits are enforced; renders nothing otherwise. On a phone it shrinks to the number. Pluto's own page shows it in its header. */}
         {!location.pathname.startsWith(AGENT_PATH) && <CreditsMeter variant="chip" compact className="mr-1" />}
         <Button
           variant="outline"

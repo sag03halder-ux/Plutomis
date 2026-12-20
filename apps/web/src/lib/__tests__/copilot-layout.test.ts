@@ -3,7 +3,6 @@ import {
   conversationFromSearch, copilotPageUrl, dayBucket, filterConversations, focusActive, focusFromSearch, focusStorageKey, groupConversationsByDay, isCopilotPath,
   parseFocusFlag, readFocusPreference, withConversation, writeFocusPreference,
 } from "../copilot-layout";
-import { copilotAvatarSeed, COPILOT_GAZE } from "../copilot-avatar";
 
 const NOW = new Date(2026, 10, 2, 15, 30); // 2 Nov 2026, local
 const at = (daysAgo: number, hour = 9) => new Date(2026, 10, 2 - daysAgo, hour).toISOString();
@@ -60,7 +59,7 @@ describe("focus mode preference", () => {
     expect(parseFocusFlag(null)).toBe(false);
     expect(parseFocusFlag("yes please")).toBe(false);
   });
-  it("hides the app chrome on Xupy page only", () => {
+  it("hides the app chrome on Pluto page only", () => {
     expect(focusActive("/copilot", true)).toBe(true);
     expect(focusActive("/copilot", false)).toBe(false);
     expect(focusActive("/campaigns", true)).toBe(false);
@@ -88,17 +87,5 @@ describe("deep links", () => {
     expect(copilotPageUrl("c1")).toBe("/copilot?conversation=c1");
     expect(copilotPageUrl(null)).toBe("/copilot");
     expect(copilotPageUrl("bad id")).toBe("/copilot");
-  });
-});
-
-describe("avatar settings", () => {
-  it("seeds from the workspace and Xupy's name, the same every time", () => {
-    expect(copilotAvatarSeed("ws1", "Xupy")).toBe(copilotAvatarSeed("ws1", " Xupy "));
-    expect(copilotAvatarSeed("ws1", "Xupy")).not.toBe(copilotAvatarSeed("ws2", "Xupy"));
-    expect(copilotAvatarSeed("ws1", "Xupy")).not.toBe(copilotAvatarSeed("ws1", "Sidekick"));
-    expect(copilotAvatarSeed(null, "")).toBe("workspace:Xupy");
-  });
-  it("follows the pointer anywhere on the window", () => {
-    expect(COPILOT_GAZE).toEqual({ travel: 7, lookAt: "pointer" });
   });
 });

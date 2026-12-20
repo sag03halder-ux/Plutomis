@@ -171,7 +171,7 @@ export const conversationsApi = {
     account_id: string;
     text: string;
     lead_id?: string;
-    /** files for this message: references to workspace Files, or the current pitch deck (read from storage when it is sent) */
+    /** files for this message: references to workspace Files (read from storage when it is sent) */
     attachments?: AttachmentRef[];
   }) =>
     request<SendMessageResponse>("/api/v1/chats/message", {

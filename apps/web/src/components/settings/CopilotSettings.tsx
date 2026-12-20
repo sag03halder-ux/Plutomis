@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Settings > Xupy: the assistant's name, the on/off switch (kill switch), the daily model call budget with a clear exhausted state, how much it may do
+ * Settings > Pluto: the assistant's name, the on/off switch (kill switch), the daily model call budget with a clear exhausted state, how much it may do
  * on its own per area (Ask first or Suggest) and whether what it creates is marked AI-created. Owners and admins change it; everyone else reads it.
  * The switch and the budget are enforced on the server, not here.
  */
@@ -61,11 +61,11 @@ export default function CopilotSettings() {
   const save = useMutation({
     // efficient_mode is only sent when it changed, so saving the other settings never depends on it
     mutationFn: () => copilotApi.saveSettings({ name: name.trim(), enabled, daily_call_budget: budgetNum, modes, ai_marking: marking, ...(efficient !== !!s?.efficient_mode ? { efficient_mode: efficient } : {}), revision: s?.exists ? s.revision : undefined }),
-    onSuccess: () => { toast.success("Xupy settings saved"); void qc.invalidateQueries({ queryKey: ["copilot", workspaceId] }); },
+    onSuccess: () => { toast.success("Pluto settings saved"); void qc.invalidateQueries({ queryKey: ["copilot", workspaceId] }); },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save"),
   });
 
-  if (q.isError) return <Alert variant="destructive"><AlertTitle>Could not load Xupy settings</AlertTitle><AlertDescription>Try again in a moment.</AlertDescription></Alert>;
+  if (q.isError) return <Alert variant="destructive"><AlertTitle>Could not load Pluto settings</AlertTitle><AlertDescription>Try again in a moment.</AlertDescription></Alert>;
   if (q.isLoading || !view || !s) return <div className="space-y-4" aria-busy="true"><Skeleton className="h-8 w-48" /><Skeleton className="h-40 w-full" /><Skeleton className="h-56 w-full" /></div>;
 
   const used = view.usage.used;
@@ -75,10 +75,10 @@ export default function CopilotSettings() {
   return (
     <div className="space-y-6" data-testid="copilot-settings">
       <div>
-        <h2 className="text-2xl font-bold">Xupy</h2>
+        <h2 className="text-2xl font-bold">Pluto</h2>
         <p className="mt-1 text-sm text-muted-foreground">One assistant for the whole app. It sets things up as drafts and looks after them. It never sends, starts, deletes or changes a limit.</p>
       </div>
-      {!canEdit && <Alert><AlertTitle>Only owners and admins can change these settings</AlertTitle><AlertDescription>You can see how Xupy is set up for this workspace.</AlertDescription></Alert>}
+      {!canEdit && <Alert><AlertTitle>Only owners and admins can change these settings</AlertTitle><AlertDescription>You can see how Pluto is set up for this workspace.</AlertDescription></Alert>}
 
       {credits && <CreditsMeter variant="block" />}
 
@@ -87,14 +87,14 @@ export default function CopilotSettings() {
           <div className="space-y-1.5">
             <Label htmlFor="copilot-name">Name</Label>
             <Input id="copilot-name" value={name} maxLength={40} disabled={!canEdit} onChange={(e) => setName(e.target.value)} aria-invalid={!!nameProblem} aria-describedby="copilot-name-hint" className="max-w-xs" />
-            <p id="copilot-name-hint" className={nameProblem ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>{nameProblem ?? `${name.length} of ${limits?.name_max ?? 24} characters. The button reads "Ask ${name.trim() || "Xupy"}".`}</p>
+            <p id="copilot-name-hint" className={nameProblem ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>{nameProblem ?? `${name.length} of ${limits?.name_max ?? 24} characters. The button reads "Ask ${name.trim() || "Pluto"}".`}</p>
           </div>
           <div className="flex items-start justify-between gap-4 rounded-lg border px-4 py-3">
             <div>
-              <Label htmlFor="copilot-on" className="text-sm font-medium">{name.trim() || "Xupy"} is {enabled ? "on" : "off"}</Label>
+              <Label htmlFor="copilot-on" className="text-sm font-medium">{name.trim() || "Pluto"} is {enabled ? "on" : "off"}</Label>
               <p className="mt-0.5 text-xs text-muted-foreground">Turning it off stops every chat message and every plan step for the whole workspace at once. Things it already made stay as they are.</p>
             </div>
-            <Switch id="copilot-on" checked={enabled} disabled={!canEdit} onCheckedChange={setEnabled} aria-label="Xupy on or off" />
+            <Switch id="copilot-on" checked={enabled} disabled={!canEdit} onCheckedChange={setEnabled} aria-label="Pluto on or off" />
           </div>
         </div>
       </SectionCard>
@@ -102,8 +102,8 @@ export default function CopilotSettings() {
       <SectionCard
         title={credits ? "Daily safety limit" : "Daily model call budget"}
         description={credits
-          ? "Your AI credits are what you can spend. On top of that, Xupy has a safety limit of model calls per day for the whole workspace. When it is reached Xupy pauses until 00:00 UTC, even if you still have credits. Every answer step is one model call."
-          : "Every answer step Xupy takes is one model call. When the workspace has used its budget Xupy stops until 00:00 UTC."}
+          ? "Your AI credits are what you can spend. On top of that, Pluto has a safety limit of model calls per day for the whole workspace. When it is reached Pluto pauses until 00:00 UTC, even if you still have credits. Every answer step is one model call."
+          : "Every answer step Pluto takes is one model call. When the workspace has used its budget Pluto stops until 00:00 UTC."}
       >
         <div className="space-y-4">
           {view.usage.exhausted && (
@@ -111,7 +111,7 @@ export default function CopilotSettings() {
               <AlertTriangle className="size-4" />
               <AlertTitle>{credits ? "Today's safety limit is reached" : "Today's budget is used up"}</AlertTitle>
               <AlertDescription>
-                Xupy is paused until {resets} (00:00 UTC){credits && !credits.unlimited && credits.state !== "exhausted" ? ", even though you still have credits" : ""}. {canEdit ? (credits ? "Raise the limit below to continue today." : "Raise the budget below to continue today.") : (credits ? "An owner or admin can raise the limit." : "An owner or admin can raise the budget.")}
+                Pluto is paused until {resets} (00:00 UTC){credits && !credits.unlimited && credits.state !== "exhausted" ? ", even though you still have credits" : ""}. {canEdit ? (credits ? "Raise the limit below to continue today." : "Raise the budget below to continue today.") : (credits ? "An owner or admin can raise the limit." : "An owner or admin can raise the budget.")}
               </AlertDescription>
             </Alert>
           )}
@@ -127,7 +127,7 @@ export default function CopilotSettings() {
         </div>
       </SectionCard>
 
-      <SectionCard title="How much it does on its own" description="Per area, for Xupy's own edits. Starting a campaign, sending, deleting and connecting accounts are always yours.">
+      <SectionCard title="How much it does on its own" description="Per area, for Pluto's own edits. Starting a campaign, sending, deleting and connecting accounts are always yours.">
         <ul className="divide-y">
           {view.domains.map((d) => {
             const mode = (modes[d.key] ?? "suggest") as CopilotMode;
@@ -150,19 +150,19 @@ export default function CopilotSettings() {
         </ul>
       </SectionCard>
 
-      <SectionCard title="AI-created marking" description="Shows a small badge on campaigns, lead sheets, templates and docs Xupy made, and adds an AI-created filter to the campaigns list.">
+      <SectionCard title="AI-created marking" description="Shows a small badge on campaigns, lead sheets, templates and docs Pluto made, and adds an AI-created filter to the campaigns list.">
         <div className="flex items-center justify-between gap-4">
-          <Label htmlFor="copilot-marking" className="text-sm">Mark what {name.trim() || "Xupy"} creates</Label>
+          <Label htmlFor="copilot-marking" className="text-sm">Mark what {name.trim() || "Pluto"} creates</Label>
           <Switch id="copilot-marking" checked={marking} disabled={!canEdit} onCheckedChange={setMarking} aria-label="Mark AI-created objects" />
         </div>
-        {!marking && <p className="mt-2 text-xs text-muted-foreground">With marking off, new objects carry no badge, and Xupy asks before it edits anything, because it can no longer tell what it made.</p>}
+        {!marking && <p className="mt-2 text-xs text-muted-foreground">With marking off, new objects carry no badge, and Pluto asks before it edits anything, because it can no longer tell what it made.</p>}
       </SectionCard>
 
-      <SectionCard title="Efficient mode" description="Xupy sends the AI less text with each step, which lowers the cost of every answer. Answers should stay the same.">
+      <SectionCard title="Efficient mode" description="Pluto sends the AI less text with each step, which lowers the cost of every answer. Answers should stay the same.">
         <div className="flex items-start justify-between gap-4">
           <div>
             <Label htmlFor="copilot-efficient" className="text-sm font-medium">Efficient mode is {efficient ? "on" : "off"}</Label>
-            <p className="mt-0.5 text-xs text-muted-foreground">For everyday requests like tasks, deals and messages, Xupy only gets the tools it needs, and long results from earlier in the chat are shortened. If it ever needs the full result again, it reads it again.</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">For everyday requests like tasks, deals and messages, Pluto only gets the tools it needs, and long results from earlier in the chat are shortened. If it ever needs the full result again, it reads it again.</p>
           </div>
           <Switch id="copilot-efficient" checked={efficient} disabled={!canEdit || save.isPending} onCheckedChange={setEfficient} aria-label="Efficient mode on or off" />
         </div>

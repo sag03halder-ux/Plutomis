@@ -32,7 +32,7 @@ const setup = (over: Partial<SetupView> = {}): SetupView => ({
   score: 38, total_weight: 100, done: 3, computed_at: "2026-11-03T08:00:00Z", threshold: 80, below_threshold: true, cached: false, card_closed: false, choices: { calendar_local: false }, next: "campaign",
   items: [
     { key: "linkedin_account", label: "Connect a healthy LinkedIn account", weight: 15, why: "Every campaign sends from a connected account.", state: "done", detail: "1 account is connected and healthy.", points: 15, skipped_until: null, action: { kind: "screen", label: "Open Accounts", href: "/accounts" }, human_only: true },
-    { key: "campaign", label: "Have a campaign with a follow-up and working hours", weight: 15, why: "A campaign without a follow-up step cannot do its job.", state: "todo", detail: "No campaign yet.", points: 0, skipped_until: null, action: { kind: "ask", label: "Do it with Xupy", prompt: "Set up outreach", href: "/campaigns" }, human_only: false },
+    { key: "campaign", label: "Have a campaign with a follow-up and working hours", weight: 15, why: "A campaign without a follow-up step cannot do its job.", state: "todo", detail: "No campaign yet.", points: 0, skipped_until: null, action: { kind: "ask", label: "Do it with Pluto", prompt: "Set up outreach", href: "/campaigns" }, human_only: false },
     { key: "team", label: "Invite your team", weight: 6, why: "Teammates can answer replies.", state: "partial", detail: "1 invitation is waiting to be accepted.", points: 3, skipped_until: null, action: { kind: "screen", label: "Open Members", href: "/members-settings" }, human_only: true },
   ],
   ...over,
@@ -51,7 +51,7 @@ describe("BriefingBlock", () => {
   });
   it("says so when the model worded the summary", () => {
     const out = seeded((qc) => qc.setQueryData(["copilot", "ws1", "briefing", "daily"], { briefing: briefing({ text_source: "model", text: "A broken account and two replies come first today." }), prefs, can_have_briefing: true }), <BriefingBlock />);
-    expect(out).toContain("Xupy worded the summary.");
+    expect(out).toContain("Pluto worded the summary.");
     expect(out).toContain("A broken account and two replies come first today.");
   });
   it("an empty briefing is a calm sentence, not a blank card", () => {
@@ -78,7 +78,7 @@ describe("SetupScoreBlock", () => {
     expect(out).toContain("Setup score: 38 of 100");
     expect(out).toContain("Next best step");
     expect(out).toContain("Have a campaign with a follow-up and working hours");
-    expect(out).toContain("Do it with Xupy");
+    expect(out).toContain("Do it with Pluto");
     expect(out).toContain("Skip for now");
     expect(out).toContain("See all 3 steps");
     expect(out).not.toContain("Connect a healthy LinkedIn account");

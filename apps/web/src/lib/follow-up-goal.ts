@@ -1,5 +1,5 @@
 /**
- * The Goal of a follow-up written by AI ("Xupy follow-ups") is mandatory. Same rule and same wording as the server
+ * The Goal of a follow-up written by AI ("Pluto follow-ups") is mandatory. Same rule and same wording as the server
  * (appwrite-functions/api-server src/lib/sop-follow-up.ts: goalProblem, AI_GOAL_REQUIRED_MESSAGE); a test compares the two. A fixed-template step has no goal.
  */
 export const AI_GOAL_MAX = 300;

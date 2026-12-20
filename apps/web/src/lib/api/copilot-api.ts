@@ -1,5 +1,5 @@
 /**
- * Xupy (migration 69): settings and the daily budget, plans (approve, run, undo), the approval inbox and what Xupy created.
+ * Pluto (migration 69): settings and the daily budget, plans (approve, run, undo), the approval inbox and what Pluto created.
  * Routes: api-server routes/copilot. The workspace comes from the `x-workspace-id` header that apiJson adds.
  */
 
@@ -12,7 +12,7 @@ export interface CopilotSettings {
   daily_call_budget: number;
   modes: Record<string, CopilotMode>;
   ai_marking: boolean;
-  /** Efficient mode (migration 107): Xupy sends the model fewer tokens per step. Off by default. */
+  /** Efficient mode (migration 107): Pluto sends the model fewer tokens per step. Off by default. */
   efficient_mode: boolean;
   revision: number;
   exists: boolean;

@@ -20,7 +20,7 @@ export const yourTeam: Guide = {
     { type: "diagram", id: "team-roles", caption: "Roles on the Members page and what they mean in practice." },
     { type: "list", items: [
       "**Owner**: owns the organization. Sees every member. Owners and admins can change another member's role from the row menu.",
-      "**Admin**: manages the workspace, invites people and sees the members they invited plus the existing team. Some settings, such as Branding and Xupy's settings, are for admins and owners.",
+      "**Admin**: manages the workspace, invites people and sees the members they invited plus the existing team. Some settings, such as Branding and Pluto's settings, are for admins and owners.",
       "**Member**: does the daily work. On the Members page a member sees only themselves.",
       "**Viewer**: some workspaces have a read only role. Viewers can read pages but not change them. The screens say so, for example when a button is disabled.",
     ] },

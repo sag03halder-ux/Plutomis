@@ -63,7 +63,7 @@ export default function GuidePage() {
 
   return (
     <PageContainer width="default" className="gap-5 pb-10 print:gap-3">
-      {/* printing a guide: only the guide, no sidebar, top bar or Xupy dock */}
+      {/* printing a guide: only the guide, no sidebar, top bar or Pluto dock */}
       <style>{`@media print { div.peer[data-variant][data-side], .skip-link, #main ~ * { display: none !important; } body { background: #fff !important; } }`}</style>
       <PageHeader
         title={guide.title}

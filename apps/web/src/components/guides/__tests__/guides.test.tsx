@@ -96,7 +96,7 @@ describe("GuideBody", () => {
   it("draws the diagram with its caption as the accessible name, and hides the drawing itself", () => {
     const out = html(<GuideBody guide={guideBySlug("welcome")!} checked={[]} onCheck={() => undefined} />);
     expect(out).toContain('role="img"');
-    expect(out).toContain('aria-label="Four things happen, in this order. Xupy can help with each of them."');
+    expect(out).toContain('aria-label="Four things happen, in this order. Pluto can help with each of them."');
     expect(out).toContain('aria-hidden="true"');
   });
   it("shows ticked checklist items and the count", () => {
@@ -135,7 +135,7 @@ describe("WelcomeView and first run", () => {
     expect(WELCOME_CHOICES.map((c) => [c.title, c.to])).toEqual([
       ["Connect LinkedIn", "/accounts?guide=accounts"],
       ["Import people", "/lists?guide=lists"],
-      ["Meet Xupy", "/copilot?guide=copilot"],
+      ["Meet Pluto", "/copilot?guide=copilot"],
     ]);
   });
   it("only counts as first run when both LinkedIn and campaigns were read and are empty", () => {

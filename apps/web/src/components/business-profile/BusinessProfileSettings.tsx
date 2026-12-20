@@ -173,7 +173,7 @@ export default function BusinessProfileSettings() {
     ].filter(Boolean) as string[],
     reads: c.reads,
     href: c.href,
-    hrefLabel: c.id === "content_automation" ? "Open the content setup" : c.id === "reply_bot" ? "Open Bot" : c.id === "booking_bot" ? "Open Calendar settings" : c.id === "copilot" ? "Ask Xupy" : "Open",
+    hrefLabel: c.id === "content_automation" ? "Open the content setup" : c.id === "reply_bot" ? "Open Bot" : c.id === "booking_bot" ? "Open Calendar settings" : c.id === "copilot" ? "Ask Pluto" : "Open",
   }));
 
   return (
@@ -182,7 +182,7 @@ export default function BusinessProfileSettings() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h2 className="text-2xl font-semibold tracking-tight">Business profile</h2>
-            <p className="text-sm text-muted-foreground">Say it once. Content automation, the reply bot, the booking bot and Xupy all read the same description of your business.</p>
+            <p className="text-sm text-muted-foreground">Say it once. Content automation, the reply bot, the booking bot and Pluto all read the same description of your business.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild variant="ghost" size="sm" className="2xl:hidden">
@@ -221,7 +221,7 @@ export default function BusinessProfileSettings() {
               <span>
                 {view.content_setup_available
                   ? "Start from the content setup you already have: we can copy its keywords, audience and voice here so nothing is typed twice."
-                  : "Nothing here yet. Fill in the sections below, or ask Xupy to propose a first version: you approve every change."}
+                  : "Nothing here yet. Fill in the sections below, or ask Pluto to propose a first version: you approve every change."}
               </span>
             </p>
             {view.content_setup_available && canEdit && (
@@ -232,7 +232,7 @@ export default function BusinessProfileSettings() {
           </div>
         )}
 
-        <Section id="bp-company" title="Company" hint="What you do and sell, in plain words. Xupy and the bots use it to understand the business.">
+        <Section id="bp-company" title="Company" hint="What you do and sell, in plain words. Pluto and the bots use it to understand the business.">
           <Field id="bp-what-we-do" label="What we do">
             <Textarea id="bp-what-we-do" rows={3} maxLength={2000} readOnly={!canEdit} value={draft.company.what_we_do} onChange={(e) => patch("company", { ...draft.company, what_we_do: e.target.value })} placeholder="e.g. We run LinkedIn outreach for B2B recruiting teams" className="resize-none text-sm" />
           </Field>

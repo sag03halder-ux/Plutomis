@@ -35,7 +35,7 @@ export function SearchResults({ hits, query, onClear, onAsk }: { hits: SearchHit
         title={`No guide mentions "${query.trim()}"`}
         description="Try a shorter or simpler word, or look through the topics."
         action={{ label: "Clear the search", onClick: onClear }}
-        secondary={onAsk ? { label: "Ask Xupy", onClick: onAsk } : undefined}
+        secondary={onAsk ? { label: "Ask Pluto", onClick: onAsk } : undefined}
         className="rounded-xl border"
       />
     );

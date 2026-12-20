@@ -13,7 +13,7 @@ export function HelpfulVote({ vote, onVote }: { vote: "yes" | "no" | null; onVot
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-        {vote === "no" ? "Thanks. Try the search on the Guides page, or ask Xupy. Your answer stays on this device." : vote === "yes" ? "Glad it helped. Your answer stays on this device." : "Your answer stays on this device. Nothing is sent."}
+        {vote === "no" ? "Thanks. Try the search on the Guides page, or ask Pluto. Your answer stays on this device." : vote === "yes" ? "Glad it helped. Your answer stays on this device." : "Your answer stays on this device. Nothing is sent."}
       </p>
     </section>
   );

@@ -39,7 +39,7 @@ interface Props {
   onChange: (v: string) => void;
   /** called with the trimmed text (and the attached files), only from the Send button or Cmd/Ctrl+Enter in this box */
   onSend: (text: string, attachments: AttachmentRef[]) => void;
-  /** files attached to the reply (references to workspace Files, or the current pitch deck). Omit `onAttachments` to hide the control (a bot draft has none). */
+  /** files attached to the reply (references to workspace Files). Omit `onAttachments` to hide the control (a bot draft has none). */
   attachments?: AttachmentRef[];
   onAttachments?: (next: AttachmentRef[]) => void;
   sending: boolean;

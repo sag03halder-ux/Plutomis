@@ -31,7 +31,7 @@ export interface MessageTemplateApiResponse {
   usage_count: number;
   /** number of the newest saved version (starts at 1) */
   current_version?: number;
-  /** files attached to the template: references to workspace Files, or the current pitch deck */
+  /** files attached to the template: references to workspace Files */
   attachments?: AttachmentRef[];
   created_at: string | null;
   updated_at: string | null;

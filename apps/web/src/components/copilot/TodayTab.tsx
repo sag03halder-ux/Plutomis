@@ -1,6 +1,6 @@
 "use client";
 
-/** Xupy panel's "Briefing" tab: today's briefing, alerts and opportunities, the setup checklist and the way into the setup interview. */
+/** Pluto panel's "Briefing" tab: today's briefing, alerts and opportunities, the setup checklist and the way into the setup interview. */
 
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Xupy's chat area: the blocked notice tells a credits problem from the daily safety limit, and the input chip shows for every enforced state.
+// Pluto's chat area: the blocked notice tells a credits problem from the daily safety limit, and the input chip shows for every enforced state.
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
@@ -29,13 +29,13 @@ beforeAll(() => {
 beforeEach(() => {
   vi.clearAllMocks();
   h.credits.summary.mockResolvedValue(summaryFixture());
-  h.copilot = { name: "Xupy", chat: chat(), tab: "chat", setTab: vi.fn(), approvals: null, settings: { settings: { name: "Xupy", enabled: true }, usage: usage(41) }, getContext: () => ({ page: "other" }), briefingUnread: false, contextCarried: false, dropCarriedContext: vi.fn() };
+  h.copilot = { name: "Pluto", chat: chat(), tab: "chat", setTab: vi.fn(), approvals: null, settings: { settings: { name: "Pluto", enabled: true }, usage: usage(41) }, getContext: () => ({ page: "other" }), briefingUnread: false, contextCarried: false, dropCarriedContext: vi.fn() };
 });
 afterEach(cleanup);
 const mount = (variant: "panel" | "page" = "panel") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><CopilotView variant={variant} /></MemoryRouter></QueryClientProvider>);
 const settled = () => waitFor(() => expect(h.credits.summary).toHaveBeenCalled()).then(() => new Promise((r) => setTimeout(r, 30)));
 
-describe("Xupy chat area", () => {
+describe("Pluto chat area", () => {
   it("the input chip shows the balance (panel and page) and says Unlimited credits for an unlimited account", async () => {
     mount("panel");
     expect(await screen.findByTestId("credits-chip")).toHaveTextContent("4,210 credits left");
@@ -61,7 +61,7 @@ describe("Xupy chat area", () => {
     h.copilot.settings.usage = usage(300);
     mount();
     const note = await screen.findByTestId("copilot-blocked");
-    await waitFor(() => expect(note).toHaveTextContent("Xupy's daily safety limit is reached"));
+    await waitFor(() => expect(note).toHaveTextContent("Pluto's daily safety limit is reached"));
     expect(note).toHaveTextContent("You still have credits, but this daily limit is a safety cap");
     expect(note).toHaveTextContent("raise the limit");
     expect(screen.queryByTestId("copilot-buy-credits")).toBeNull();

@@ -23,7 +23,7 @@ const WHERE: Record<ProposalKind, string> = {
   template_edit: "Saved as a new version of the template. Campaigns that copied the old text keep it.",
   profile_red_line: "Added to the Business profile's red lines, which the reply bot and content setup follow.",
 };
-const SOURCE_LABEL: Record<Proposal["source"], string> = { weekly: "Weekly scan", manual: "Scan you started", agent: "Xupy", experiment: "Experiment result" };
+const SOURCE_LABEL: Record<Proposal["source"], string> = { weekly: "Weekly scan", manual: "Scan you started", agent: "Pluto", experiment: "Experiment result" };
 
 /** A rule tweak that changes a number (the wait before it runs, the cooldown) reads as a sentence, not as a text diff. */
 export const isValueChange = (p: Proposal) => p.kind === "playbook_rule_tweak" && p.diff.field !== "action_text";

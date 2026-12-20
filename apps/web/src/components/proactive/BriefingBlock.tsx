@@ -2,8 +2,8 @@
 
 /**
  * The briefing: "Today I would do these 5 things" and, for the week, "the three things to change". The items are chosen by fixed rules from the app's own
- * data, each with a link and the number behind it; Xupy only words the summary (or a plain template does, when the model is off or the day's budget
- * is used up). Used by the Today card and by Xupy panel. It sends nothing to anyone.
+ * data, each with a link and the number behind it; Pluto only words the summary (or a plain template does, when the model is off or the day's budget
+ * is used up). Used by the Today card and by Pluto panel. It sends nothing to anyone.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -64,7 +64,7 @@ export function BriefingBlock({ onNavigate }: { variant?: "card" | "panel"; onNa
   const qc = useQueryClient();
   const [kind, setKind] = useState<BriefingKind>("daily");
   const q = useBriefingQuery(kind);
-  const name = useCopilotOptional()?.name ?? "Xupy";
+  const name = useCopilotOptional()?.name ?? "Pluto";
   const key = ["copilot", workspaceId, "briefing", kind] as const;
   const generate = useMutation({
     mutationFn: () => proactiveApi.generateBriefing(kind),

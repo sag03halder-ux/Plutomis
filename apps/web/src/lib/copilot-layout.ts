@@ -1,5 +1,5 @@
 /**
- * Pure helpers for Xupy full page: the conversation history rail (search, grouping by day), the focus mode preference,
+ * Pure helpers for Pluto full page: the conversation history rail (search, grouping by day), the focus mode preference,
  * the deep link params and the rail defaults. No React and no DOM, so they are unit tested on their own.
  */
 
@@ -107,7 +107,7 @@ export function focusFromSearch(search: string): boolean | null {
 
 export const isCopilotPath = (pathname: string) => pathname === "/copilot" || pathname.startsWith("/copilot/");
 
-/** Focus mode only hides the app chrome on Xupy page itself; every other page keeps its sidebar and top bar. */
+/** Focus mode only hides the app chrome on Pluto page itself; every other page keeps its sidebar and top bar. */
 export function focusActive(pathname: string, preference: boolean): boolean {
   return preference && isCopilotPath(pathname);
 }

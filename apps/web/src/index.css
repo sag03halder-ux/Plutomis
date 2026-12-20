@@ -223,9 +223,9 @@
     }
 }
 
-/* The Copilot avatar (blobatar) stops its idle animation while the tab is hidden */
-[data-copilot-blobatar][data-paused="true"] * {
-    animation-play-state: paused !important;
+/* The sky behind Pluto's face: the website's Plutonic Blue card. The same in both themes, as on the website */
+.pluto-sky {
+    background: linear-gradient(180deg, #008cff 0%, color-mix(in oklab, #008cff 58%, #080c16) 100%);
 }
 
 /* Variable chips inside the message editor (components/campaigns/LexicalMessageEditor). Token colours, so they read in

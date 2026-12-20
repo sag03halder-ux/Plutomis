@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// The credits indicator in the app header, the Xupy side panel header and the user menu.
+// The credits indicator in the app header, the Pluto side panel header and the user menu.
 import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
@@ -16,7 +16,7 @@ vi.mock("@/components/notifications/NotificationBell", () => ({ NotificationBell
 vi.mock("@/components/command-menu/CommandMenuContext", () => ({ useCommandMenu: () => ({ openCommandMenu: vi.fn() }) }));
 vi.mock("@/components/ds/page-title", () => ({ useCurrentPage: () => null }));
 vi.mock("@/hooks/usePins", () => ({ usePins: () => ({ isPinned: () => false, pin: vi.fn(), unpin: vi.fn() }) }));
-vi.mock("@/components/copilot/CopilotProvider", () => ({ useCopilot: () => ({ name: "Xupy", togglePanel: vi.fn(), panelOpen: true, closePanel: vi.fn(), approvals: null, settings: h.settings, chat: { conversationId: null } }) }));
+vi.mock("@/components/copilot/CopilotProvider", () => ({ useCopilot: () => ({ name: "Pluto", togglePanel: vi.fn(), panelOpen: true, closePanel: vi.fn(), approvals: null, settings: h.settings, chat: { conversationId: null } }) }));
 vi.mock("@/components/copilot/CopilotView", () => ({ CopilotView: () => null }));
 
 import { SiteHeader } from "@/components/site-header";
@@ -27,14 +27,14 @@ beforeAll(() => { globalThis.ResizeObserver ??= class { observe() {} unobserve()
 beforeEach(() => {
   vi.clearAllMocks();
   h.credits.summary.mockResolvedValue(summaryFixture());
-  h.settings = { settings: { name: "Xupy", enabled: true }, usage: { used: 41, budget: 300, remaining: 259, exhausted: false, resets_at: "2026-11-07T00:00:00Z" } };
+  h.settings = { settings: { name: "Pluto", enabled: true }, usage: { used: 41, budget: 300, remaining: 259, exhausted: false, resets_at: "2026-11-07T00:00:00Z" } };
 });
 afterEach(cleanup);
 const at = (path: string, ui: React.ReactNode) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[path]}><TooltipProvider>{ui}</TooltipProvider></MemoryRouter></QueryClientProvider>);
 const settled = () => waitFor(() => expect(h.credits.summary).toHaveBeenCalled()).then(() => new Promise((r) => setTimeout(r, 30)));
 
 describe("app header", () => {
-  it("shows the credits next to Ask Xupy on a normal page, with the number kept on a phone", async () => {
+  it("shows the credits next to Ask Pluto on a normal page, with the number kept on a phone", async () => {
     at("/campaigns", <SiteHeader />);
     const chip = await screen.findByTestId("credits-chip");
     expect(chip).toHaveTextContent("4,210 credits left");
@@ -42,7 +42,7 @@ describe("app header", () => {
     expect(chip.querySelector("span.hidden")).not.toBeNull(); // compact: the words hide below the sm width
   });
 
-  it("shows nothing extra when credits are not enforced (flag-safe), and not on Xupy's own page (its header has it)", async () => {
+  it("shows nothing extra when credits are not enforced (flag-safe), and not on Pluto's own page (its header has it)", async () => {
     h.credits.summary.mockResolvedValue({ enabled: false, can_buy: false, purchase_enabled: false });
     const a = at("/campaigns", <SiteHeader />);
     await settled();
@@ -67,7 +67,7 @@ describe("app header", () => {
   });
 });
 
-describe("Xupy side panel header", () => {
+describe("Pluto side panel header", () => {
   it("credits enforced: the credits instead of 41/300 today", async () => {
     at("/", <CopilotDock />);
     expect(await screen.findByTestId("credits-chip")).toHaveTextContent("4,210 credits left");

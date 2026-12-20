@@ -1,6 +1,6 @@
 import type { PageContext } from "@/lib/api/agent-api";
 
-/** The closed list of screens Xupy can be told about (same names as the server's PAGE_NAMES). */
+/** The closed list of screens Pluto can be told about (same names as the server's PAGE_NAMES). */
 const ROUTES: [RegExp, string][] = [
   [/^\/$|^\/dashboard|^\/today/, "dashboard"],
   [/^\/campaigndetails/, "campaign"],

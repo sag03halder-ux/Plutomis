@@ -131,7 +131,7 @@ export function CostTrend({ series }: { series: CostDay[] }) {
       {table ? (
         <div className="overflow-x-auto rounded-lg border">
           <Table>
-            <TableHeader><TableRow><TableHead>Day</TableHead><TableHead className="text-right">Reply bot</TableHead><TableHead className="text-right">Brain</TableHead><TableHead className="text-right">Xupy</TableHead><TableHead className="text-right">Tokens</TableHead></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead>Day</TableHead><TableHead className="text-right">Reply bot</TableHead><TableHead className="text-right">Brain</TableHead><TableHead className="text-right">Pluto</TableHead><TableHead className="text-right">Tokens</TableHead></TableRow></TableHeader>
             <TableBody>{data.map((d) => <TableRow key={d.day}><TableCell className="font-medium">{d.name}</TableCell><TableCell className="text-right tabular-nums">{d.bot_calls}</TableCell><TableCell className="text-right tabular-nums">{d.brain_calls}</TableCell><TableCell className="text-right tabular-nums">{d.copilot_calls}</TableCell><TableCell className="text-right tabular-nums">{d.tokens.toLocaleString()}</TableCell></TableRow>)}</TableBody>
           </Table>
         </div>

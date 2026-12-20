@@ -36,7 +36,7 @@ describe("inspectResponse", () => {
     expect(l.got).toEqual([]);
   });
 
-  it("does not fire for Xupy's own chat route (it shows the state itself) but does for its other routes", async () => {
+  it("does not fire for Pluto's own chat route (it shows the state itself) but does for its other routes", async () => {
     expect(await inspectResponse(credits402(), `${API}/api/v1/agent/chat`, API)).toBe(false);
     expect(l.got).toEqual([]);
     expect(await inspectResponse(credits402(), `${API}/api/v1/copilot/plans/1/run`, API)).toBe(true);

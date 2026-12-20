@@ -113,9 +113,9 @@ const experiment = (over: Partial<Experiment> = {}): Experiment => ({
 const expCard = (e: Experiment, o: { canAdmin?: boolean; canPropose?: boolean } = {}) => html(<ExperimentCard exp={e} canAdmin={o.canAdmin ?? true} canPropose={o.canPropose ?? true} busy={false} onSetup={noop} onAssign={noop} onStop={noop} onDismiss={noop} onAdopt={noop} />);
 
 describe("ExperimentCard", () => {
-  it("a proposed experiment says it was suggested by Xupy and offers the admin step", () => {
+  it("a proposed experiment says it was suggested by Pluto and offers the admin step", () => {
     const out = expCard(experiment());
-    expect(out).toContain("Suggested by Xupy");
+    expect(out).toContain("Suggested by Pluto");
     expect(out).toContain("Set up the variants");
     expect(out).toContain("Reply rate");
   });

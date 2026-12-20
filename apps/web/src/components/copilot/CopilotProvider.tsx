@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Xupy for the whole app: one name, one conversation, one entry point. It lives ABOVE the routes, so the conversation (and a half-typed message)
+ * Pluto for the whole app: one name, one conversation, one entry point. It lives ABOVE the routes, so the conversation (and a half-typed message)
  * survives navigation, closing the panel and popping it out to the full page. It holds:
  *   - the workspace settings (name, switch, budget) that the header button, the panel title and the placeholders show,
  *   - whether the side panel is open (header button, Ctrl/Cmd+J) and which tab it shows,
@@ -44,10 +44,10 @@ interface CopilotValue {
   refreshApprovals: () => void;
   /** Focus mode on the full page: the app sidebar and top bar are hidden so only the chat is on screen. Remembered per person. */
   focusMode: boolean;
-  /** focus mode is on AND this is Xupy page: what the layout reads */
+  /** focus mode is on AND this is Pluto page: what the layout reads */
   focusActive: boolean;
   setFocusMode: (on: boolean) => void;
-  /** The page the person came from (for "Dock to side panel") and what Xupy keeps looking at while the full page is open. */
+  /** The page the person came from (for "Dock to side panel") and what Pluto keeps looking at while the full page is open. */
   returnTo: string | null;
   contextCarried: boolean;
   dropCarriedContext: () => void;
@@ -113,7 +113,7 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
   const carriedRef = useRef(contextCarried);
   carriedRef.current = contextCarried;
   const getContext = useCallback((): PageContext => {
-    // on the full page Xupy keeps looking at the screen you came from (until you remove that chip)
+    // on the full page Pluto keeps looking at the screen you came from (until you remove that chip)
     if (isCopilotPath(locationRef.current.pathname)) {
       if (carriedRef.current && lastPage.current) return lastPage.current.ctx;
       return { page: "copilot" };
@@ -146,7 +146,7 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
     if (onFullPage) setPanelOpen(false);
   }, [onFullPage]);
 
-  // remember the last screen outside Xupy page: the context the full page keeps, and where "Dock to side panel" goes back to
+  // remember the last screen outside Pluto page: the context the full page keeps, and where "Dock to side panel" goes back to
   useEffect(() => {
     if (onFullPage) return;
     const base = contextFromLocation(location.pathname, location.search);
@@ -156,7 +156,7 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
     setContextCarried(true);
   }, [onFullPage, location.pathname, location.search, entities]);
 
-  // focus mode: the remembered choice is per person; ?focus=1 or ?focus=0 on Xupy page sets it
+  // focus mode: the remembered choice is per person; ?focus=1 or ?focus=0 on Pluto page sets it
   useEffect(() => { setFocusPref(readFocusPreference(userId)); }, [userId]);
   const setFocusMode = useCallback((on: boolean) => {
     setFocusPref(on);
@@ -185,10 +185,10 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [focusOn, setFocusMode]);
-  // mod+. toggles focus mode on Xupy page
+  // mod+. toggles focus mode on Pluto page
   useShortcuts([{ keys: "mod+.", allowInInput: true, enabled: onFullPage, handler: () => setFocusMode(!focusPref) }]);
 
-  const name = settingsQ.data?.settings.name ?? "Xupy";
+  const name = settingsQ.data?.settings.name ?? "Pluto";
   const value = useMemo<CopilotValue>(
     () => ({
       name, settings: settingsQ.data, disabled: settingsQ.data ? !settingsQ.data.settings.enabled : false, panelOpen: panelOpen && !onFullPage, openPanel, closePanel, togglePanel, tab, setTab, chat,
@@ -211,7 +211,7 @@ export function useCopilotOptional(): CopilotValue | null {
   return useContext(CopilotContext);
 }
 
-/** A page tells Xupy which record is open (the lead in the modal). Cleared when the page or modal goes away. */
+/** A page tells Pluto which record is open (the lead in the modal). Cleared when the page or modal goes away. */
 export function useRegisterCopilotEntity(entity: CopilotEntity | null): void {
   const ctx = useContext(CopilotContext);
   const token = useRef(Symbol("copilot-entity"));

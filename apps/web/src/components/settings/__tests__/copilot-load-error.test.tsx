@@ -20,11 +20,11 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 
-describe("Settings, Xupy: when the settings cannot be loaded", () => {
+describe("Settings, Pluto: when the settings cannot be loaded", () => {
   it("shows the error alert, not an endless loading skeleton", async () => {
     h.settings.mockRejectedValue(new Error("boom"));
     const { container } = mount();
-    expect(await screen.findByText("Could not load Xupy settings")).toBeInTheDocument();
+    expect(await screen.findByText("Could not load Pluto settings")).toBeInTheDocument();
     expect(screen.getByText("Try again in a moment.")).toBeInTheDocument();
     expect(container.querySelector('[aria-busy="true"]')).toBeNull();
   });
@@ -32,6 +32,6 @@ describe("Settings, Xupy: when the settings cannot be loaded", () => {
     h.settings.mockReturnValue(new Promise(() => {}));
     const { container } = mount();
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
-    expect(screen.queryByText("Could not load Xupy settings")).toBeNull();
+    expect(screen.queryByText("Could not load Pluto settings")).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The Xupy page flipped between a new chat and an old one for ever when an old chat was picked (2026-11-16): the chat changed first, the URL a render
+ * The Pluto page flipped between a new chat and an old one for ever when an old chat was picked (2026-11-16): the chat changed first, the URL a render
  * later, and the stale URL was read as "open the previous chat". These tests replay that sequence.
  */
 import { renderHook } from "@testing-library/react";

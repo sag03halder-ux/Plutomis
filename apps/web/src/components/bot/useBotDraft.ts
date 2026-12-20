@@ -9,7 +9,7 @@ import { toast } from "sonner";
  * The editable settings of one bot (workspace or a campaign): loaded from the server, edited locally, saved as a patch. Saving makes the
  * settings live at once (the server keeps every saved version in the history); there is no separate publish step.
  * `update` changes fields; a field set to null on a campaign goes back to inheriting the workspace value.
- * `waiting` is a change someone else prepared on the server (Xupy or a Company Brain fix writes a draft only): it goes live when a person saves.
+ * `waiting` is a change someone else prepared on the server (Pluto or a Company Brain fix writes a draft only): it goes live when a person saves.
  */
 export function useBotDraft(campaignId: string | null) {
   const configQuery = useBotConfig(campaignId);

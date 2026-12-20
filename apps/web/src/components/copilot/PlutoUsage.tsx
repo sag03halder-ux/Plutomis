@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils";
 export const nearlyUsed = (u: CopilotUsage) => u.exhausted || (u.budget > 0 && u.remaining / u.budget <= 0.2);
 
 /**
- * What the Xupy headers (full page and side panel) say about limits.
+ * What the Pluto headers (full page and side panel) say about limits.
  * - Credits enforced: the AI credit balance is the headline. The old "used/budget today" counter is gone; the daily call budget shows only as
  *   a quiet "safety limit" warning when it is nearly used or used up (the server still enforces it).
  * - Credits not enforced (off, shadow, loading, error): exactly the old "used/budget today" text, unchanged.
  */
-export function XupyUsage({ usage, variant }: { usage: CopilotUsage | undefined; variant: "page" | "panel" }) {
+export function PlutoUsage({ usage, variant }: { usage: CopilotUsage | undefined; variant: "page" | "panel" }) {
   const credits = useEnforcedCredits();
   const title = usage ? `Model calls used today by this workspace: ${usage.used} of ${usage.budget}. The daily safety limit resets at 00:00 UTC.` : undefined;
   if (!credits) {
