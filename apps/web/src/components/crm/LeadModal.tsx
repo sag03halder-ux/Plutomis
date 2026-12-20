@@ -106,7 +106,7 @@ function ModalBody({ row, bodyRef, role, canWrite, position, onPrev, onNext }: {
     enabled: !!workspaceId && !!personId,
   });
   const blocks = useMemo(() => assembleLeadBlocks(row), [row]);
-  // Xupy is told which record is open (a lead, or the person when there is no lead yet), never what is written on the page
+  // Pluto is told which record is open (a lead, or the person when there is no lead yet), never what is written on the page
   const openLeadId = blocks[0]?.lead?.id ?? null;
   useRegisterCopilotEntity(openLeadId ? { type: "lead", id: openLeadId } : personId ? { type: "person", id: personId } : null);
   const actions = leadActionsFor(role, canWrite);

@@ -31,7 +31,7 @@ export interface FollowUpMessage {
   delay: number;
   delay_hours?: number;
   message: string;
-  /** Files attached to this follow-up: references to workspace Files (or the current pitch deck), read from storage when the message is sent. */
+  /** Files attached to this follow-up: references to workspace Files, read from storage when the message is sent. */
   file_attachments?: AttachmentRef[];
   /** The old attachment list (Appwrite bucket ids). Nothing sends it; kept only so a stored step is saved back unchanged. */
   attachments?: FollowUpAttachment[];

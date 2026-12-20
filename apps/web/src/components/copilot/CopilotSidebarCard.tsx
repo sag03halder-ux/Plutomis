@@ -1,13 +1,12 @@
 "use client";
 
 /**
- * Xupy at the top of the app sidebar, right under the workspace switcher: a card about twice the height of a nav row with Xupy's face
- * (a blue circle), its name, one line about what it does, the Ctrl J hint and a count when approvals wait. It opens the same
+ * Pluto at the top of the app sidebar, right under the workspace switcher: a card about twice the height of a nav row with Pluto's face
+ * (the planet on its blue sky), its name, one line about what it does, the Ctrl J hint and a count when approvals wait. It opens the same
  * side panel as the header button and Ctrl+J. In the icon rail it shrinks to the face with a tooltip; in the phone drawer it is also on top.
  */
 
 import { useNavigate, useLocation } from "react-router-dom";
-import { useWorkspace } from "@/contexts/WorkspaceContext";
 import { useSidebar } from "@/components/ui/sidebar";
 import { Kbd } from "@/components/ui/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -26,23 +25,22 @@ export function cardBadge(total: number | undefined | null, readOnly?: boolean):
 
 export interface CopilotCardViewProps {
   name: string;
-  workspaceId: string | null | undefined;
   /** the icon rail: just the face */
   collapsed: boolean;
   /** approvals waiting, already formatted ("3", "99+"), or null */
   badge: string | null;
-  /** the panel is open, or this is Xupy page */
+  /** the panel is open, or this is Pluto page */
   active: boolean;
   hint: string;
   onOpen: () => void;
 }
 
 /** The presentational card. Everything it shows comes in as props, so it renders the same in tests and in the app. */
-export function CopilotCardView({ name, workspaceId, collapsed, badge, active, hint, onOpen }: CopilotCardViewProps) {
+export function CopilotCardView({ name, collapsed, badge, active, hint, onOpen }: CopilotCardViewProps) {
   const label = `Open ${name}`;
   const face = (
-    <span className={cn("relative shrink-0", !collapsed && "-mx-2.5")}>
-      <CopilotAvatar workspaceId={workspaceId} name={name} size={collapsed ? 32 : 56} />
+    <span className={cn("relative flex shrink-0", !collapsed && "ml-0.5")}>
+      <CopilotAvatar size={collapsed ? 32 : 44} />
       {badge && (
         <span data-testid="copilot-card-badge" className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground ring-2 ring-sidebar" aria-hidden>{badge}</span>
       )}
@@ -85,10 +83,9 @@ export function CopilotCardView({ name, workspaceId, collapsed, badge, active, h
   );
 }
 
-/** The connected card: reads Xupy store, the sidebar state and the router. Renders nothing outside Xupy provider. */
+/** The connected card: reads Pluto store, the sidebar state and the router. Renders nothing outside Pluto provider. */
 export function CopilotSidebarCard() {
   const copilot = useCopilotOptional();
-  const { workspaceId } = useWorkspace();
   const { state, isMobile, setOpenMobile } = useSidebar();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -100,7 +97,6 @@ export function CopilotSidebarCard() {
     <div className={cn("pb-1 pt-2", collapsed ? "px-1.5" : "px-2")}>
       <CopilotCardView
         name={copilot.name}
-        workspaceId={workspaceId}
         collapsed={collapsed}
         badge={cardBadge(copilot.approvals?.total, copilot.approvals?.read_only)}
         active={copilot.panelOpen || onPage}

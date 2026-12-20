@@ -84,7 +84,7 @@ describe("show me and the badge", () => {
   it("the badge renders nothing until the workspace's AI-created list says the object is marked", () => {
     expect(wrap(<AiCreatedBadge type="campaign" id="c1" />)).toBe("");
   });
-  it("every tool Xupy can call has a plain label", () => {
+  it("every tool Pluto can call has a plain label", () => {
     for (const t of ["create_lead_sheet", "create_campaign_draft", "update_campaign", "create_template", "propose_plan", "open_screen", "analyze_best_customers", "get_workspace_overview"]) expect(TOOL_LABEL[t], t).toBeTruthy();
   });
 });

@@ -15,7 +15,7 @@ vi.mock("@/lib/api/copilot-api", () => ({ copilotApi: { settings: () => Promise.
 import CopilotSettings from "../CopilotSettings";
 
 const view = (over: any = {}, can = true) => ({
-  settings: { name: "Xupy", enabled: true, daily_call_budget: 300, modes: { leads: "suggest" }, ai_marking: true, efficient_mode: false, revision: 3, exists: true, ...over },
+  settings: { name: "Pluto", enabled: true, daily_call_budget: 300, modes: { leads: "suggest" }, ai_marking: true, efficient_mode: false, revision: 3, exists: true, ...over },
   usage: { used: 10, budget: 300, remaining: 290, exhausted: false, resets_at: "2026-11-06T00:00:00Z" },
   can_edit: can, role: can ? "owner" : "member", domains: [{ key: "leads", label: "Lead sheets" }], limits: { name_max: 24, budget: { min: 20, max: 5000, default: 300 } },
 });
@@ -31,7 +31,7 @@ beforeAll(() => {
 beforeEach(() => { vi.clearAllMocks(); h.view = view(); h.save.mockResolvedValue({ settings: h.view.settings, usage: h.view.usage }); });
 afterEach(cleanup);
 
-describe("Settings, Xupy: Efficient mode", () => {
+describe("Settings, Pluto: Efficient mode", () => {
   it("is off by default and says in plain words what it does", async () => {
     mount();
     expect(await sw()).toHaveAttribute("aria-checked", "false");

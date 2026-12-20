@@ -41,7 +41,7 @@ export const TOURS: TourDef[] = [
     steps: [
       { title: "All your campaigns", body: "Each row is a campaign: who it writes to, from which account, and how it is doing.", target: '[data-tour="campaigns-table"]' },
       { title: "Make a new one", body: "A new campaign starts as a draft. It sends nothing until you open it and press Start.", target: '[data-tour="campaigns-new"]' },
-      { title: "Start and pause are yours", body: "Starting, pausing and resuming are always a click from you. Nothing and no one starts a campaign for you, including Xupy." },
+      { title: "Start and pause are yours", body: "Starting, pausing and resuming are always a click from you. Nothing and no one starts a campaign for you, including Pluto." },
     ],
   },
   {
@@ -70,10 +70,10 @@ export const TOURS: TourDef[] = [
   {
     id: "copilot",
     route: "/copilot",
-    title: "Xupy",
+    title: "Pluto",
     guide: "meet-copilot",
     steps: [
-      { title: "Ask in plain words", body: "Tell Xupy what you want. It looks at your workspace and answers, or prepares something for you to review.", target: '[data-tour="copilot-chat"]' },
+      { title: "Ask in plain words", body: "Tell Pluto what you want. It looks at your workspace and answers, or prepares something for you to review.", target: '[data-tour="copilot-chat"]' },
       { title: "Plans wait for you", body: "When it prepares changes, they show up as a plan with what will happen. Nothing has run until you approve." },
       { title: "Briefing and approvals", body: "This button opens today's briefing, your setup score and anything waiting for approval.", target: '[data-tour="copilot-side"]' },
       { title: "What it never does", body: "It never sends, starts, pauses, deletes, connects accounts or changes a limit. Those stay yours." },

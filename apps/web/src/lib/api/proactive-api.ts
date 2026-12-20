@@ -1,5 +1,5 @@
 /**
- * The proactive Xupy (migration 71): briefings, preferences, alerts and their settings, the setup score, the "Set me up" interview and the checklist a
+ * The proactive Pluto (migration 71): briefings, preferences, alerts and their settings, the setup score, the "Set me up" interview and the checklist a
  * launch plan ends with. Routes: api-server routes/proactive. The workspace comes from the `x-workspace-id` header that apiJson adds.
  */
 

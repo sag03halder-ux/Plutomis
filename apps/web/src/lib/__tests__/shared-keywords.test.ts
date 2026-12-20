@@ -13,12 +13,12 @@ describe("sameKeywordList", () => {
 describe("usedByLine", () => {
   it("names who follows the list", () => {
     expect(usedByLine({ engagement: { accounts: 2, running: 1 }, trends: { monitors: 1, running: 0 } })).toBe(
-      "Used by Engagement (2 accounts, 1 on) and Trends (1 monitor, 0 on), your posts and Xupy",
+      "Used by Engagement (2 accounts, 1 on) and Trends (1 monitor, 0 on), your posts and Pluto",
     );
   });
   it("works with nothing set up and never uses an em dash", () => {
     const s = usedByLine({ engagement: { accounts: 0, running: 0 }, trends: { monitors: 0, running: 0 } });
-    expect(s).toContain("Used by your posts and Xupy");
+    expect(s).toContain("Used by your posts and Pluto");
     expect(s).not.toContain("—");
   });
 });

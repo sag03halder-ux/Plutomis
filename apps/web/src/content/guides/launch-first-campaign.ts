@@ -11,7 +11,7 @@ export const launchFirstCampaign: Guide = {
   tour: "campaigns",
   blocks: [
     { type: "paragraph", text: "A campaign runs your sequence for one list, from one or more of your LinkedIn accounts, on the days and hours you choose. You build it as a draft. Nothing is sent until you press Start." },
-    { type: "callout", tone: "why", title: "Start is always a deliberate click", text: "A new campaign is a draft. Only you can start it, pause it or resume it. Xupy can build a draft for you, and even then you press Start." },
+    { type: "callout", tone: "why", title: "Start is always a deliberate click", text: "A new campaign is a draft. Only you can start it, pause it or resume it. Pluto can build a draft for you, and even then you press Start." },
     { type: "heading", id: "create", text: "1. Create the draft" },
     { type: "steps", items: [
       { title: "Press New campaign", body: "On [Campaigns](/campaigns) press New campaign." },

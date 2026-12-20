@@ -127,21 +127,6 @@ export const queryKeys = {
     all: (workspaceId: string | null) => ["memory", workspaceId] as const,
     list: (workspaceId: string | null, params: unknown) => ["memory", workspaceId, "list", params] as const,
   },
-  /** Warm intro: the routes to an investor (api /api/v1/fundraising/.../intro-path). */
-  fundraisingIntro: {
-    all: (workspaceId: string | null) => ["fundraising-intro", workspaceId] as const,
-    path: (workspaceId: string | null, personId: string) => ["fundraising-intro", workspaceId, "path", personId] as const,
-  },
-  /** Funding suite, Raise (api /api/v1/funding/raise). */
-  fundingRaise: {
-    all: (workspaceId: string | null) => ["funding-raise", workspaceId] as const,
-    profile: (workspaceId: string | null) => ["funding-raise", workspaceId, "profile"] as const,
-    matches: (workspaceId: string | null, filters: unknown) => ["funding-raise", workspaceId, "matches", filters] as const,
-    targets: (workspaceId: string | null) => ["funding-raise", workspaceId, "targets"] as const,
-    cuts: (workspaceId: string | null) => ["funding-raise", workspaceId, "cuts"] as const,
-    deck: (workspaceId: string | null) => ["funding-raise", workspaceId, "deck"] as const,
-    summary: (workspaceId: string | null) => ["funding-raise", workspaceId, "summary"] as const,
-  },
   funnel: {
     all: (workspaceId: string | null) => ["funnel", workspaceId] as const,
     run: (workspaceId: string | null, req: unknown) => ["funnel", workspaceId, "run", req] as const,

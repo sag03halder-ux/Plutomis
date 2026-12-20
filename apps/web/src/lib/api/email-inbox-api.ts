@@ -144,7 +144,7 @@ export interface EmailOutbox {
   subject: string;
   body: string;
   draft_id: string | null;
-  /** files attached to the queued message (references to workspace Files, or the current pitch deck) */
+  /** files attached to the queued message (references to workspace Files) */
   attachments?: AttachmentRef[];
   send_at: string;
   sent_at: string | null;

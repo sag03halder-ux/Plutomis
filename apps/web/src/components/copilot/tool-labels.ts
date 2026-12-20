@@ -1,4 +1,4 @@
-/** What Xupy is doing while a tool runs ("Checking your setup..."). */
+/** What Pluto is doing while a tool runs ("Checking your setup..."). */
 export const TOOL_LABEL: Record<string, string> = {
   get_setup: "Checking your setup",
   list_trends: "Looking at your trends",

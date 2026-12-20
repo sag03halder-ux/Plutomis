@@ -23,7 +23,7 @@ function useSupportChat(): (() => void) | null {
   return open;
 }
 
-/** "Need help now?": ask Xupy, or open the support chat the app already has (shown only when it is there). */
+/** "Need help now?": ask Pluto, or open the support chat the app already has (shown only when it is there). */
 export function HelpStrip() {
   const copilot = useCopilotOptional();
   const chat = useSupportChat();

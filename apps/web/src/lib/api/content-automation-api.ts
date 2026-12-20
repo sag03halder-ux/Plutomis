@@ -124,7 +124,7 @@ export const saveContentAutomation = (workspaceId: string, form: ContentAutomati
   });
 
 // ---------------------------------------------------------------------------
-// THE keyword list of the workspace (one list for Feed engagement, Trends, posts and Xupy)
+// THE keyword list of the workspace (one list for Feed engagement, Trends, posts and Pluto)
 // ---------------------------------------------------------------------------
 
 export interface SharedKeywordsView {
@@ -142,6 +142,6 @@ export type KeywordSource = "trends" | "engagement" | "setup";
 export const getSharedKeywords = (workspaceId: string) =>
   request<SharedKeywordsView>("/api/v1/content-automation/keywords/get", { workspace_id: workspaceId });
 
-/** Replaces the one list. Whatever page it is called from, Feed engagement, Trends and Xupy use the new list from their next run. */
+/** Replaces the one list. Whatever page it is called from, Feed engagement, Trends and Pluto use the new list from their next run. */
 export const saveSharedKeywords = (workspaceId: string, keywords: string[], source: KeywordSource) =>
   request<SharedKeywordsView>("/api/v1/content-automation/keywords", { workspace_id: workspaceId, keywords, source });

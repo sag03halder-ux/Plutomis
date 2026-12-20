@@ -59,8 +59,8 @@ export const PROFILE_CONSUMERS: ProfileConsumer[] = [
     note: "Not connected yet.",
   },
   {
-    id: "copilot", name: "Xupy", status: "live", href: "/copilot",
-    usesLine: "Xupy reads the whole profile and can propose changes. You approve every change.",
+    id: "copilot", name: "Pluto", status: "live", href: "/copilot",
+    usesLine: "Pluto reads the whole profile and can propose changes. You approve every change.",
     reads: [{ field: "all", label: "Everything on this page" }],
   },
 ];

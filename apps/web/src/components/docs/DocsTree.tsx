@@ -382,7 +382,7 @@ export function DocsTree({ className, onImport }: { className?: string; onImport
                 <EmptyHeader>
                   <EmptyMedia variant="icon"><FileTextIcon /></EmptyMedia>
                   <EmptyTitle>No docs yet</EmptyTitle>
-                  <EmptyDescription>Write down your ICP, outreach playbooks and SOPs. Xupy can read them too.</EmptyDescription>
+                  <EmptyDescription>Write down your ICP, outreach playbooks and SOPs. Pluto can read them too.</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent><Button onClick={() => createDoc.mutate(null)}><FilePlusIcon /> Create a doc</Button></EmptyContent>
               </Empty>

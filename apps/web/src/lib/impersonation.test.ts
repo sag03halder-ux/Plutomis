@@ -31,8 +31,8 @@ describe("storage", () => {
 describe("shouldAttachToken: only our own API", () => {
   it("attaches to relative /api/v1 calls and to the configured API address", () => {
     expect(shouldAttachToken("/api/v1/me", "")).toBe(true);
-    expect(shouldAttachToken("https://backend.plutomis.com/api/v1/me", "https://backend.plutomis.com")).toBe(true);
-    expect(shouldAttachToken("https://backend.plutomis.com/api/v1/me", "https://backend.plutomis.com/")).toBe(true);
+    expect(shouldAttachToken("https://api.example.test/api/v1/me", "https://api.example.test")).toBe(true);
+    expect(shouldAttachToken("https://api.example.test/api/v1/me", "https://api.example.test/")).toBe(true);
   });
   it("understands the page's own address when the API is on the same address (a Request object always has an absolute URL)", () => {
     expect(shouldAttachToken("https://app.plutomis.com/api/v1/me", "", "https://app.plutomis.com")).toBe(true);
@@ -40,8 +40,8 @@ describe("shouldAttachToken: only our own API", () => {
     expect(shouldAttachToken("https://app.plutomis.com/other", "", "https://app.plutomis.com")).toBe(false);
   });
   it("never attaches it anywhere else: other sites, look-alike hosts, other paths, Better Auth", () => {
-    for (const [u, base] of [["https://evil.example/api/v1/me", "https://backend.plutomis.com"], ["https://backend.plutomis.com.evil.example/api/v1/me", "https://backend.plutomis.com"],
-      ["https://evil.example/api/v1/me", ""], ["/api/auth/get-session", ""], ["/static/app.js", ""], ["https://backend.plutomis.com/other", "https://backend.plutomis.com"], ["//evil.example/api/v1/me", ""]]) {
+    for (const [u, base] of [["https://evil.example/api/v1/me", "https://api.example.test"], ["https://api.example.test.evil.example/api/v1/me", "https://api.example.test"],
+      ["https://evil.example/api/v1/me", ""], ["/api/auth/get-session", ""], ["/static/app.js", ""], ["https://api.example.test/other", "https://api.example.test"], ["//evil.example/api/v1/me", ""]]) {
       expect(shouldAttachToken(u, base), `${u} (${base})`).toBe(false);
     }
   });
@@ -62,7 +62,7 @@ describe("wrapFetch", () => {
   });
   it("leaves every other request exactly as it was", async () => {
     const original = vi.fn(async () => new Response("{}"));
-    const f = wrapFetch(original as any, TOKEN, "https://backend.plutomis.com", "http://localhost");
+    const f = wrapFetch(original as any, TOKEN, "https://api.example.test", "http://localhost");
     await f("https://cdn.example/lib.js", { headers: { a: "b" } });
     expect(original).toHaveBeenCalledWith("https://cdn.example/lib.js", { headers: { a: "b" } });
   });

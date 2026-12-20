@@ -1,5 +1,5 @@
 /**
- * "Xupy follow-ups" follow-ups: the docs the AI will read, leads to preview with, the preview itself, and the "Follow-ups to review" queue.
+ * "Pluto follow-ups" follow-ups: the docs the AI will read, leads to preview with, the preview itself, and the "Follow-ups to review" queue.
  * GET /api/v1/follow-ups/sop-docs, GET /sample-leads, POST /ai-preview, GET /reviews, GET /reviews/count, POST /reviews/:id/{approve,fallback,skip}.
  * The workspace goes in the x-workspace-id header.
  */

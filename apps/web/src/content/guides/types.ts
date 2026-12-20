@@ -11,7 +11,7 @@ export const TOPICS: { id: GuideTopic; label: string; blurb: string }[] = [
   { id: "basics", label: "Basics", blurb: "What Plutomis does and how to start safely." },
   { id: "outreach", label: "Outreach", blurb: "Find people, write to them, run a campaign." },
   { id: "inbox", label: "Inbox and meetings", blurb: "Handle replies and book the call." },
-  { id: "copilot", label: "Xupy and AI", blurb: "An assistant that prepares things for you to approve." },
+  { id: "copilot", label: "Pluto and AI", blurb: "An assistant that prepares things for you to approve." },
   { id: "team", label: "Team and account", blurb: "Keep accounts healthy and invite your team." },
 ];
 

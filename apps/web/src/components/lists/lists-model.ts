@@ -12,8 +12,6 @@ export const SOURCE_LABELS: Record<string, string> = {
   feed_automation: "Feed automation",
   custom_list: "CSV or custom list",
   icp_daily: "Daily ICP leads",
-  vc_funds: "VC funds",
-  career: "Career contacts",
   incoming_invitations: "Incoming invitations",
   sent_connection_requests: "Sent connection requests",
   existing_connections: "Existing connections",

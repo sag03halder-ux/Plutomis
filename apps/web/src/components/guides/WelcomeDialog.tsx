@@ -19,7 +19,7 @@ export interface WelcomeChoice {
 export const WELCOME_CHOICES: WelcomeChoice[] = [
   { id: "linkedin", title: "Connect LinkedIn", text: "The account your messages go out from.", icon: LinkedinIcon, to: "/accounts?guide=accounts" },
   { id: "people", title: "Import people", text: "Build a list of the people you want to reach.", icon: ListChecksIcon, to: "/lists?guide=lists" },
-  { id: "copilot", title: "Meet Xupy", text: "Ask in plain words. It prepares, you approve.", icon: SparklesIcon, to: "/copilot?guide=copilot" },
+  { id: "copilot", title: "Meet Pluto", text: "Ask in plain words. It prepares, you approve.", icon: SparklesIcon, to: "/copilot?guide=copilot" },
 ];
 
 /**

@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { GuideLink } from "@/components/guides";
 import { SETTINGS_TAB_GUIDES } from "@/content/guides";
 import { useAiCredits } from "@/hooks/useAiCredits";
-import { useSuitePlans } from "@/hooks/useSuitePlans";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
@@ -39,13 +38,13 @@ import {
   Workflow,
 } from "lucide-react";
 
-type Tab = "profile" | "business-profile" | "playbooks" | "copilot" | "usage" | "plans" | "calendar" | "meeting-notes" | "branding" | "account";
+type Tab = "profile" | "business-profile" | "playbooks" | "copilot" | "usage" | "calendar" | "meeting-notes" | "account";
 
-const tabs: { id: Tab; label: string; icon: React.ElementType; adminOnly?: boolean; creditsOnly?: boolean; plansOnly?: boolean }[] = [
+const tabs: { id: Tab; label: string; icon: React.ElementType; adminOnly?: boolean; creditsOnly?: boolean }[] = [
   { id: "profile", label: "Profile", icon: User },
   { id: "business-profile", label: "Business profile", icon: Building2 },
   { id: "playbooks", label: "Playbooks", icon: Workflow },
-  { id: "copilot", label: "Xupy", icon: Sparkles },
+  { id: "copilot", label: "Pluto", icon: Sparkles },
   { id: "calendar", label: "Calendar", icon: CalendarDays },
   { id: "meeting-notes", label: "Meeting notes", icon: Mic },
   { id: "account", label: "Account", icon: Shield },
@@ -61,9 +60,7 @@ export default function SettingsPage() {
   const requestedTab = searchParams.get("tab");
   // the Usage and credits tab exists only where AI credits are switched on for the workspace (enforce mode)
   const creditsOn = !!useAiCredits().data?.enabled;
-  // the Plans tab exists only where SUITE_PLANS is on for the workspace
-  const plansOn = !!useSuitePlans().data?.enabled;
-  const activeTab: Tab = tabs.some((t) => t.id === requestedTab && (!t.adminOnly || isAdmin) && (!t.creditsOnly || creditsOn) && (!t.plansOnly || plansOn)) ? (requestedTab as Tab) : "profile";
+  const activeTab: Tab = tabs.some((t) => t.id === requestedTab && (!t.adminOnly || isAdmin) && (!t.creditsOnly || creditsOn)) ? (requestedTab as Tab) : "profile";
   const setActiveTab = (tab: Tab) => setSearchParams({ tab }, { replace: true });
   // the settings menu stays in view while a long tab scrolls (from lg up)
   useStickyRails();
@@ -97,7 +94,6 @@ export default function SettingsPage() {
           {tabs.map((tab) => {
             if (tab.adminOnly && !isAdmin) return null;
             if (tab.creditsOnly && !creditsOn) return null;
-            if (tab.plansOnly && !plansOn) return null;
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
@@ -226,7 +222,7 @@ export default function SettingsPage() {
               </Suspense>
             )}
 
-            {/* Xupy (name, switch, daily budget, modes, AI-created marking) */}
+            {/* Pluto (name, switch, daily budget, modes, AI-created marking) */}
             {activeTab === "copilot" && (
               <Suspense fallback={<Skeleton className="h-64 w-full" />}>
                 <CopilotSettings />

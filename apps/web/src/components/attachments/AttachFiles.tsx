@@ -4,7 +4,7 @@
  * "Attach files" for a message a person writes: a campaign follow-up (LinkedIn or email), a message template, the inbox composer.
  *
  * Files go to the workspace Files once (the same upload the Files page uses) and a message only keeps a reference to them; the bytes are read from storage when
- * the message is sent. The pitch deck can be attached as "Pitch deck (current)": it is whatever deck is current at send time.
+ * the message is sent.
  *
  * A connection note and an InMail cannot carry a file, so there the control only explains that (and offers to remove files that are already listed).
  * Email gets a short deliverability note. Nothing here sends anything.
@@ -21,16 +21,13 @@ import { messageAttachmentsApi } from "@/lib/api/message-attachments-api";
 import {
   CONNECTION_NOTE_NOTICE,
   DEFAULT_LIMITS,
-  DECK_TOO_BIG_FOR_EMAIL,
   DELIVERABILITY_NOTE,
   INMAIL_NOTICE,
   channelOf,
-  deckTooBigForEmail,
   formatBytes,
   limitsLine,
   refKey,
   refuseAddition,
-  refuseDeck,
   type AttachmentContext,
   type AttachmentRef,
 } from "@/lib/message-attachments";
@@ -51,13 +48,12 @@ export function useAttachmentConfig() {
   return useQuery({ queryKey: ["message-attachments", "config", workspaceId], enabled: !!workspaceId, staleTime: 60_000, retry: 0, queryFn: ({ signal }) => messageAttachmentsApi.config(signal) });
 }
 
-const iconFor = (r: AttachmentRef) => (r.kind === "pitch_deck" || /presentation|powerpoint/.test(r.mime ?? "") ? Presentation : FileText);
+const iconFor = (r: AttachmentRef) => (/presentation|powerpoint/.test(r.mime ?? "") ? Presentation : FileText);
 
 export function AttachFiles({ value, onChange, context, disabled, label = "Attachments", deliverabilityNote = true }: Props) {
   const { workspaceId } = useWorkspace();
   const config = useAttachmentConfig();
   const limits = config.data?.limits ?? DEFAULT_LIMITS;
-  const deck = config.data?.pitch_deck;
   const channel = channelOf(context);
   const input = useRef<HTMLInputElement>(null);
   const noteId = useId();
@@ -125,15 +121,7 @@ export function AttachFiles({ value, onChange, context, disabled, label = "Attac
     else add(ref);
   };
 
-  const attachDeck = () => {
-    if (!deck || !deck.available) return;
-    const refusal = refuseDeck(value, deck.size_bytes, channel, limits);
-    if (refusal) setError(refusal);
-    else add({ kind: "pitch_deck", name: deck.name, mime: deck.mime, size_bytes: deck.size_bytes });
-  };
-
   const full = value.length >= limits.max_files;
-  const deckTooBig = !!deck?.available && !!channel && deckTooBigForEmail(deck.size_bytes, channel, limits);
   const attached = new Set(value.filter((r) => r.kind === "file").map((r) => r.file_id));
   const usable = (files.data?.files ?? []).filter((f) => limits.extensions.includes((/\.([A-Za-z0-9]+)$/.exec(f.name)?.[1] ?? "").toLowerCase()));
 
@@ -179,11 +167,6 @@ export function AttachFiles({ value, onChange, context, disabled, label = "Attac
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            {deck?.available && (
-              <Button type="button" variant="outline" size="sm" className="h-9 gap-1.5 sm:h-8" onClick={attachDeck} disabled={full || deckTooBig || value.some((r) => r.kind === "pitch_deck")}>
-                <Presentation className="size-4" aria-hidden /> Pitch deck (current)
-              </Button>
-            )}
           </div>
         )}
       </div>
@@ -203,7 +186,6 @@ export function AttachFiles({ value, onChange, context, disabled, label = "Attac
 
       <AttachmentRows value={value} onRemove={remove} disabled={disabled} />
 
-      {deckTooBig && <p className="text-xs text-muted-foreground" data-testid="deck-too-big">{DECK_TOO_BIG_FOR_EMAIL}</p>}
       {context === "email" && deliverabilityNote && <p className="text-xs text-muted-foreground" data-testid="deliverability-note">{DELIVERABILITY_NOTE}</p>}
       {context === "linkedin_message" && value.length > 0 && (
         <p className="text-xs text-muted-foreground">Files go with follow-up messages in a chat. A connection request cannot carry a file.</p>
@@ -218,7 +200,7 @@ function AttachmentRows({ value, onRemove, disabled }: { value: AttachmentRef[];
     <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2" aria-label="Attached files">
       {value.map((r) => {
         const Icon = iconFor(r);
-        const name = r.kind === "pitch_deck" ? "Pitch deck (current)" : r.name || "File";
+        const name = r.name || "File";
         return (
           <li key={refKey(r)} data-attachment-chip className="flex min-w-0 items-center gap-3 rounded-lg border bg-background p-2.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
@@ -227,7 +209,7 @@ function AttachmentRows({ value, onRemove, disabled }: { value: AttachmentRef[];
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">{name}</span>
               <span className="block truncate text-xs text-muted-foreground">
-                {r.kind === "pitch_deck" ? `Sends the deck that is current when the message goes out${r.name ? ` (now ${r.name})` : ""}` : formatBytes(Number(r.size_bytes) || 0)}
+                {formatBytes(Number(r.size_bytes) || 0)}
               </span>
             </span>
             {!disabled && (

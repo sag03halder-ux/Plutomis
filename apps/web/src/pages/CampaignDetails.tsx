@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useState, useMemo, useEffect, useCallback, useRef } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CAMPAIGN_FIELD_TAB, ShowMeBanner } from "@/components/copilot/ShowMeBanner";
 import { Button } from "@/components/ui/button";
@@ -41,8 +41,7 @@ import { RecordComments } from "@/components/messages/RecordComments";
 
 import { campaignsApi } from "@/lib/api/campaigns-api";
 import { campaignOverviewApi, campaignOverviewKeys } from "@/lib/api/campaign-overview-api";
-import { buildSetupChecklist, campaignUsesDeckLink, startBlockers, type SetupTab } from "@/lib/campaign-setup";
-import { DECK_MISSING_MESSAGE, RAISE_PROFILE_PATH } from "@/lib/template-variables";
+import { buildSetupChecklist, startBlockers, type SetupTab } from "@/lib/campaign-setup";
 import { changedFields, snapshot, type DirtySnapshot } from "@/lib/campaign-dirty";
 import { leadsApi } from "@/lib/api/leads-api";
 import DailyIcpPanel from "@/components/leads/DailyIcpPanel";
@@ -50,7 +49,6 @@ import { accountsApi } from "@/lib/api/accounts-api";
 import { keepKnownAccountIds } from "@/lib/campaign-accounts";
 import { isDeadReference } from "@/lib/dead-reference";
 import { useWorkspace } from "@/contexts/WorkspaceContext";
-import { useHasDeck } from "@/components/raise/deck-hooks";
 import type { LeadSheet, Lead } from "@plutomis/shared-types";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -199,7 +197,7 @@ export default function CampaignDetailsPage() {
       setSelectedAccountIds(finalAccountIds);
       setBaseline(snapshotOf(c, finalAccountIds));
 
-      // opened by Xupy ("show me"): land on the tab that holds what it changed
+      // opened by Pluto ("show me"): land on the tab that holds what it changed
       const changedTab = (searchParams.get("changed") ?? "").split(",").map((f) => CAMPAIGN_FIELD_TAB[f]).find(Boolean);
       if (!initialUrlTab && changedTab) {
         setCurrentTab(changedTab);
@@ -363,9 +361,6 @@ export default function CampaignDetailsPage() {
   // Unsaved changes: what differs from the baseline in the fields the page-level save writes.
   const currentSnapshot = useMemo(() => (campaign ? snapshotOf(campaign, selectedAccountIds) : null), [campaign, selectedAccountIds]);
   const changes = useMemo(() => (currentSnapshot ? changedFields(baseline, currentSnapshot) : []), [baseline, currentSnapshot]);
-  // Pitch deck link: asked of the server only when a message of this campaign uses it
-  const deckLinkUsed = campaignUsesDeckLink(campaign);
-  const hasDeck = useHasDeck(deckLinkUsed);
   const isDirty = changes.length > 0;
 
   // Defaults the Schedule tab seeds right after it opens are folded into the baseline (only its own two fields). The flag stays up
@@ -462,7 +457,7 @@ export default function CampaignDetailsPage() {
       const currentParams = new URLSearchParams(window.location.search);
       const currentIdParam = currentParams.get("id");
       if (currentIdParam !== newUrlId) {
-        // keep Xupy's "show me" highlight (?changed=...) until the person dismisses it
+        // keep Pluto's "show me" highlight (?changed=...) until the person dismisses it
         const changed = currentParams.get("changed");
         navigate(`/campaigndetails?id=${newUrlId}${changed ? `&changed=${encodeURIComponent(changed)}` : ""}`, { replace: true });
       }
@@ -776,8 +771,6 @@ export default function CampaignDetailsPage() {
     messageTemplate: campaign.message_template,
     followUpProblem,
     workingHours: (campaign as any).working_hours,
-    usesDeckLink: deckLinkUsed,
-    hasDeck,
   });
   const blockers = startBlockers(setupItems);
   const isDraft = campaign.status === "draft";
@@ -830,18 +823,6 @@ export default function CampaignDetailsPage() {
               </span>
               <Button variant="outline" size="sm" onClick={() => goTab("campaign-flow")}>
                 Open Campaign Flow
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
-        {!isDraft && deckLinkUsed && hasDeck === false && (
-          <Alert className="mb-4 border-amber-300 bg-amber-50" data-testid="deck-link-warning">
-            <AlertDescription className="flex flex-wrap items-center justify-between gap-3 text-amber-900">
-              <span>
-                <strong>No pitch deck.</strong> {DECK_MISSING_MESSAGE}
-              </span>
-              <Button variant="outline" size="sm" asChild>
-                <Link to={RAISE_PROFILE_PATH}>Upload your deck</Link>
               </Button>
             </AlertDescription>
           </Alert>

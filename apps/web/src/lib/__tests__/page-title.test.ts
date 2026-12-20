@@ -17,17 +17,14 @@ describe("formatDocumentTitle", () => {
 describe("titleForPath", () => {
   it("names routes by the longest matching prefix", () => {
     expect(titleForPath("/")).toBe("Today");
-    expect(titleForPath("/copilot")).toBe("Xupy");
+    expect(titleForPath("/copilot")).toBe("Pluto");
     expect(titleForPath("/content-automation")).toBe("Content settings");
     expect(titleForPath("/crm/people/abc")).toBe("People");
-    expect(titleForPath("/bot/review")).toBe("Review queue");
-    expect(titleForPath("/bot")).toBe("Bot");
   });
   it("does not let / match everything", () => {
     expect(titleForPath("/nope")).toBeNull();
   });
   it("covers the pages that moved under Settings", () => {
     expect(titleForPath("/members-settings")).toBe("Members");
-    expect(titleForPath("/billing")).toBe("Billing");
   });
 });

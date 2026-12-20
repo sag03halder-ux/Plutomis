@@ -4,8 +4,6 @@
  * disagree with what is actually sent. Pure and tested.
  */
 
-import { normaliseVariables } from "./normalise-variables";
-
 export interface LeadSample {
   firstName?: string;
   lastName?: string;
@@ -31,7 +29,7 @@ export interface TemplateVariable {
   /** what is inserted and stored */
   token: string;
   label: string;
-  group: "Person" | "Sender" | "Deck";
+  group: "Person" | "Sender";
   /** reads the value the sender would use */
   value: (lead: LeadSample, sender: SenderSample) => string;
 }
@@ -39,14 +37,6 @@ export interface TemplateVariable {
 const first = (l: LeadSample) => l.firstName || l.fullName?.split(" ")[0] || "";
 const last = (l: LeadSample) => l.lastName || (l.fullName && l.fullName.split(" ").length > 1 ? l.fullName.split(" ").slice(1).join(" ") : "");
 const full = (l: LeadSample) => l.fullName || [first(l), last(l)].filter(Boolean).join(" ");
-
-/** The share link of the Raise pitch deck. The sender makes one link per lead at send time; the preview shows this stand-in. */
-export const DECK_LINK_TOKEN = "{{deck_link}}";
-export const DECK_LINK_SAMPLE = "https://app.plutomis.com/deck/your-private-link-for-this-person";
-/** What the length counter counts one {{deck_link}} as (a real share link is about this long). */
-export const DECK_LINK_LENGTH = 75;
-/** Where the deck is uploaded. */
-export const RAISE_PROFILE_PATH = "/raise/profile";
 
 /** The variables offered in the picker: the short canonical names. */
 export const PICKER_VARIABLES: TemplateVariable[] = [
@@ -62,7 +52,6 @@ export const PICKER_VARIABLES: TemplateVariable[] = [
   { token: "{{Sender Full Name}}", label: "Your full name", group: "Sender", value: (_l, s) => s.fullName || [s.firstName, s.lastName].filter(Boolean).join(" ") },
   { token: "{{Sender Occupation}}", label: "Your job title", group: "Sender", value: (_l, s) => s.occupation ?? "" },
   { token: "{{Sender Current Company}}", label: "Your company", group: "Sender", value: (_l, s) => s.company ?? "" },
-  { token: DECK_LINK_TOKEN, label: "Pitch deck link", group: "Deck", value: () => DECK_LINK_SAMPLE },
 ];
 
 /** Every spelling the sender replaces, lower-cased (it matches case-insensitively), to the value it uses. */
@@ -92,8 +81,6 @@ const ACCEPTED: Record<string, (l: LeadSample, s: SenderSample) => string> = {
   "{{sender current company}}": (_l, s) => s.company ?? "",
   "{{sender time at company}}": (_l, s) => s.timeAtCompany ?? "",
   "{{sender location}}": (_l, s) => s.location ?? "",
-  "{{deck_link}}": () => DECK_LINK_SAMPLE,
-  "{deck_link}": () => DECK_LINK_SAMPLE,
   "{first_name}": (l) => first(l),
   "{last_name}": (l) => last(l),
   "{full_name}": (l) => full(l),
@@ -189,13 +176,6 @@ export function counterState(length: number, limit: ChannelLimit): CounterState 
 export type CheckLevel = "error" | "warn" | "info";
 export interface Check { id: string; level: CheckLevel; message: string; fix?: { from: string; to: string }; /** a page that fixes it (a link, not a one-click fix) */ href?: { to: string; label: string } }
 
-const DECK_RE = /\{\{\s*deck_link\s*\}\}|\{\s*deck_link\s*\}/gi;
-/** True when the text uses the pitch deck link variable, in either spelling. */
-export const usesDeckLink = (text: string | null | undefined): boolean => !!text && new RegExp(DECK_RE.source, "i").test(normaliseVariables(text));
-/** The length the text will have once the link is in it (the counter counts the variable as a link, which is much longer than its name). */
-export const lengthWithDeckLink = (text: string): number => text.replace(DECK_RE, "x".repeat(DECK_LINK_LENGTH)).length;
-export const DECK_MISSING_MESSAGE = "This message uses the pitch deck link, but this workspace has no pitch deck yet. Messages with it are held, not sent, until a deck is uploaded.";
-
 const closest = (raw: string): string | null => {
   const key = raw.toLowerCase().replace(/[\s-]+/g, "_").replace(/^\{+|\}+$/g, "");
   const flat = PICKER_VARIABLES.map((v) => ({ v, k: v.token.toLowerCase().replace(/^\{+|\}+$/g, "").replace(/[\s-]+/g, "_") }));
@@ -207,11 +187,11 @@ const closest = (raw: string): string | null => {
 };
 
 /** The deterministic checks. Same rules for every channel; the limits come from channelLimit. */
-export function checkTemplate(input: { message: string; subject?: string | null; type: string; /** false: the workspace has no deck; null or left out: not known (no warning) */ hasDeck?: boolean | null }): Check[] {
+export function checkTemplate(input: { message: string; subject?: string | null; type: string; }): Check[] {
   const { message, type } = input;
   const out: Check[] = [];
   const limit = channelLimit(type);
-  const len = lengthWithDeckLink(message);
+  const len = message.length;
   if (len > limit.hard) out.push({ id: "length", level: "error", message: `Over the ${limit.label} limit by ${len - limit.hard} characters. It will be cut off when sent.` });
   else if (limit.soft && len > limit.soft) out.push({ id: "length-soft", level: "warn", message: `${limit.softNote}. This is ${len}.` });
   if (input.subject && limit.subjectHard && input.subject.length > limit.subjectHard) out.push({ id: "subject", level: "error", message: `The subject is over ${limit.subjectHard} characters.` });
@@ -230,7 +210,6 @@ export function checkTemplate(input: { message: string; subject?: string | null;
     if (/^\{\{lead location\}\}$/i.test(raw)) out.push({ id: `unsupported-${raw}`, level: "error", message: `${raw} is not replaced when sending. Use {{location}}.`, fix: { from: raw, to: "{{location}}" } });
     else out.push({ id: `unknown-${raw}`, level: "error", message: near ? `${raw} is not a known variable. Did you mean ${near}?` : `${raw} is not a known variable. It would be sent as written.`, ...(near ? { fix: { from: raw, to: near } } : {}) });
   }
-  if (input.hasDeck === false && (usesDeckLink(message) || usesDeckLink(input.subject))) out.push({ id: "deck-missing", level: "warn", message: DECK_MISSING_MESSAGE, href: { to: RAISE_PROFILE_PATH, label: "Upload your deck" } });
   const stripped = message.replace(TOKEN_RE, "");
   if (/\{\{|\}\}/.test(stripped) || /[{}]/.test(stripped)) out.push({ id: "brackets", level: "error", message: "There is a stray bracket in the text. A variable needs both opening and closing braces." });
   if (/—/.test(message)) out.push({ id: "emdash", level: "info", message: "The text has a long dash. Some readers take it as a sign of generated text." });

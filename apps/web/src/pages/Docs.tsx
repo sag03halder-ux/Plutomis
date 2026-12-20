@@ -50,7 +50,7 @@ export default function DocsPage() {
               <EmptyHeader>
                 <EmptyMedia variant="icon"><FileTextIcon /></EmptyMedia>
                 <EmptyTitle>Write it down once</EmptyTitle>
-                <EmptyDescription>Pick a doc on the left, or start a new one. Mention people, leads and campaigns with @, and Xupy can read what you write.</EmptyDescription>
+                <EmptyDescription>Pick a doc on the left, or start a new one. Mention people, leads and campaigns with @, and Pluto can read what you write.</EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
                 <Button onClick={() => create.mutate()} disabled={create.isPending}><FilePlusIcon /> New doc</Button>

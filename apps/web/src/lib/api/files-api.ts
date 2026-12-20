@@ -30,9 +30,6 @@ export interface FileUsage {
   templates: number;
   campaign_steps: number;
   queued_emails: number;
-  is_pitch_deck: boolean;
-  /** messages that attach "the current pitch deck" (only counted when this file is the current deck) */
-  deck_messages: number;
 }
 
 export interface FileFolder {
@@ -88,7 +85,7 @@ export const filesApi = {
 
   remove: (id: string) => apiJson<{ success: true }>(`/api/v1/files/${encodeURIComponent(id)}`, { method: "DELETE" }),
 
-  /** Where a file is attached to outgoing messages (templates, campaign steps, queued emails, the pitch deck). Read only; it never blocks a delete. */
+  /** Where a file is attached to outgoing messages (templates, campaign steps, queued emails). Read only; it never blocks a delete. */
   usage: (id: string, signal?: AbortSignal) => apiJson<{ success: true; usage: FileUsage }>(`/api/v1/files/${encodeURIComponent(id)}/usage`, { signal }).then((r) => r.usage),
 
   reindex: (id: string) => apiJson<{ file: WorkspaceFile }>(`/api/v1/files/${encodeURIComponent(id)}/reindex`, { method: "POST", body: {} }),

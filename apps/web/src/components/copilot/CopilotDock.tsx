@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Xupy side panel: opens from the header button and Ctrl or Cmd + J on every page, sits beside the page so you keep working, keeps the conversation
+ * Pluto side panel: opens from the header button and Ctrl or Cmd + J on every page, sits beside the page so you keep working, keeps the conversation
  * while you navigate, and can be popped out to the full page. On a phone it covers the screen.
  */
 
@@ -12,7 +12,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Button } from "@/components/ui/button";
 import { useCopilot } from "./CopilotProvider";
 import { CopilotView } from "./CopilotView";
-import { XupyUsage } from "./XupyUsage";
+import { PlutoUsage } from "./PlutoUsage";
 
 export function CopilotDock() {
   const { panelOpen, closePanel, name, settings, chat } = useCopilot();
@@ -30,7 +30,7 @@ export function CopilotDock() {
       <div className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
         <span className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary"><Sparkles className="size-3.5" /></span>
         <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">{name}</h2>
-        <XupyUsage usage={settings?.usage} variant="panel" />
+        <PlutoUsage usage={settings?.usage} variant="panel" />
         <Tooltip>
           <TooltipTrigger asChild><Button size="icon" variant="ghost" className="size-7" aria-label="Open full screen" data-testid="copilot-expand" onClick={() => { closePanel(); navigate(copilotPageUrl(chat.conversationId)); }}><Maximize2 /></Button></TooltipTrigger>
           <TooltipContent>Open full screen</TooltipContent>

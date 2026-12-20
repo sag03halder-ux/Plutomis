@@ -42,7 +42,7 @@ export const writeMessages: Guide = {
       { title: "Make it easy to say no", body: "A line like telling them to say if now is not the right time keeps the tone friendly. The starter follow-up in the Message library does this." },
       { title: "Keep follow-ups short", body: "Each one adds one useful thing, not a repeat of the last message." },
     ] },
-    { type: "callout", tone: "why", title: "Do not invent facts", text: "Only write what is true. Do not claim results, customers or numbers you cannot back up. If Xupy drafts for you, read every line before you use it." },
+    { type: "callout", tone: "why", title: "Do not invent facts", text: "Only write what is true. Do not claim results, customers or numbers you cannot back up. If Pluto drafts for you, read every line before you use it." },
     { type: "heading", id: "in-campaign", text: "Put them in a campaign" },
     { type: "paragraph", text: "In a campaign, open Campaign Flow. Configure on the connection step sets the note. Configure under Follow-up Messages opens the follow-up editor, where you add each message, set its delay and can pick a message from the library." },
     { type: "callout", tone: "careful", title: "A follow-up step with no message cannot start", text: "If the Follow-up step is on and no message is written, the campaign cannot be started. It tells you so and sends you to Campaign Flow." },

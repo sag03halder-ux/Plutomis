@@ -2,7 +2,7 @@
 
 /**
  * The "Set me up" card for a workspace that has nothing yet (no business profile and no campaign). It starts, or resumes, the guided interview in the
- * Xupy panel. "Not now" hides it on this device; the setup score still lists the steps.
+ * Pluto panel. "Not now" hides it on this device; the setup score still lists the steps.
  */
 
 import { useState } from "react";

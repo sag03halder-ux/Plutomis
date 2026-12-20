@@ -34,7 +34,7 @@ export interface EmailFollowUpMessage {
   ai_goal?: string;
   sop_doc_ids?: string[];
   review_before_send?: boolean;
-  /** Files attached to this email: references to workspace Files (or the current pitch deck), read from storage when the email is sent. */
+  /** Files attached to this email: references to workspace Files, read from storage when the email is sent. */
   file_attachments?: AttachmentRef[];
 }
 

@@ -4,7 +4,7 @@
  * once (installed in main.tsx): a 402 with that code from our API raises one event, and `CreditsExhaustedListener` turns it into one toast.
  *
  * - Only the code counts. Other 402s exist (a failed trial payment, the meeting notes minutes cap) and must not say "AI credits".
- * - Xupy's chat handles its own state (a stream event and its own banner), so its route is skipped.
+ * - Pluto's chat handles its own state (a stream event and its own banner), so its route is skipped.
  * - Nothing is changed on the response: the caller still gets it, with its body unread (the watch reads a clone).
  */
 

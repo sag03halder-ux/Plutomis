@@ -5,7 +5,7 @@ type Chat = { conversationId: string | null; openConversation: (id: string) => P
 type SetParams = (next: URLSearchParams, opts?: { replace?: boolean }) => void;
 
 /**
- * The full Xupy page keeps `?conversation=<id>` and the open chat in step, so the link can be shared and survives a reload.
+ * The full Pluto page keeps `?conversation=<id>` and the open chat in step, so the link can be shared and survives a reload.
  *
  * The URL is only READ when it moved by itself (a link, Back, a pasted address), never when it merely lags behind the chat. Picking an old chat changes
  * the chat first and the URL a render later; reading that stale URL as "open the previous chat" made the two pull each other back and forth for ever

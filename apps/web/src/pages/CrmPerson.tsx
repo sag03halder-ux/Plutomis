@@ -13,7 +13,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import StatusPill from "@/components/leads/StatusPill";
 import { useLeadRecord } from "@/components/leads/lead-detail-parts";
 import { MergeDialog } from "@/components/crm/MergeDialog";
-import { IntroPathCard } from "@/components/crm/IntroPathCard";
 import { PersonRecordSections } from "@/components/crm/PersonRecordSections";
 import { MODAL_SECTIONS, assembleLeadBlocks, leadActionsFor, visibleSections } from "@/components/crm/lead-modal-model";
 import { PageContainer, usePageTitle } from "@/components/ds";
@@ -157,12 +156,6 @@ export default function CrmPersonPage() {
           role={role}
           canWrite={canWrite}
           primary={primary}
-          extra={
-            <>
-              {/* Investors only (the card renders nothing for anyone else): the shortest warm path to them */}
-              <IntroPathCard personId={p.id} canWrite={canWrite} />
-            </>
-          }
         />
       </div>
 
