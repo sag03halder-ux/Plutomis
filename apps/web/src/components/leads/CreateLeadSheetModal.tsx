@@ -24,7 +24,6 @@ import {
 import { accountsApi } from "@/lib/api/accounts-api";
 import { leadsApi } from "@/lib/api/leads-api";
 import { useWorkspace } from "@/contexts/WorkspaceContext";
-import { useFundingSuite } from "@/hooks/useFundingSuite";
 import { toast } from "sonner";
 import type { LinkedinAccount } from "@plutomis/shared-types";
 import { LeadSheetType } from "@plutomis/shared-constants";
@@ -42,7 +41,6 @@ import {
   Crown,
   Rss,
   Target,
-  Landmark,
 } from "lucide-react";
 import { InlineNotice } from "@/components/campaigns/targeting/InlineNotice";
 import { initialsFor } from "@/components/campaigns/targeting/targeting-model";
@@ -95,12 +93,6 @@ const LEAD_SHEET_TYPES: LeadSheetTypeOption[] = [
     icon: LinkIcon,
   },
   {
-    id: "vc_funds",
-    title: "VC funds",
-    description: "Pick investors from a curated directory of funds. You choose the funds on the next page, their decision makers become the list",
-    icon: Landmark,
-  },
-  {
     id: "custom_list",
     title: "Custom list",
     description: "Upload a CSV file of people",
@@ -134,7 +126,7 @@ const LEAD_SHEET_TYPES: LeadSheetTypeOption[] = [
 
 /** How the type step groups the cards. Presentation only: every type keeps its own id and payload. */
 const TYPE_GROUPS: Array<{ id: string; title: string; ids: string[] }> = [
-  { id: "find", title: "Find people on LinkedIn", ids: ["linkedin_search", "sales_navigator", "linkedin_url_search", "post_engagers", "vc_funds"] },
+  { id: "find", title: "Find people on LinkedIn", ids: ["linkedin_search", "sales_navigator", "linkedin_url_search", "post_engagers"] },
   { id: "sync", title: "Sync from your account", ids: ["incoming_invitations", "sent_connection_requests", "existing_connections"] },
   { id: "other", title: "Bring in or automate", ids: ["custom_list", "feed_automation", "icp_daily"] },
 ];
@@ -158,8 +150,6 @@ export default function CreateLeadSheetModal({
 }: CreateLeadSheetModalProps) {
   const navigate = useNavigate();
   const { workspaceId } = useWorkspace();
-  // the VC fund directory is part of the Funding suite: without it there is no "VC funds" source
-  const { enabled: fundingSuite } = useFundingSuite();
 
   // Form state
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -247,12 +237,6 @@ export default function CreateLeadSheetModal({
   // Premium check for Sales Navigator
   // ---------------------------------------------------------------------------
   const handleTypeSelect = (type: LeadSheetTypeOption) => {
-    // the VC fund directory is its own page: the list is built there from the funds you pick
-    if (type.id === "vc_funds") {
-      onOpenChange(false);
-      navigate("/funds");
-      return;
-    }
     if (type.requiresPremium && selectedAccount && !selectedAccount.is_premium) {
       toast.error("Premium Account Required", {
         description:
@@ -408,8 +392,7 @@ export default function CreateLeadSheetModal({
         {TYPE_GROUPS.map((group) => {
           const types = group.ids
             .map((id) => LEAD_SHEET_TYPES.find((t) => t.id === id)!)
-            .filter((type) => type.id !== "icp_daily" || dailyLeadsOn)
-            .filter((type) => type.id !== "vc_funds" || fundingSuite);
+            .filter((type) => type.id !== "icp_daily" || dailyLeadsOn);
           return (
             <div key={group.id} role="group" aria-labelledby={`ls-group-${group.id}`} className="space-y-2">
               <h3 id={`ls-group-${group.id}`} className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">

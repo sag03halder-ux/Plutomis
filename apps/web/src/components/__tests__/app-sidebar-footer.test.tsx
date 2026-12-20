@@ -7,12 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
-vi.mock("@/hooks/useFundingSuite", () => ({ useFundingSuite: () => ({ enabled: false, loading: false }) }));
-vi.mock("@/hooks/useRecruitSuite", () => ({ useRecruitSuite: () => ({ enabled: false, loading: false }) }));
-vi.mock("@/hooks/useCareerSuite", () => ({ useCareerSuite: () => ({ enabled: false, loading: false }) }));
-vi.mock("@/components/funding/LockedSuites", () => ({ LockedSuites: () => null, SuiteNote: () => null }));
 vi.mock("@/components/brand/BrandLogo", () => ({ BrandLogo: () => <span /> }));
-vi.mock("@/hooks/useSuite", () => ({ useSuite: () => ({ flags: { funding: false, recruit: false, career: false }, enabled: false, recruitEnabled: false, recruitAgency: false, suites: ["outreach"], suite: "outreach", setSuite: () => {} }) }));
 vi.mock("@/components/ui/sidebar", () => {
   const Box = ({ children }: any) => <div>{children}</div>;
   return { Sidebar: Box, SidebarContent: Box, SidebarHeader: Box, SidebarRail: () => null, SidebarTrigger: () => null, useSidebar: () => ({ state: "expanded", isMobile: false }),
@@ -25,7 +20,6 @@ vi.mock("@/components/nav-main", () => ({
 vi.mock("@/components/nav-user", () => ({ NavUser: () => <div data-testid="nav-user" /> }));
 vi.mock("@/components/workspace-selector", () => ({ WorkspaceSelector: () => null }));
 vi.mock("@/components/copilot/CopilotSidebarCard", () => ({ CopilotSidebarCard: () => null }));
-vi.mock("@/components/funding/SuiteSwitcher", () => ({ SuiteSwitcher: () => null }));
 vi.mock("@/lib/BrandContext", () => ({ useBrand: () => ({ brand: { app_name: "Plutomis", logo_id: null, primary_color: "#000" } }) }));
 
 import { AppSidebar } from "@/components/app-sidebar";

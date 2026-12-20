@@ -10,20 +10,16 @@ import { useSearchParams } from "react-router-dom";
 import { FunnelCompare } from "@/components/funnel/FunnelCompare";
 import { FunnelLibrary, NewFunnelMenu } from "@/components/funnel/FunnelLibrary";
 import { FunnelView } from "@/components/funnel/FunnelView";
-import { FundraisingTab } from "@/components/funnel/FundraisingTab";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useFundingSuite } from "@/hooks/useFundingSuite";
 import { controlsFromParams, paramsFromControls, type FunnelControls } from "@/lib/funnel";
 
-const TABS = ["builtin", "mine", "shared", "compare", "fundraising"] as const;
+const TABS = ["builtin", "mine", "shared", "compare"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function FunnelsPage() {
   const [sp, setSp] = useSearchParams();
-  // the Fundraising tab belongs to the Funding suite: a workspace without it has no such tab (?tab=fundraising opens the Outreach funnel)
-  const { enabled: funding } = useFundingSuite();
   const asked = sp.get("tab") ?? "";
-  const tab: Tab = (TABS as readonly string[]).includes(asked) && (asked !== "fundraising" || funding) ? (asked as Tab) : "builtin";
+  const tab: Tab = (TABS as readonly string[]).includes(asked) ? (asked as Tab) : "builtin";
   // read once: the component keeps the live controls and writes them back to the URL
   // the workspace page opens broken down by campaign (that is what lets it name the best campaign); a link can choose otherwise
   const initial = useMemo(() => {
@@ -48,13 +44,11 @@ export default function FunnelsPage() {
           <TabsTrigger value="mine">Mine</TabsTrigger>
           <TabsTrigger value="shared">Shared</TabsTrigger>
           <TabsTrigger value="compare">Compare</TabsTrigger>
-          {funding && <TabsTrigger value="fundraising">Fundraising</TabsTrigger>}
         </TabsList>
         <TabsContent value="builtin" className="mt-4">{tab === "builtin" && <FunnelView initial={initial} onControlsChange={onControlsChange} />}</TabsContent>
         <TabsContent value="mine" className="mt-4">{tab === "mine" && <FunnelLibrary scope="mine" />}</TabsContent>
         <TabsContent value="shared" className="mt-4">{tab === "shared" && <FunnelLibrary scope="shared" />}</TabsContent>
         <TabsContent value="compare" className="mt-4">{tab === "compare" && <FunnelCompare />}</TabsContent>
-        <TabsContent value="fundraising" className="mt-4">{tab === "fundraising" && funding && <FundraisingTab />}</TabsContent>
       </Tabs>
     </div>
   );

@@ -74,8 +74,6 @@ import {
 import { MessageTemplate } from "@/api/entities";
 import { parseMessageParts, pillLabel, renderPreviewText, unknownVariables } from "@/lib/message-tokens";
 import { isAcceptedToken } from "@/lib/template-variables";
-import { DeckLinkNotice } from "./DeckLinkNotice";
-import { useFundingSuite } from "@/hooks/useFundingSuite";
 
 // ── Module-level AI-tag resolution cache ─────────────────────────────────────
 // Shared across ALL LexicalMessageEditor instances on the page (InMail body +
@@ -450,8 +448,6 @@ function InitializePlugin({ initialMessage }) {
 // ============================================
 
 const SmartTagSelector = ({ children, onSelect }) => {
-  // the pitch deck link is part of the Funding suite: without it the menu does not offer it
-  const { enabled: funding } = useFundingSuite();
   return (
   <DropdownMenu>
     <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
@@ -472,14 +468,6 @@ const SmartTagSelector = ({ children, onSelect }) => {
           ))}
         </React.Fragment>
       ))}
-      {/* the share link of the Raise pitch deck: one private link per lead, made when the message is sent */}
-      {funding && (
-        <>
-          <DropdownMenuSeparator />
-          <p className="px-2 py-1.5 text-xs font-semibold text-primary">Pitch deck</p>
-          <DropdownMenuItem onSelect={() => onSelect("deck_link")}>Pitch deck link</DropdownMenuItem>
-        </>
-      )}
     </DropdownMenuContent>
   </DropdownMenu>
   );
@@ -1114,8 +1102,6 @@ export default function LexicalMessageEditor({
                 Pick a variable from Insert variable instead.
               </div>
             )}
-
-            <DeckLinkNotice texts={[message]} />
 
             {/* Footer: quick variables on the left, the counter on the right */}
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t bg-muted/30 px-3 py-2">

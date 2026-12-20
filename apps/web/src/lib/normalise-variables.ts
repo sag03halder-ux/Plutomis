@@ -40,8 +40,6 @@ const ALIASES: Record<string, string> = {
     sendercurrentcompany: SENDER_COMPANY, sendercompany: SENDER_COMPANY, sendercompanyname: SENDER_COMPANY, yourcompany: SENDER_COMPANY, mycompany: SENDER_COMPANY,
     senderlocation: SENDER_LOCATION, yourlocation: SENDER_LOCATION,
     sendertimeatcompany: SENDER_TIME,
-    // the share link of the Raise pitch deck, filled at send time (one link per lead)
-    decklink: "{{deck_link}}", pitchdeck: "{{deck_link}}", pitchdecklink: "{{deck_link}}", deckurl: "{{deck_link}}", decklinkurl: "{{deck_link}}",
 };
 
 /** What a name between braces may look like: a word, then words joined by space, underscore, hyphen or dot. Anything else (quotes, colons, digits first) is not a variable. */

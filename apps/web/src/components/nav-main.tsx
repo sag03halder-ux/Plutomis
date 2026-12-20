@@ -16,10 +16,15 @@ import {
 } from "@/components/ui/sidebar";
 import { activeNavUrl, type NavItem, type NavSection } from "@/components/nav-config";
 import { useUnreadTotal } from "@/hooks/useComms";
-import { useBotWaiting } from "@/hooks/useBotQueue";
 import { usePins } from "@/hooks/usePins";
 import { isGroupOpen, NAV_STATE_KEY, parseNavState, toggleGroup, type NavGroupState } from "@/lib/nav-state";
 import { cn } from "@/lib/utils";
+
+/**
+ * A group header stays at the top of the scrolling list while its group is on screen. On a short window the list scrolls, and this keeps the name of the
+ * group you are in, and the next header coming up, in view. Plain in the icon rail, where the labels are hidden.
+ */
+const STICKY_LABEL = "sticky top-0 z-10 bg-sidebar group-data-[collapsible=icon]:static group-data-[collapsible=icon]:bg-transparent";
 
 function loadState(): NavGroupState {
   try {
@@ -35,9 +40,7 @@ export function NavMain({ sections, footer, currentPath }: { sections: NavSectio
   const railOnly = !isMobile && state === "collapsed";
   const activeUrl = activeNavUrl(currentPath, [...sections, ...(footer ? [{ label: "", items: footer }] : [])]);
   const unreadMessages = useUnreadTotal();
-  const botWaiting = useBotWaiting();
-  const reviewCount = (botWaiting.data?.drafts ?? 0) + (botWaiting.data?.handoffs ?? 0);
-  const counts: Record<string, number> = { messages: unreadMessages, "bot-review": reviewCount };
+  const counts: Record<string, number> = { messages: unreadMessages };
   const countOf = (item: NavItem) => (item.badge ? counts[item.badge] ?? 0 : 0);
   const [groups, setGroups] = useState<NavGroupState>(loadState);
   const { pins, unpin } = usePins();
@@ -60,7 +63,7 @@ export function NavMain({ sections, footer, currentPath }: { sections: NavSectio
     const isActive = item.url === activeUrl;
     const Icon = item.icon;
     const count = countOf(item);
-    const label = item.badge === "messages" ? `${count} unread messages` : `${count} bot replies waiting for review`;
+    const label = `${count} unread messages`;
     return (
       <SidebarMenuItem key={item.url}>
         <SidebarMenuButton
@@ -91,7 +94,7 @@ export function NavMain({ sections, footer, currentPath }: { sections: NavSectio
     <>
       {pins.length > 0 && (
         <SidebarGroup className="py-1">
-          <SidebarGroupLabel>Pinned</SidebarGroupLabel>
+          <SidebarGroupLabel className={STICKY_LABEL}>Pinned</SidebarGroupLabel>
           <SidebarMenu>
             {pins.slice(0, railOnly ? 3 : pins.length).map((pin) => {
               const isActive = hereUrl === pin.url;
@@ -124,7 +127,7 @@ export function NavMain({ sections, footer, currentPath }: { sections: NavSectio
             {index > 0 && <SidebarSeparator className="mx-0 mb-1 hidden group-data-[collapsible=icon]:block" />}
             {section.label &&
               (section.collapsible && !railOnly ? (
-                <SidebarGroupLabel asChild>
+                <SidebarGroupLabel asChild className={STICKY_LABEL}>
                   <button
                     type="button"
                     aria-expanded={open}
@@ -141,7 +144,7 @@ export function NavMain({ sections, footer, currentPath }: { sections: NavSectio
                   </button>
                 </SidebarGroupLabel>
               ) : (
-                <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
+                <SidebarGroupLabel className={STICKY_LABEL}>{section.label}</SidebarGroupLabel>
               ))}
             {open && <SidebarMenu id={id}>{section.items.map(renderItem)}</SidebarMenu>}
           </SidebarGroup>

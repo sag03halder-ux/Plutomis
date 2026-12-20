@@ -36,7 +36,6 @@ vi.mock("@/components/meeting-notes/MeetingsAndNotes", () => ({ MeetingsAndNotes
 vi.mock("@/components/calendar/LeadMeetings", () => ({ LeadMeetings: (p: any) => <div data-testid="meetings-stub">{`person:${p.lead.personId ?? "-"} lead:${p.lead.id}`}</div> }));
 vi.mock("@/components/tasks/LinkedTasks", () => ({ LinkedTasks: (p: any) => <div data-testid="tasks-stub">{`${p.entityType}:${p.entityId}`}</div> }));
 vi.mock("@/components/funnel/QualifiedMark", () => ({ QualifiedMark: () => <div data-testid="qualified-stub" /> }));
-vi.mock("@/components/crm/IntroPathCard", () => ({ IntroPathCard: () => <div data-testid="intro-stub" /> }));
 vi.mock("@/components/crm/MergeDialog", () => ({ MergeDialog: () => null }));
 vi.mock("@/components/crm/PersonDetailsFields", () => ({
   PersonDetailsFields: () => <div data-testid="details-stub">Owner and tags</div>,

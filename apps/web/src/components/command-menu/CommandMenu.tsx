@@ -41,11 +41,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { commandPages, type SuiteFlags } from "@/components/nav-config";
-import { useCareerSuite } from "@/hooks/useCareerSuite";
-import { useFundingSuite } from "@/hooks/useFundingSuite";
-import { useRecruitSuite } from "@/hooks/useRecruitSuite";
-import { useRecruitAgency } from "@/hooks/useRecruitAgency";
+import { commandPages } from "@/components/nav-config";
 import { useCurrentPage } from "@/components/ds/page-title";
 import { usePins } from "@/hooks/usePins";
 import { useWorkspace } from "@/contexts/WorkspaceContext";
@@ -94,11 +90,10 @@ const EXTRA_PAGES: PageEntry[] = [
   { title: "Auto comments", url: "/feed-automation", icon: RadioIcon, group: "Content", keywords: "engagement feed automation comments", shortcut: "G E" },
   { title: "Members", url: "/members-settings", icon: UserRoundIcon, group: "Settings", keywords: "team invite roles" },
   { title: "Calendar settings", url: "/settings?tab=calendar", icon: SettingsIcon, group: "Settings", keywords: "google connect availability" },
-  { title: "Branding and whitelabel", url: "/settings?tab=branding", icon: SettingsIcon, group: "Settings", keywords: "logo colors domain" },
 ];
 
-/** Every page of the sidebar, and with the Funding suite on for the workspace the pages of both suites (the suite choice never hides a page). */
-const pagesFor = (flags: Partial<SuiteFlags>): PageEntry[] => [...commandPages(flags), ...EXTRA_PAGES];
+/** Every page of the sidebar, then the extra pages that have no sidebar row. */
+const PAGES: PageEntry[] = [...commandPages(), ...EXTRA_PAGES];
 
 interface Props {
   open: boolean;
@@ -112,11 +107,6 @@ export default function CommandMenu({ open, onOpenChange, onShowShortcuts }: Pro
   const location = useLocation();
   const page = useCurrentPage();
   const { workspaceId } = useWorkspace();
-  const { enabled: fundingEnabled } = useFundingSuite();
-  const { enabled: careerEnabled } = useCareerSuite();
-  const { enabled: recruitEnabled } = useRecruitSuite();
-  const { agency: recruitAgency } = useRecruitAgency();
-  const PAGES = useMemo(() => pagesFor({ funding: fundingEnabled, recruit: recruitEnabled, career: careerEnabled, agency: recruitAgency }), [fundingEnabled, recruitEnabled, careerEnabled, recruitAgency]);
   const { isPinned, pin, unpin } = usePins();
   const { theme, setTheme } = useTheme();
   const [search, setSearch] = useState("");

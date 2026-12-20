@@ -15,8 +15,6 @@ const h = vi.hoisted(() => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() }),
 }));
 // the Funding suite answer (suite access): on unless a test turns it off
-const fundingSuite = vi.hoisted(() => ({ enabled: true }));
-vi.mock("@/hooks/useFundingSuite", () => ({ useFundingSuite: () => ({ enabled: fundingSuite.enabled, loading: false }) }));
 vi.mock("@/lib/api/accounts-api", () => ({ accountsApi: { listLinkedInAccounts: h.listLinkedInAccounts } }));
 vi.mock("@/lib/api/leads-api", () => ({ leadsApi: { createLeadSheet: h.createLeadSheet, dailyLeadsStatus: h.dailyLeadsStatus, suggestIcp: h.suggestIcp, suggestJobRoles: h.suggestJobRoles } }));
 vi.mock("@/contexts/WorkspaceContext", () => ({ useWorkspace: () => ({ workspaceId: "ws-1", isLoading: false }) }));
@@ -36,7 +34,6 @@ beforeEach(() => {
   h.dailyLeadsStatus.mockResolvedValue({ data: { enabled: false }, error: null });
   h.createLeadSheet.mockResolvedValue({ data: { id: "sheet-9" }, error: null });
   h.suggestJobRoles.mockResolvedValue({ data: [], error: null });
-  fundingSuite.enabled = true;
 });
 
 async function openAtStep2(opts: { onOpenChange?: (o: boolean) => void } = {}) {
@@ -161,11 +158,7 @@ describe("CreateLeadSheetModal", () => {
     expect(h.navigate).not.toHaveBeenCalled();
   });
 
-  it("offers VC funds only with the Funding suite (suite access)", async () => {
-    await openAtStep2();
-    expect(screen.getByRole("radio", { name: /VC funds/ })).toBeTruthy();
-    cleanup();
-    fundingSuite.enabled = false;
+  it("has no VC funds source and still offers a custom list", async () => {
     await openAtStep2();
     expect(screen.queryByRole("radio", { name: /VC funds/ })).toBeNull();
     expect(screen.getByRole("radio", { name: /Custom list/ })).toBeTruthy();
