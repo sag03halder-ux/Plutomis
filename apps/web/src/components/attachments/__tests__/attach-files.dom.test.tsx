@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The "Attach files" control and where it sits: the control itself (limits, upload, From Files, the pitch deck, remove, refusals), a connection note and an
+ * The "Attach files" control and where it sits: the control itself (limits, upload, From Files, remove, refusals), a connection note and an
  * InMail (no files, a warning when some are listed), the email deliverability note, the template editor (a template that cannot carry files cannot be saved with
  * files), the connection note dialog and the inbox composer (the files go with the send).
  */
@@ -69,7 +69,7 @@ beforeEach(() => {
   api.listFiles.mockReset();
   api.listFiles.mockResolvedValue({ files: [], total: 0 });
   api.config.mockReset();
-  api.config.mockResolvedValue({ limits: LIMITS, pitch_deck: { available: false } });
+  api.config.mockResolvedValue({ limits: LIMITS });
   api.usage.mockReset();
   api.sendMessage.mockReset();
   api.sendMessage.mockResolvedValue({ data: { success: true }, error: null });
@@ -141,23 +141,6 @@ describe("AttachFiles", () => {
     expect(text()).toMatch(/\(3 of 3\)/);
   });
 
-  it("the pitch deck: offered only when the workspace has one, added as a reference that says what it resolves to, removable", async () => {
-    const seen = vi.fn();
-    api.config.mockResolvedValue({ limits: LIMITS, pitch_deck: { available: true, name: "Series A.pptx", mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation", size_bytes: 4 * MB } });
-    mount(<Controlled context="email" onValue={seen} />);
-    fireEvent.click(await screen.findByRole("button", { name: /Pitch deck \(current\)/ }));
-    expect(seen).toHaveBeenLastCalledWith([{ kind: "pitch_deck", name: "Series A.pptx", mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation", size_bytes: 4 * MB }]);
-    expect(text()).toMatch(/Sends the deck that is current when the message goes out \(now Series A\.pptx\)/);
-    fireEvent.click(screen.getByRole("button", { name: /Remove attachment Pitch deck \(current\)/ }));
-    expect(seen).toHaveBeenLastCalledWith([]);
-  });
-
-  it("no deck, no button", async () => {
-    mount(<Controlled context="email" />);
-    await waitFor(() => expect(api.config).toHaveBeenCalled());
-    expect(screen.queryByRole("button", { name: /Pitch deck/ })).toBeNull();
-  });
-
   it("From Files lists only allowed types, disables the ones already attached, and attaches without uploading", async () => {
     const user = userEvent.setup();
     const seen = vi.fn();
@@ -181,7 +164,7 @@ describe("AttachFiles", () => {
   });
 
   it("every sentence it shows is free of em dashes", async () => {
-    mount(<Controlled context="email" initial={[{ kind: "pitch_deck", name: "Deck.pdf" }]} />);
+    mount(<Controlled context="email" initial={[{ kind: "file", file_id: "id-aaaaaaaa", name: "Deck.pdf" }]} />);
     await waitFor(() => expect(api.config).toHaveBeenCalled());
     expect(text()).not.toMatch(/[–—]/);
   });
@@ -197,7 +180,7 @@ describe("TemplateEditor", () => {
     expect(draftOf(null).attachments).toEqual([]);
     expect(isDirty(draftOf(t), draftOf(t))).toBe(false);
     expect(isDirty(draftOf(t), { ...draftOf(t), attachments: [] })).toBe(true);
-    expect(isDirty(draftOf(null), { ...draftOf(null), attachments: [{ kind: "pitch_deck" }] })).toBe(true);
+    expect(isDirty(draftOf(null), { ...draftOf(null), attachments: [pdf("id-bbbbbbbb")] })).toBe(true);
   });
   it("filesBlockSave: files on a connection note or an InMail block the save, files on a follow-up or an email do not", () => {
     expect(filesBlockSave(draft({ type: "connection_request", attachments: [pdf("id-aaaaaaaa")] }))).toBe(true);
@@ -267,7 +250,7 @@ describe("inbox Composer", () => {
   });
 });
 
-describe("email size limit and the pitch deck", () => {
+describe("email size limit", () => {
   it("a file over the email total but within Files is not uploaded and the line says to send a link", async () => {
     mount(<Controlled context="email" />);
     const big = new File([new Uint8Array(1)], "Huge.pdf", { type: "application/pdf" });
@@ -276,25 +259,12 @@ describe("email size limit and the pitch deck", () => {
     await waitFor(() => expect(text()).toContain("This file is too big to attach to an email. Send a link to it instead."));
     expect(api.upload).not.toHaveBeenCalled();
   });
-  it("a 19 MB pitch deck cannot be attached to an email: the button is off and the control says to send a link; a 14 MB deck can be attached", async () => {
-    api.config.mockResolvedValue({ limits: LIMITS, pitch_deck: { available: true, name: "Series A.pdf", mime: "application/pdf", size_bytes: 19 * MB } });
-    const { unmount } = mount(<Controlled context="email" />);
-    const btn = (await screen.findByRole("button", { name: /^Pitch deck \(current\)$/ })) as HTMLButtonElement;
-    expect(btn.disabled).toBe(true);
-    expect(screen.getByTestId("deck-too-big").textContent).toBe("The pitch deck is too big to attach to an email. Send a link to it instead.");
-    expect(text()).not.toMatch(/[\u2013\u2014]/);
-    unmount();
-    api.config.mockResolvedValue({ limits: LIMITS, pitch_deck: { available: true, name: "Short.pdf", mime: "application/pdf", size_bytes: 14 * MB } });
-    mount(<Controlled context="email" />);
-    await waitFor(() => expect((screen.getByRole("button", { name: /^Pitch deck \(current\)$/ }) as HTMLButtonElement).disabled).toBe(false));
-    expect(screen.queryByTestId("deck-too-big")).toBeNull();
-  });
 });
 
 describe("FileDeleteConfirm", () => {
   const file: any = { id: "file-1", name: "Deck.pdf", mime: "application/pdf", size_bytes: 1000 };
   it("says where the file is used, with counts, and the delete still works", async () => {
-    api.usage.mockResolvedValue({ templates: 2, campaign_steps: 1, queued_emails: 0, is_pitch_deck: false, deck_messages: 0 });
+    api.usage.mockResolvedValue({ templates: 2, campaign_steps: 1, queued_emails: 0 });
     const onConfirm = vi.fn();
     mount(<FileDeleteConfirm file={file} onCancel={vi.fn()} onConfirm={onConfirm} />);
     const warning = await screen.findByTestId("delete-usage-warning");
@@ -304,7 +274,7 @@ describe("FileDeleteConfirm", () => {
     expect(onConfirm).toHaveBeenCalledWith(file);
   });
   it("a file nothing uses shows the plain confirmation, and an unreadable usage does not block the delete", async () => {
-    api.usage.mockResolvedValue({ templates: 0, campaign_steps: 0, queued_emails: 0, is_pitch_deck: false, deck_messages: 0 });
+    api.usage.mockResolvedValue({ templates: 0, campaign_steps: 0, queued_emails: 0 });
     const { unmount } = mount(<FileDeleteConfirm file={file} onCancel={vi.fn()} onConfirm={vi.fn()} />);
     await waitFor(() => expect(api.usage).toHaveBeenCalled());
     expect(screen.queryByTestId("delete-usage-warning")).toBeNull();
@@ -362,8 +332,8 @@ describe("useSendLinkedIn", () => {
   const item: any = { id: "li:c1", chat_id: "chat-1", lead: { id: "lead-1" } };
   it("sends the references with the message to the chat call", async () => {
     const { result } = renderHook(() => useSendLinkedIn(), { wrapper });
-    await result.current.mutateAsync({ item, accountId: "acc-1", text: "Hi", attachments: [pdf("id-hook0001"), { kind: "pitch_deck" }] });
-    expect(api.sendMessage).toHaveBeenCalledWith({ chat_id: "chat-1", account_id: "acc-1", text: "Hi", lead_id: "lead-1", attachments: [pdf("id-hook0001"), { kind: "pitch_deck" }] });
+    await result.current.mutateAsync({ item, accountId: "acc-1", text: "Hi", attachments: [pdf("id-hook0001"), pdf("id-hook0002")] });
+    expect(api.sendMessage).toHaveBeenCalledWith({ chat_id: "chat-1", account_id: "acc-1", text: "Hi", lead_id: "lead-1", attachments: [pdf("id-hook0001"), pdf("id-hook0002")] });
   });
   it("without files the call is exactly as before (no attachments key)", async () => {
     const { result } = renderHook(() => useSendLinkedIn(), { wrapper });

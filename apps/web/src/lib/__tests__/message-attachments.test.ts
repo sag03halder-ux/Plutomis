@@ -4,7 +4,6 @@ import {
   DEFAULT_LIMITS,
   DELIVERABILITY_NOTE,
   EMAIL_TOO_BIG_NOTICE,
-  deckTooBigForEmail,
   usageWarning,
   INMAIL_NOTICE,
   attachmentsFromTemplate,
@@ -14,7 +13,6 @@ import {
   limitsLine,
   refKey,
   refuseAddition,
-  refuseDeck,
   totalBytes,
   typesLine,
   type AttachmentRef,
@@ -84,20 +82,12 @@ describe("refuseAddition", () => {
     // LinkedIn keeps its own wording
     expect(refuseAddition([], { name: "big.pdf", size: 16 * MB }, "linkedin")).toMatch(/can carry 15 MB in total/);
   });
-  it("a pitch deck over the email total cannot be attached to an email and the text says to send a link", () => {
-    expect(refuseDeck([], 19 * MB, "email")).toBe("The pitch deck is too big to attach to an email. Send a link to it instead.");
-    expect(deckTooBigForEmail(19 * MB, "email")).toBe(true);
-    expect(deckTooBigForEmail(15 * MB, "email")).toBe(false);
-    expect(deckTooBigForEmail(19 * MB, "linkedin")).toBe(false); // LinkedIn has its own message in refuseDeck
-    expect(refuseDeck([], 14 * MB, "email")).toBeNull();
-  });
   it("the Files delete warning lists where a file is used, with counts, and is null when nothing uses it", () => {
-    const u = { templates: 2, campaign_steps: 1, queued_emails: 0, is_pitch_deck: false, deck_messages: 0 };
+    const u = { templates: 2, campaign_steps: 1, queued_emails: 0 };
     expect(usageWarning(u)).toBe("Used by 2 message templates and 1 campaign step. Those messages will be held until you attach another file.");
     expect(usageWarning({ ...u, templates: 1, campaign_steps: 0 })).toBe("Used by 1 message template. Those messages will be held until you attach another file.");
     expect(usageWarning({ ...u, queued_emails: 3 })).toBe("Used by 2 message templates, 1 campaign step and 3 emails waiting to be sent. Those messages will be held until you attach another file.");
-    expect(usageWarning({ ...u, is_pitch_deck: true })).toMatch(/This is your pitch deck\.$/);
-    expect(usageWarning({ templates: 0, campaign_steps: 0, queued_emails: 0, is_pitch_deck: false, deck_messages: 0 })).toBeNull();
+    expect(usageWarning({ templates: 0, campaign_steps: 0, queued_emails: 0 })).toBeNull();
     expect(usageWarning(null)).toBeNull();
     expect(usageWarning(u)).not.toMatch(/[\u2013\u2014]/);
   });
@@ -108,13 +98,7 @@ describe("refuseAddition", () => {
   });
 });
 
-describe("pitch deck and templates", () => {
-  it("the deck is added once, and only when it fits", () => {
-    expect(refuseDeck([], 5 * MB, "email")).toBeNull();
-    expect(refuseDeck([{ kind: "pitch_deck" }], 5 * MB, "email")).toBe("The pitch deck is already attached.");
-    expect(refuseDeck([], 19 * MB, "linkedin")).toMatch(/15 MB/);
-    expect(refuseDeck([file("aaaaaaaa", 3 * MB), file("bbbbbbbb", 3 * MB), file("cccccccc", 3 * MB)], 1, "email")).toMatch(/up to 3 files/);
-  });
+describe("templates", () => {
   it("a template's files become a step's files, at most three, none for a connection note or an InMail", () => {
     const four = [file("aaaaaaaa", 1), file("bbbbbbbb", 1), file("cccccccc", 1), file("dddddddd", 1)];
     expect(attachmentsFromTemplate("follow_up", four)).toHaveLength(3);
@@ -124,8 +108,7 @@ describe("pitch deck and templates", () => {
     expect(attachmentsFromTemplate("follow_up", undefined)).toEqual([]);
   });
   it("totals and keys", () => {
-    expect(totalBytes([file("aaaaaaaa", 5), { kind: "pitch_deck", size_bytes: 7 }, { kind: "pitch_deck" }])).toBe(12);
-    expect(refKey({ kind: "pitch_deck" })).toBe("deck");
+    expect(totalBytes([file("aaaaaaaa", 5), { kind: "file", size_bytes: 7 }, { kind: "file" }])).toBe(12);
     expect(refKey(file("aaaaaaaa", 1))).toBe("f:aaaaaaaa");
   });
 });
